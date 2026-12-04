@@ -24,3 +24,8 @@ Thumbs.db
 # Download and archive artifacts
 *.zip
 *.crdownload
+# DND download/archive data
+dnd_data/
+*.part
+*.zip.*
+
