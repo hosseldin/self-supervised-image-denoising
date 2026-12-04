@@ -20,3 +20,7 @@ report/**/*.synctex.gz
 # OS
 Thumbs.db
 .DS_Store
+
+# Download and archive artifacts
+*.zip
+*.crdownload
