@@ -6,14 +6,35 @@ Implementation and evaluation of self-supervised image denoising on real-world s
 noise (SIDD), compared against classical filtering and, if time allows, a supervised
 baseline.
 
-**Current status: Milestone 1.** The classical baselines (BM3D, NLM) are implemented,
-calibrated and scored. No self-supervised model is trained yet — that is M2.
+**Current status: Milestone 2 in progress.** The classical baselines (BM3D, NLM) are
+implemented, calibrated and scored. M2 implementation notebooks for Zero-Shot Noise2Noise
+and Noise2Void are in place; training and broader test-set comparisons are still in progress.
 
 **Objectives**
 - Implement a self-supervised denoiser (no clean/noisy pairs required).
 - Evaluate on real sensor noise vs. a classical filter and a supervised baseline.
 
 **Compute tier:** GPU-light (M1 ran entirely on CPU).
+
+## What We Are Doing
+
+In M1, we used SIDD to compare classical denoising methods on noisy smartphone images.
+SIDD also gives us clean references, but we do not use them to train the M2 models. We
+keep them for checking PSNR and SSIM after denoising.
+
+There are a few ways to approach image denoising:
+
+- **Supervised:** train on noisy images paired with clean targets. CNNs and U-Nets are
+  common choices. We have not added a supervised baseline yet.
+- **Self-supervised:** train without clean targets. In
+  [`m2_n2n.ipynb`](notebooks/m2_n2n.ipynb), we fit Zero-Shot Noise2Noise to one noisy crop
+  at a time. In [`m2_n2v.ipynb`](notebooks/m2_n2v.ipynb), Noise2Void learns to predict
+  pixels that we hide from the input.
+- **Classical:** use filters without training a model. The BM3D and NLM baseline, its
+  calibration, and evaluation are in [`m1_baselines.ipynb`](notebooks/m1_baselines.ipynb).
+
+For a general overview of self-supervised denoising, including pairwise methods, see this
+[Ultralytics article](https://www.ultralytics.com/blog/self-supervised-learning-for-denoising-a-step-by-step-breakdown#pairwise-image-denoising-methods).
 
 ---
 
@@ -98,17 +119,7 @@ requests fail with `CERTIFICATE_VERIFY_FAILED`.
 - This is a **local cropped holdout**, not the official SIDD benchmark. Numbers here are
   not comparable to published SIDD leaderboard entries.
 
----
 
-## Milestone plan
-
-| M | Wk | Eng. Mennatalla — Data & Baseline | Eng. Malak — Model/Algorithm | Eng. Hossam — Evaluation | Deliverable |
-|---|---|---|---|---|---|
-| 1 | 3 | SIDD pipeline; BM3D baseline scoped | Design self-supervised denoising objective | Define PSNR/SSIM evaluation on real noise | Proposal + BM3D baseline numbers |
-| 2 | 6 | Full BM3D baseline table | Self-supervised denoiser, first checkpoint | Preliminary comparison on SIDD validation | Progress report, 1 comparison |
-| 3 | 9 | Final classical + (if time) supervised baseline | Final self-supervised model | Full SIDD + DND comparison table | Final report, repo, demo |
-
----
 
 ## Layout
 
@@ -116,6 +127,8 @@ requests fail with `CERTIFICATE_VERIFY_FAILED`.
 notebooks/
   store_sidd.ipynb      # dataset download (run first)
   m1_baselines.ipynb    # M1 deliverable: split, metrics, BM3D/NLM, results
+  m2_n2n.ipynb          # M2: Zero-Shot Noise2Noise
+  m2_n2v.ipynb          # M2: Noise2Void
 results/                # generated: JSON metrics, figures, LaTeX table
 report/m1/              # M1 proposal (LaTeX source + bibliography)
 requirements.txt
