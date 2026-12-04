@@ -158,9 +158,7 @@ These are two qualitative examples, one output from each method, on the same cro
 \label{sec:challenges}
 \begin{itemize}[leftmargin=*]
   \item \textbf{The N2V result is below the noisy input.} The blind-spot idea depends on noise being unpredictable from neighbouring pixels. SIDD sRGB noise is spatially correlated, which weakens that condition. We corrected prediction to hide each target pixel using 256 offset-grid passes. The rerun still does not improve the selected crop, so this remains a negative preliminary result.
-  \item \textbf{The N2V run is short.} The reference demonstration uses 20 epochs but recommends 100 to 200. The notebook uses 20 epochs, validation loss was lowest at epoch 18, and prediction uses the final epoch weights rather than a saved best checkpoint. Longer training alone may not address the SIDD noise assumption.
   \item \textbf{One crop is not a full test.} Both methods have a single crop result here. ZS-N2N is intentionally fitted to that noisy test crop, while N2V is trained on patches from separate scenes. These are different training protocols and the table is a preliminary comparison, not a controlled comparison of model capacity.
-  \item \textbf{The reference configuration is not identical.} The RGB N2V reference starts with 64 U-Net channels and recommends longer training. This implementation uses 32 initial channels. The notebook setup text also says 3.0 times patch coverage, but the training loop actually visits each of the 492 patches once per epoch. The report follows the executed code.
   \item \textbf{Reproducibility needs one more pass.} The scene split uses seed 681 and the ZS-N2N model seed is set. The N2V training cell does not set the PyTorch seed for model initialization and masking, so the exact N2V score may vary between runs.
 \end{itemize}
 
