@@ -18,7 +18,7 @@ METHODS = ('noisy', 'bm3d', 'nlm')
 
 
 def denoise(image, method):
-    # Preserve the calls, float32 conversion and clipping used in the saved run.
+   
     if method == 'bm3d':
         result = np.asarray(bm3d.bm3d_rgb(image, sigma_psd=0.20), dtype=np.float32)
     elif method == 'nlm':
@@ -33,14 +33,14 @@ def denoise(image, method):
 
 
 def save_csv(path, rows, fields):
-    # Replace the snapshot only after it is fully written.
+    
     temporary = path.with_suffix('.tmp')
     with temporary.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows({key: row[key] for key in fields} for row in rows)
-    # Windows can briefly lock the destination while a viewer reads it.
-    # Keep the old snapshot intact and retry the atomic replacement.
+
+ 
     for attempt in range(12):
         try:
             temporary.replace(path)
@@ -110,7 +110,7 @@ def run_validation(data, output, repo, threads=2, limit=None):
                 raise ValueError(f'Non-finite measurement for {method}: {row["id"]}')
             values.append(dict(id=row['id'], psnr_db=psnr, ssim=ssim, seconds=elapsed))
             save_csv(folder / 'per_crop.csv', values, ('id', 'psnr_db', 'ssim', 'seconds'))
-            # Fixed example indices chosen before looking at the new model's scores.
+           
             if index in (0, 60, 119):
                 example_dir = output / 'examples' / row['id']
                 example_dir.mkdir(parents=True, exist_ok=True)
