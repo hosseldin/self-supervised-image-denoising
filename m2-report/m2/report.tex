@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Milestone 2: Implementation and Preliminary Results
+% Project 17: Self-Supervised Real-World Image Denoising Without Paired Data
+% CSE 681 Digital Image Processing
+%
+% Build: pdflatex report -> bibtex report -> pdflatex report -> pdflatex report
+% ============================================================
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\graphicspath{{figures/}{m2-report/m2/figures/}{self-supervised-image-denoising/m2-report/m2/figures/}}
+
+\title{\LARGE Progress Report \\[4pt]
+\large Self-Supervised Real-World Image Denoising Without Paired Data}
+\author{
+  Mennatalla Mostafa Mohamed Kamal Ibrahem \and
+  Malak Ali Mahrous Ali \and
+  Hossam Eldin Mahmoud Atta Mohamed Ali
+}
+\date{Milestone 2, 4 December 2026 \\{} CSE 681, Digital Image Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Phone images contain real sensor noise, and collecting a clean target for every noisy image is difficult. We implemented two self-supervised methods on SIDD: Zero-Shot Noise2Noise, fitted to one noisy crop, and Noise2Void, trained on noisy patches with selected pixels hidden. On the first held-out 256 by 256 crop, Zero-Shot Noise2Noise improved PSNR from 31.026 to 32.890 dB and SSIM from 0.61650 to 0.72109. Noise2Void produced 28.015 dB and 0.53112 after 20 epochs, below the noisy crop at 31.026 dB and 0.61650. These are preliminary results from one crop per method; the DND benchmark has not yet been run.
+\end{abstract}
+
+\section{Recap}
+\label{sec:recap}
+We are testing whether a denoiser can learn from noisy images without using clean images as training targets. The experiments use SIDD Small sRGB, which contains real smartphone noise and clean references \citep{abdelhamed2018sidd}. The clean images are kept out of training and used only to calculate PSNR and SSIM after denoising. The implementation is in the repository's \href{https://github.com/hosseldin/self-supervised-image-denoising/tree/m2_n2n_n2v}{\texttt{m2\_n2n\_n2v} branch}. The comparison baseline is the same noisy crop before denoising. AI assistance was used for code scaffolding and debugging; all reported numbers come from the executed notebooks.
+
+\section{Implementation Status}
+\label{sec:status}
+
+\subsection{Baseline Reproduction}
+Both notebooks load SIDD Small sRGB through KaggleHub. The N2V notebook uses seed 681 to split by scene: scenes 001, 003, 005, 008, 009 and 010 for training, 002 and 004 for validation, and 006 and 007 for testing. It extracts 492 noisy training patches and 124 validation patches. The ZS-N2N notebook evaluates the first 256 by 256 crop from the first held-out capture. Clean references are excluded from both training losses and used only for evaluation.
+
+For this report, the baseline is the noisy input crop in the M2 notebooks. It scores 31.026 dB PSNR and 0.61650 SSIM under the same evaluation settings as the denoised output. These results do not include a classical or supervised denoiser.
+
+\begin{table}[h]
+\centering
+\caption{SIDD scene split and data used by the M2 notebooks.}
+\label{tab:split}
+\begin{tabular}{@{}l l r l@{}}
+\toprule
+\textbf{Split} & \textbf{Scenes} & \textbf{Captures} & \textbf{M2 use} \\
+\midrule
+Train & 001, 003, 005, 008, 009, 010 & 91 & N2V training patches \\
+Validation & 002, 004 & 30 & N2V validation patches \\
+Test & 006, 007 & 39 & Held-out crop evaluation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Your Method}
+\paragraph{Zero-Shot Noise2Noise.}
+The original Noise2Noise method uses two noisy observations of the same scene \citep{lehtinen2018noise2noise}. If the target noise is zero mean and independent of the input noise, minimizing squared error between the noisy images has the same expected minimizer as training against the clean image. ZS-N2N adapts this idea to one noisy image by creating two views, without requiring a dataset or a known noise distribution \citep{mansour2023zsn2n}. A diagram of the original noisy input and target arrangement is linked in the references \citep{noise2noiseFigure}.
+
+For each non-overlapping 2 by 2 block, our notebook averages opposite diagonals:
+\begin{equation}
+D_1(y)=\frac{y_{0,1}+y_{1,0}}{2},\qquad
+D_2(y)=\frac{y_{0,0}+y_{1,1}}{2}.
+\end{equation}
+Each view is half the crop's height and width. The network estimates the noise residual, which is subtracted from the input:
+\begin{equation}
+\hat{x}=y-f_\theta(y).
+\end{equation}
+The network has two 3 by 3 convolutions with 48 channels and LeakyReLU, followed by a 1 by 1 RGB output convolution, for 22,275 parameters.
+
+The residual loss trains each noisy view to predict the opposite view. The consistency loss compares two paths: denoise the original crop and then downsample, or downsample first and then denoise. The notebook sums these terms:
+\begin{align}
+\mathcal{L}_{\mathrm{res}} &= \frac{1}{2}\Bigl(
+\|D_1(y)-f_\theta(D_1(y))-D_2(y)\|_2^2
++\|D_2(y)-f_\theta(D_2(y))-D_1(y)\|_2^2\Bigr), \\
+\mathcal{L}_{\mathrm{cons}} &= \frac{1}{2}\sum_{i=1}^{2}
+\|D_i(y)-f_\theta(D_i(y))-D_i(y-f_\theta(y))\|_2^2, \\
+\mathcal{L} &= \mathcal{L}_{\mathrm{res}}+\mathcal{L}_{\mathrm{cons}}.
+\end{align}
+Training uses Adam at $10^{-3}$ for 3,000 updates, with the learning rate halved every 1,000 updates. One model is fitted to the selected noisy crop. The CPU run took 689.8 seconds.
+
+\paragraph{Noise2Void.}
+Noise2Void hides selected pixels and trains a network to predict them from their neighbourhood \citep{krull2019noise2void}. It does not need a supplied noise level such as a known Gaussian standard deviation. It does rely on the noise at a hidden pixel having zero mean and being independent of the context used to predict it. Noise2Self describes this requirement through pixel-wise $\mathcal{J}$-invariance \citep{batson2019noise2self}. That assumption is challenging for SIDD sRGB, where camera processing can correlate neighbouring noise values \citep{zhou2020awgn}.
+
+For a patch $y$ and a set of masked pixels $J$, the notebook replaces each selected value before prediction and measures the loss only at those locations:
+\begin{equation}
+\tilde{y}_{p,c}=\operatorname{neighbourhoodMean}(y,p,c),\quad p\in J,
+\qquad
+\mathcal{L}(\theta)=\frac{1}{3|J|}\sum_{p\in J}\sum_{c\in\{R,G,B\}}
+\left(f_\theta(\tilde{y})_{p,c}-y_{p,c}\right)^2.
+\end{equation}
+The hidden noisy values remain the training targets, but they are not supplied at those input locations.
+
+Our notebook hides 8 pixels in each 64 by 64 patch, about 0.195 percent of its 4,096 pixels. It replaces each hidden value with the mean of an 11 by 11 neighbourhood, excluding the center, and computes mean squared error only at hidden RGB pixels. The U-Net has three downsampling levels, batch normalization, skip connections, and 32 initial channels. It was trained on 492 patches with batch size 32, Adam at $4\times10^{-4}$, and 20 epochs. Training took 613.8 seconds on CPU. Training loss fell from 0.129158 to 0.001177. Validation loss was lowest at epoch 18, at 0.017004, and ended at 0.019252. The notebook keeps the final weights rather than reloading the best checkpoint.
+
+The RGB reference notebook uses 64 initial channels and the same patch size, batch size, learning rate, and masked-pixel fraction. It uses the \texttt{uniform\_withCP} neighbourhood manipulator and radius 5, and recommends 100 to 200 epochs while demonstrating 20 \citep{bnsreenu2021}. We use a local neighbourhood mean and 32 initial channels. The two videos and the Ultralytics article give general explanations of self-supervised denoising and its pairwise and blind-spot ideas \citep{n2vvideo1,n2vvideo2,ultralytics2025}.
+
+\begin{table}[h]
+\centering
+\caption{Method settings used for the preliminary M2 runs.}
+\label{tab:settings}
+\begin{tabular}{@{}p{0.15\linewidth}p{0.23\linewidth}p{0.30\linewidth}p{0.22\linewidth}@{}}
+\toprule
+\textbf{Method} & \textbf{Training input} & \textbf{Model and objective} & \textbf{Optimization} \\
+\midrule
+ZS-N2N & One noisy $256\times256$ crop, converted to two $128\times128$ views & 22,275-parameter residual CNN; symmetric residual and consistency losses & 3,000 updates; Adam $10^{-3}$; halve rate every 1,000 updates; 689.8 s CPU \\
+N2V & 492 noisy $64\times64$ patches; 124 validation patches & RGB U-Net with 32 initial channels; masked-pixel MSE & 20 epochs; batch 32; Adam $4\times10^{-4}$; 613.8 s CPU \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminary Results}
+\label{sec:results}
+Table~\ref{tab:prelim} reports the outputs printed by the two notebooks. The changes are relative to the noisy input crop, not to another denoiser.
+
+\begin{table}[ht]
+\centering
+\caption{M2 results on the first held-out 256 by 256 crop.}
+\label{tab:prelim}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{PSNR (dB)} & \textbf{$\Delta$ PSNR} & \textbf{SSIM} & \textbf{$\Delta$ SSIM} \\
+\midrule
+Noisy input & 31.026 & n/a & 0.61650 & n/a \\
+Zero-Shot Noise2Noise & 32.890 & +1.864 & 0.72109 & +0.10459 \\
+Noise2Void & 28.015 & -3.011 & 0.53112 & -0.08538 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ZS-N2N improved both metrics on this crop. In the plotted result, the grain is reduced, although the image remains noisy. This is one crop and one image-specific fit, so it does not establish an average result across SIDD.
+
+N2V did not improve this crop. Its PSNR and SSIM are both lower than the noisy input, and the displayed result has a visible color cast. The loss curves show that the training loss fell, but that alone does not show that the denoised image is better. The validation loss also rose after its lowest value at epoch 18.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\linewidth]{m2_n2n.png}
+\par\medskip
+\includegraphics[width=0.88\linewidth]{m2_n2v.png}
+\caption{Notebook outputs on the same selected crop. Top: ZS-N2N improves PSNR and SSIM over the noisy input. Bottom: N2V has lower PSNR and SSIM and shows a color shift. Each panel also shows the noisy input and clean reference.}
+\label{fig:prelim}
+\end{figure}
+
+These are two qualitative examples, one output from each method, on the same crop. More crops are needed before describing either result as representative of the dataset.
+
+\section{Challenges \& Deviations from the M1 Plan}
+\label{sec:challenges}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{The N2V result is below the noisy input.} The blind-spot idea depends on noise being unpredictable from neighbouring pixels. SIDD sRGB noise is spatially correlated, which weakens that condition. There is also an implementation issue to check: training replaces selected pixels, but the current prediction cell feeds the unmasked crop to a standard U-Net. At prediction time, the network can therefore see each pixel it is asked to denoise. The current N2V score is a negative preliminary result, not a successful denoising result.
+  \item \textbf{The N2V run is short.} The reference demonstration uses 20 epochs but recommends 100 to 200. The notebook uses 20 epochs, ends after the best observed validation loss, and does not reload the best checkpoint. Longer training alone may not fix the inference issue or the SIDD noise assumption.
+  \item \textbf{One crop is not a full test.} Both methods have a single crop result here. ZS-N2N is intentionally fitted to that noisy test crop, while N2V is trained on patches from separate scenes. These are different training protocols and the table is a preliminary comparison, not a controlled comparison of model capacity.
+  \item \textbf{The reference configuration is not identical.} The RGB N2V reference starts with 64 U-Net channels and recommends longer training. This implementation uses 32 initial channels. The notebook setup text also says 3.0 times patch coverage, but the training loop actually visits each of the 492 patches once per epoch. The report follows the executed code.
+  \item \textbf{Reproducibility needs one more pass.} The scene split uses seed 681 and the ZS-N2N model seed is set. The N2V training cell does not set the PyTorch seed for model initialization and masking, so the exact N2V score may vary between runs.
+\end{itemize}
+
+\section{Updated Work Breakdown \& MVP Status}
+\label{sec:workbreakdown}
+The M1 MVP has not been reached yet. Both M2 notebooks run through training or image-specific fitting, prediction, scoring and visualization, but the original MVP called for N2V to be evaluated on the held-out SIDD crops with a neighbour-average control. The current result is one crop per method, and N2V is below the noisy input. We report this as preliminary progress, not a completed denoising comparison.
+
+\begin{table}[h]
+\centering
+\caption{Updated milestone task allocation.}
+\label{tab:tasks}
+\begin{tabular}{@{}p{0.12\linewidth}p{0.26\linewidth}p{0.26\linewidth}p{0.26\linewidth}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Student A} & \textbf{Student B} & \textbf{Student C} \\
+\midrule
+M2 (Wk 6) -- completed & SIDD loading, scene split, and N2V patch preparation & ZS-N2N crop fit and N2V training run & PSNR, SSIM, notebook figures, and preliminary comparison \\
+M3 (Wk 9) -- planned & Obtain and prepare complete DND data & Correct N2V masked-pixel inference and retain the best validation checkpoint & Evaluate more held-out SIDD crops, run DND benchmark, and prepare final report and demo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The DND benchmark is still outstanding. It has not been run, and the DND archive currently available to the project is incomplete. Until complete data is available, we cannot report DND numbers.
+
+\section{Next Steps}
+\label{sec:next}
+First, change N2V prediction so each pixel is predicted without exposing its original value, then rerun the crop test. Save and reload the checkpoint with the lowest validation loss, set the PyTorch seed, and compare several held-out crops. After that, run the DND benchmark when the complete dataset is available. Report both positive and negative outcomes without selecting crops based on their scores.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
