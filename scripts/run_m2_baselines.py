@@ -33,7 +33,7 @@ def main():
             parser.error('--threads must be positive')
         if args.limit is not None and not 1 <= args.limit <= 120:
             parser.error('--limit must be between 1 and 120')
-        # Set these before importing NumPy or the native filter libraries.
+       
         for name in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
             os.environ[name] = str(args.threads)
         from c17.baselines import run_validation
