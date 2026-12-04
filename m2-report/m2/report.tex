@@ -64,7 +64,7 @@ Test & 006, 007 & 39 & Held-out crop evaluation \\
 \end{tabular}
 \end{table}
 
-\subsection{Your Method}
+\subsection{Our Method}
 \paragraph{Zero-Shot Noise2Noise.}
 The original Noise2Noise method uses two noisy observations of the same scene \citep{lehtinen2018noise2noise}. If the target noise is zero mean and independent of the input noise, minimizing squared error between the noisy images has the same expected minimizer as training against the clean image. ZS-N2N adapts this idea to one noisy image by creating two views, without requiring a dataset or a known noise distribution \citep{mansour2023zsn2n}. A diagram of the original noisy input and target arrangement is linked in the references \citep{noise2noiseFigure}.
 
@@ -134,14 +134,14 @@ Table~\ref{tab:prelim} reports the outputs printed by the two notebooks. The cha
 \midrule
 Noisy input & 31.026 & n/a & 0.61650 & n/a \\
 Zero-Shot Noise2Noise & 32.890 & +1.864 & 0.72109 & +0.10459 \\
-Noise2Void & 28.015 & -3.011 & 0.53112 & -0.08538 \\
+Noise2Void & 27.095 & -3.931 & 0.54116 & -0.07534 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 ZS-N2N improved both metrics on this crop. In the plotted result, the grain is reduced, although the image remains noisy. This is one crop and one image-specific fit, so it does not establish an average result across SIDD.
 
-N2V did not improve this crop. Its PSNR and SSIM are both lower than the noisy input, and the displayed result has a visible color cast. The loss curves show that the training loss fell, but that alone does not show that the denoised image is better. The validation loss also rose after its lowest value at epoch 18.
+N2V did not improve this crop. After switching to masked-pixel inference, its PSNR is 27.095 dB and SSIM is 0.54116, still below the noisy input at 31.026 dB and 0.61650. The updated figure shows the masked-inference output. The loss curves show that training loss fell, but that alone does not show that the denoised image is better. Validation loss was lowest at epoch 18.
 
 \begin{figure}[h]
 \centering
@@ -157,8 +157,8 @@ These are two qualitative examples, one output from each method, on the same cro
 \section{Challenges \& Deviations from the M1 Plan}
 \label{sec:challenges}
 \begin{itemize}[leftmargin=*]
-  \item \textbf{The N2V result is below the noisy input.} The blind-spot idea depends on noise being unpredictable from neighbouring pixels. SIDD sRGB noise is spatially correlated, which weakens that condition. There is also an implementation issue to check: training replaces selected pixels, but the current prediction cell feeds the unmasked crop to a standard U-Net. At prediction time, the network can therefore see each pixel it is asked to denoise. The current N2V score is a negative preliminary result, not a successful denoising result.
-  \item \textbf{The N2V run is short.} The reference demonstration uses 20 epochs but recommends 100 to 200. The notebook uses 20 epochs, ends after the best observed validation loss, and does not reload the best checkpoint. Longer training alone may not fix the inference issue or the SIDD noise assumption.
+  \item \textbf{The N2V result is below the noisy input.} The blind-spot idea depends on noise being unpredictable from neighbouring pixels. SIDD sRGB noise is spatially correlated, which weakens that condition. We corrected prediction to hide each target pixel using 256 offset-grid passes. The rerun still does not improve the selected crop, so this remains a negative preliminary result.
+  \item \textbf{The N2V run is short.} The reference demonstration uses 20 epochs but recommends 100 to 200. The notebook uses 20 epochs, validation loss was lowest at epoch 18, and prediction uses the final epoch weights rather than a saved best checkpoint. Longer training alone may not address the SIDD noise assumption.
   \item \textbf{One crop is not a full test.} Both methods have a single crop result here. ZS-N2N is intentionally fitted to that noisy test crop, while N2V is trained on patches from separate scenes. These are different training protocols and the table is a preliminary comparison, not a controlled comparison of model capacity.
   \item \textbf{The reference configuration is not identical.} The RGB N2V reference starts with 64 U-Net channels and recommends longer training. This implementation uses 32 initial channels. The notebook setup text also says 3.0 times patch coverage, but the training loop actually visits each of the 492 patches once per epoch. The report follows the executed code.
   \item \textbf{Reproducibility needs one more pass.} The scene split uses seed 681 and the ZS-N2N model seed is set. The N2V training cell does not set the PyTorch seed for model initialization and masking, so the exact N2V score may vary between runs.
@@ -177,7 +177,7 @@ The M1 MVP has not been reached yet. Both M2 notebooks run through training or i
 \textbf{Milestone} & \textbf{Student A} & \textbf{Student B} & \textbf{Student C} \\
 \midrule
 M2 (Wk 6) -- completed & SIDD loading, scene split, and N2V patch preparation & ZS-N2N crop fit and N2V training run & PSNR, SSIM, notebook figures, and preliminary comparison \\
-M3 (Wk 9) -- planned & Obtain and prepare complete DND data & Correct N2V masked-pixel inference and retain the best validation checkpoint & Evaluate more held-out SIDD crops, run DND benchmark, and prepare final report and demo \\
+M3 (Wk 9) -- planned & Obtain and prepare complete DND data & Finalize and document the self-supervised models & Evaluate on SIDD and DND, and prepare the final report and demo \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -186,7 +186,9 @@ The DND benchmark is still outstanding. It has not been run, and the DND archive
 
 \section{Next Steps}
 \label{sec:next}
-First, change N2V prediction so each pixel is predicted without exposing its original value, then rerun the crop test. Save and reload the checkpoint with the lowest validation loss, set the PyTorch seed, and compare several held-out crops. After that, run the DND benchmark when the complete dataset is available. Report both positive and negative outcomes without selecting crops based on their scores.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Run the DND benchmark.} DND is still outstanding. The archive currently available to the project is incomplete, so obtain the complete benchmark data, run the evaluation, and report its results separately from SIDD.
+\end{enumerate}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

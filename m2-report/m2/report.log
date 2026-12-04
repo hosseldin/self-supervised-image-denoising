@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.4)  4 DEC 2026 05:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.4)  4 DEC 2026 06:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -507,18 +507,13 @@ Underfull \hbox (badness 1701) in paragraph at lines 179--180
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 180--180
-[]\T1/cmr/m/n/10.95 Correct N2V masked-
+Underfull \hbox (badness 5036) in paragraph at lines 180--180
+[]\T1/cmr/m/n/10.95 Finalize and doc-u-ment
  []
 
 
-Underfull \hbox (badness 2334) in paragraph at lines 180--181
-[]\T1/cmr/m/n/10.95 Evaluate more held-out
- []
-
-
-Underfull \hbox (badness 1859) in paragraph at lines 180--181
-\T1/cmr/m/n/10.95 SIDD crops, run DND
+Underfull \hbox (badness 1708) in paragraph at lines 180--181
+[]\T1/cmr/m/n/10.95 Evaluate on SIDD and
  []
 
 (report.bbl [5]
@@ -551,16 +546,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 0B67F68FF7B8E588821A81FF1BB224FE;1236.
+(rerunfilecheck)             Checksum: 582BEBD6DD16A03D39ECC963FE08EFC9;1231.
  ) 
 Here is how much of TeX's memory you used:
- 13068 strings out of 467871
- 203949 string characters out of 5417892
+ 13074 strings out of 467871
+ 204076 string characters out of 5417892
  633455 words of memory out of 5000000
- 41757 multiletter control sequences out of 15000+600000
+ 41762 multiletter control sequences out of 15000+600000
  642200 words of font info for 76 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,12n,79p,715b,576s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,715b,580s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\LENOVO\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ect
 i1095.pk> <C:\Users\LENOVO\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
 600\tcrm1095.pk> <C:\Users\LENOVO\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
@@ -581,9 +576,16 @@ ts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/LENOVO/AppData/Local/Programs/M
 iKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/LENOVO/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/LENOVO/AppDat
 a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on report.pdf (6 pages, 1642876 bytes).
+Output written on report.pdf (6 pages, 1643607 bytes).
 PDF statistics:
- 596 PDF objects out of 1000 (max. 8388607)
- 40 named destinations out of 1000 (max. 500000)
+ 599 PDF objects out of 1000 (max. 8388607)
+ 41 named destinations out of 1000 (max. 500000)
+ 75 words of extra memory for PDF output out of 10000 (max. 10000000)
+
+:/Users\LENOVO\Downloads\computer_vision\self-supervised-ima
+ge-denoising\m2-report\m2\report.pdf (6 pages, 1643607 bytes).
+PDF statistics:
+ 599 PDF objects out of 1000 (max. 8388607)
+ 41 named destinations out of 1000 (max. 500000)
  75 words of extra memory for PDF output out of 10000 (max. 10000000)
 
