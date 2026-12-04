@@ -110,6 +110,13 @@ def run_validation(data, output, repo, threads=2, limit=None):
                 raise ValueError(f'Non-finite measurement for {method}: {row["id"]}')
             values.append(dict(id=row['id'], psnr_db=psnr, ssim=ssim, seconds=elapsed))
             save_csv(folder / 'per_crop.csv', values, ('id', 'psnr_db', 'ssim', 'seconds'))
+            # Fixed example indices chosen before looking at the new model's scores.
+            if index in (0, 60, 119):
+                example_dir = output / 'examples' / row['id']
+                example_dir.mkdir(parents=True, exist_ok=True)
+                np.save(example_dir / f'{method}.npy', prediction)
+                if method == 'noisy':
+                    np.save(example_dir / 'clean.npy', clean)
             if index == 0:
                 examples[method] = prediction.copy()
                 examples['clean'] = clean
