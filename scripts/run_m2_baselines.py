@@ -1,4 +1,4 @@
-"""Prepare SIDD crops or run the M2 classical baselines on a CPU."""
+
 import argparse
 import os
 from pathlib import Path
