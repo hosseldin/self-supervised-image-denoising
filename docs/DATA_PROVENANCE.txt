@@ -1,0 +1,21 @@
+C17 M2 data provenance
+
+Dataset: SIDD-Small sRGB, by Abdelrahman Abdelhamed, Stephen Lin and Michael S. Brown.
+Original dataset page: https://abdokamel.github.io/sidd/
+Recorded download source (mirror):
+https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset
+
+The supplied images are the project's fixed 256 x 256 cropped derivatives:
+364 noisy training crops, 120 paired validation crops and 156 paired test crops.
+Training rows contain no clean-target paths. This package does not contain the
+full-resolution SIDD archive or the DND dataset.
+
+data/m1/provenance.json records the original local archive hash and scene split.
+results/verification/manifest.csv records capture IDs and crop coordinates.
+Input-file hashes for this new run are stored with its checkpoints and results.
+These hashes identify the local files; they do not claim official verification
+of a mirror archive against a publisher-provided checksum.
+
+SIDD_LICENSE.txt and SIDD_ORIGINAL_README.txt preserve the existing attribution
+and source records. The historical phrase "verified SIDD Small archive" in the
+attribution record refers to the local checks, not a direct official download.
