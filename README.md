@@ -7,10 +7,19 @@ Implementation and evaluation of self-supervised image denoising on real-world s
 
 ### Current status: M1 and M2 classical baselines
 
-This branch contains the M1 baseline experiment and the M2
-validation results. In the M2 run, BM3D and NLM were
-tested on the same 120 SIDD validation crops, using the
-settings selected during M1.
+This branch contains Mennatalla's data preparation and classical baseline
+contribution: the M1 experiment and M2 BM3D/NLM validation results. Both filters
+were tested on the same 120 SIDD validation crops, using the settings selected
+during M1.
+
+Malak's self-supervised experiments are in the
+[`m2_n2n_n2v` branch](https://github.com/hosseldin/self-supervised-image-denoising/tree/m2_n2n_n2v):
+[ZS-N2N](https://github.com/hosseldin/self-supervised-image-denoising/blob/m2_n2n_n2v/notebooks/m2_n2n.ipynb)
+and [N2V](https://github.com/hosseldin/self-supervised-image-denoising/blob/m2_n2n_n2v/notebooks/m2_n2v.ipynb).
+BM3D and NLM provide the classical comparison required by the milestone plan.
+The neural notebook results currently describe one test crop, while the
+M2 classical results summarized here cover 120 validation crops. A direct comparison
+requires evaluating the methods on the same crops with the same metric settings.
 
 BM3D gave the higher average PSNR: 38.149 dB, compared with
 36.527 dB for NLM. NLM was much faster, so keeping both
@@ -19,11 +28,27 @@ methods helps show the trade-off between quality and speed.
 The M1 test results and M2 validation results are reported
 separately because they use different image splits.
 
-The two M2 runs use the same validation crops and filter settings.
-The earlier run recorded four CPU threads; the later Colab run requested two
-through its runtime and environment settings. BM3D retained its default native
-profile in both runs. Timings depend on the machine and library implementation,
-so the difference between runs is not evidence of a change in filter quality.
+Three recorded M2 baseline runs are kept separately:
+
+| Result folder | Purpose |
+| --- | --- |
+| [`results/m2_baselines/`](results/m2_baselines/) | Earlier local M2 validation run. |
+| [`results/mennatalla_m2_2026_11_22/`](results/mennatalla_m2_2026_11_22/) | Student Colab run; source of the classical baseline table in the revised M2 report and the summary above. |
+| [`results/m2_classical_2026_12_04/`](results/m2_classical_2026_12_04/) | Additional local rerun with its own measurements, figures, input hashes and environment record. |
+
+The runs use the same 120 validation crops and filter settings. The earlier
+local run recorded four CPU threads; the November Colab run and December local
+rerun requested two through their runtime and environment settings. BM3D
+retained its default native profile. Timings depend on the machine and library
+implementation, so they should be read with each run's environment information.
+
+The [Colab table](results/mennatalla_m2_2026_11_22/comparison.csv) reports
+BM3D at 38.149 dB and a median time of 16.821 seconds per crop; the
+[December rerun](results/m2_classical_2026_12_04/comparison.csv) reports
+38.148 dB and 5.908 seconds per crop, after rounding. The unrounded PSNR
+difference is about 0.0000185 dB. These are separate measurements with unchanged
+filter settings, not evidence of an improvement from parameter tuning.
+Keep the original CSV files, summaries and recorded timings for each run.
 
 #### **Objectives**
 
@@ -262,7 +287,8 @@ src/c17/baselines.py        # BM3D/NLM evaluation and output figures
 src/c17/metrics.py          # unchanged shared RGB PSNR/SSIM formula
 results/
   m2_baselines/            # earlier M2 validation results
-  mennatalla_m2_2026_11_22/ # later Colab validation results
+  mennatalla_m2_2026_11_22/ # Colab results used for the report's classical table
+  m2_classical_2026_12_04/  # additional local baseline rerun and its metadata
   verification/            # manifest and source information used by the checks
   figures/                 # M1 figures
 report/m1/                 # M1 proposal, source and bibliography
@@ -294,10 +320,12 @@ The DND benchmark (M3) is a separate dataset with its own terms — review befor
 
 Per course policy §9.1: code scaffolding for the baseline notebook was AI-assisted.
 
-The M1 results come from `notebooks/m1_baselines.ipynb`. The M2 validation
-results are saved separately in `results/m2_baselines/` and
-`results/mennatalla_m2_2026_11_22/`. The two review scripts check those saved
-measurements; they do not rerun denoising.
+The M1 results come from `notebooks/m1_baselines.ipynb`. The two review
+scripts check the saved M2 measurements in `results/m2_baselines/` and
+`results/mennatalla_m2_2026_11_22/`; they do not rerun denoising.
+The additional local rerun is stored separately in
+`results/m2_classical_2026_12_04/`, with its own environment and protocol record.
 
 The standalone M2 runner and its setup documentation were also prepared with
 AI assistance. New runs are separate from the recorded student Colab run.
+
