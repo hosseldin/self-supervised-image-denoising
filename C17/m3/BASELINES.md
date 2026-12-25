@@ -44,12 +44,22 @@ python scripts/run_m2_baselines.py prepare --sidd-dir "../SIDD_Small_sRGB_Only/D
 python RUN_C17.py --data ../prepared --output ../example --limit 1
 ```
 
-For all 156 pairs, run `python RUN_C17.py --data ../prepared --output ../full_baselines`.
-Use a new output folder each time.
+To run all 156 crops:
 
-Different PNG encoders can save the same crop with different file hashes.
-The runner first checks each file against the recorded SHA-256. If it differs,
-the decoded 256 × 256 RGB pixels must match the [reference hashes](results/verification/test_rgb_sha256.csv)
-for that crop and role. These hashes cover the raw 8-bit RGB bytes in row order,
-from the 312 original PNGs verified against the saved measurements.
-The run records how many files matched by pixels in `config.json`.
+```sh
+python RUN_C17.py --data ../prepared --output ../full_baselines
+```
+
+Use a new output folder each time. The results are saved in `config.json`, `per_crop.csv` and `summary.json`.
+
+### Image check
+
+The script checks the SHA-256 of each image before it starts. Sometimes the same crop gets a different file hash because it was saved with a different PNG encoder. In that case, the script compares the pixels with the saved pixel hashes of our original 312 images (156 noisy and 156 clean). If the pixels are different too, it stops.
+
+`config.json` shows how many images were matched by pixels.
+
+## Data references
+
+- [Data source](docs/DATA_PROVENANCE.txt)
+- [Original SIDD README](docs/SIDD_ORIGINAL_README.txt)
+- [SIDD license](docs/SIDD_LICENSE.txt)
