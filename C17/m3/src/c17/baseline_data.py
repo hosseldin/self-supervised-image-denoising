@@ -1,6 +1,5 @@
-"""Prepare the recorded M2 validation split without needing training code."""
+"""Prepare the M2 validation data."""
 import csv
-import json
 from pathlib import Path
 import zipfile
 
@@ -20,7 +19,7 @@ def fixed_manifest(repo):
 
 
 def prepare_validation_zip(archive_path, output, repo):
-    """Import only the images and manifest from the supplied validation ZIP."""
+    """Extract the validation images and manifest from the ZIP."""
     archive_path, output = Path(archive_path), Path(output)
     if digest(archive_path) != VALIDATION_ZIP_SHA256:
         raise ValueError('This is not the recorded Mennatalla_M2_Run_Data.zip')
@@ -33,7 +32,7 @@ def prepare_validation_zip(archive_path, output, repo):
         prefix = 'M2_Run/data/m1/'
         if archive.read(prefix + 'manifest.csv') != manifest.read_bytes():
             raise ValueError('Archive manifest differs from the recorded split')
-        # Extract an explicit allow-list; ignore all code stored in the old ZIP.
+        # make sure all needed files exist before extracting
         for name in names:
             archive.getinfo(prefix + name)
         output.mkdir(parents=True, exist_ok=False)
@@ -45,7 +44,7 @@ def prepare_validation_zip(archive_path, output, repo):
 
 
 def prepare_directory(source, output, repo):
-    """Recreate the fixed crops from an extracted SIDD-Small sRGB directory."""
+    """Create the same crops from an extracted SIDD-Small folder."""
     source, output = Path(source), Path(output)
     manifest = fixed_manifest(repo)
     rows = manifest_rows(manifest)
@@ -86,14 +85,14 @@ def prepare_directory(source, output, repo):
                     target.parent.mkdir(parents=True, exist_ok=True)
                     image.crop((x, y, x + 256, y + 256)).convert('RGB').save(target)
         print(f'Prepared {index}/160 captures', flush=True)
-    # Keep the recorded order and exact manifest bytes, including empty training targets.
+    # copy the original manifest as is
     (output / 'manifest.csv').write_bytes(manifest.read_bytes())
     write_json(output / 'provenance.json', {
-        'source': 'User-supplied extracted SIDD-Small sRGB directory',
+        'source': 'Extracted SIDD-Small sRGB folder',
         'mirror': 'https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset',
         'manifest_sha256': digest(manifest), 'source_file_sha256': source_hashes,
         'crop_rule': '256px centered at quarter positions, row-major; submitted M1',
         'counts': {'train': 364, 'val': 120, 'test': 156}, 'seed': 681,
-        'note': 'Hashes identify this local input copy; no official checksum verification is claimed.'
+        'note': 'Hashes are for this local copy, not official checksums'
     })
     print(f'Prepared the fixed 364/120/156 split in {output}', flush=True)
