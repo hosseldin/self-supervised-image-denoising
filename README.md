@@ -1,68 +1,45 @@
 # Self-Supervised Real-World Image Denoising Without Paired Data
 
-**Project 17** — CSE 681 Digital Image Processing team project.
+**Project 17**, CSE 681 Digital Image Processing team project.
 
-Implementation and evaluation of self-supervised image denoising on real-world sensor
-noise (SIDD), compared against classical filtering and, if time allows, a supervised
-baseline.
+Self-supervised denoising of real camera noise on SIDD and DND, compared with classical
+filtering. The final report is [`m3-report/m3/report.pdf`](m3-report/m3/report.pdf).
 
-**Current status: Milestone 2 in progress.** The classical baselines (BM3D, NLM) are
-implemented, calibrated and scored. M2 implementation notebooks for Zero-Shot Noise2Noise
-and Noise2Void are in place; training and broader test-set comparisons are still in progress.
+## Methods
 
-**Objectives**
-- Implement a self-supervised denoiser (no clean/noisy pairs required).
-- Evaluate on real sensor noise vs. a classical filter and a supervised baseline.
+- **BM3D and non-local means** (baselines), calibrated on the SIDD validation split.
+- **Zero-Shot Noise2Noise**, a 22k-parameter network fitted to the single noisy image.
+- **Noise2Void**, a small U-Net trained on noisy patches with hidden pixels.
 
-**Compute tier:** GPU-light (M1 ran entirely on CPU).
+## Results
 
-## What We Are Doing
+Mean over the four 256x256 crops of the first SIDD test capture
+([`m3_sidd_comparison.ipynb`](notebooks/m3_sidd_comparison.ipynb)):
 
-In M1, we used SIDD to compare classical denoising methods on noisy smartphone images.
-SIDD also gives us clean references, but we do not use them to train the M2 models. We
-keep them for checking PSNR and SSIM after denoising.
+| Method | PSNR (dB) | SSIM | Runtime per crop (s) |
+|---|---|---|---|
+| Noisy input | 32.395 | 0.6771 | |
+| BM3D | 43.883 | 0.9822 | 16.7 |
+| Noise2Void | 30.067 | 0.6387 | 109 |
+| Zero-Shot Noise2Noise | 34.191 | 0.7676 | 1797 |
 
-There are a few ways to approach image denoising:
+Zero-Shot Noise2Noise without the consistency loss reaches 33.504 dB and 0.7375.
 
-- **Supervised:** train on noisy images paired with clean targets. CNNs and U-Nets are
-  common choices. We have not added a supervised baseline yet.
-- **Self-supervised:** train without clean targets. In
-  [`m2_n2n.ipynb`](notebooks/m2_n2n.ipynb), we fit Zero-Shot Noise2Noise to one noisy crop
-  at a time. In [`m2_n2v.ipynb`](notebooks/m2_n2v.ipynb), Noise2Void learns to predict
-  pixels that we hide from the input.
-- **Classical:** use filters without training a model. The BM3D and NLM baseline, its
-  calibration, and evaluation are in [`m1_baselines.ipynb`](notebooks/m1_baselines.ipynb).
+Classical filters on all 156 SIDD test crops
+([`m1_baselines.ipynb`](notebooks/m1_baselines.ipynb)):
 
-For a general overview of self-supervised denoising, including pairwise methods, see this
-[Ultralytics article](https://www.ultralytics.com/blog/self-supervised-learning-for-denoising-a-step-by-step-breakdown#pairwise-image-denoising-methods).
-
----
-
-## Results (M1)
-
-Mean over **156 held-out test crops** from 2 scenes never used for calibration.
-Reproduced by running [`notebooks/m1_baselines.ipynb`](notebooks/m1_baselines.ipynb).
-
-| Method | Parameter | PSNR (dB) | SSIM | s/crop |
-|---|---|---|---|---|
-| Noisy input | — | 28.166 | 0.5096 | — |
-| **BM3D** | `sigma_psd` = 0.20 | **38.440** | **0.9360** | 5.12 |
-| NLM | `h` = 0.08 | 36.717 | 0.9248 | 0.18 |
-
-BM3D improves on the noisy input by **+10.27 dB**. Both parameters are interior optima of
-the search grid, not boundary selections.
-
-Raw outputs: `results/split.json`, `results/calibration.json`, `results/test_results.json`,
-`results/figures/`.
-
----
+| Method | Parameter | PSNR (dB) | SSIM |
+|---|---|---|---|
+| Noisy input | | 28.166 | 0.5096 |
+| NLM | `h` = 0.08 | 36.717 | 0.9248 |
+| BM3D | `sigma_psd` = 0.20 | 38.440 | 0.9360 |
 
 ## Setup
 
-Requires **Python 3.10+** (developed and run on 3.14.6, Windows 11).
+Developed with Python 3.14.6 on Windows 11, CPU only.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/hosseldin/self-supervised-image-denoising
 cd self-supervised-image-denoising
 python -m venv .venv
 .venv\Scripts\activate        # Windows
@@ -70,94 +47,59 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### Dataset
+## Data
 
-SIDD-Small sRGB (~6.2 GB) is pulled from a Kaggle mirror and cached outside the repo.
+- **SIDD-Small sRGB** (about 6.2 GB), MIT License
+  ([project page](https://abdokamel.github.io/sidd/), checked 1 November 2026). The
+  notebooks download it from a
+  [Kaggle mirror](https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset)
+  through `kagglehub`, which needs a free Kaggle account.
+- **DND** (about 12 GB zip). Download with a registered account from the
+  [DND website](https://noise.visinf.tu-darmstadt.de/) and save it as
+  `../dnd_data-local/dnd_2017.zip`, next to the repository folder. The notebook reads it
+  without extracting.
 
-1. Run [`notebooks/store_sidd.ipynb`](notebooks/store_sidd.ipynb) — needs a free Kaggle
-   account. It downloads and extracts 160 noisy/ground-truth capture pairs.
-2. Run [`notebooks/m1_baselines.ipynb`](notebooks/m1_baselines.ipynb) — resolves the
-   dataset path through `kagglehub`, so no path needs hardcoding.
+## Reproducing the report
 
-On a TLS-inspecting corporate network the `truststore` cell is required; without it Kaggle
-requests fail with `CERTIFICATE_VERIFY_FAILED`.
+Run the notebooks from the `notebooks/` folder.
 
----
+| Notebook | Produces |
+|---|---|
+| `save_sidd.ipynb` | SIDD download |
+| `m1_baselines.ipynb` | scene split, BM3D and NLM calibration and scores |
+| `m2_n2n.ipynb` | Zero-Shot Noise2Noise |
+| `m2_n2v.ipynb` | Noise2Void |
+| `m3_sidd_comparison.ipynb` | comparison table, ablation and figures (about 2 hours on CPU) |
+| `m3_n2n_dnd.ipynb` | Zero-Shot Noise2Noise on DND; set `cropsThisRun` for the number of crops |
 
-## Reproducibility
+The seed is 681 throughout. SIDD is split by scene, so no scene appears in two splits:
 
-- **Single seed: `SEED = 681`**, set in the protocol-constants cell. It governs the scene
-  shuffle and the calibration subsample — the only stochastic choices in M1.
-- **Scene-level split.** SIDD-Small is 160 captures of 10 *physical scenes* (field 2 of
-  the directory name). Captures of one scene differ only by phone, ISO and exposure, so
-  splitting per capture would leak scene content into the test set. We split 6/2/2 on the
-  scene:
+| Split | Scenes | Captures |
+|---|---|---|
+| train | 001, 003, 005, 008, 009, 010 | 91 |
+| validation | 002, 004 | 30 |
+| test | 006, 007 | 39 |
 
-  | Split | Scenes | Captures | Crops |
-  |---|---|---|---|
-  | train | 001, 003, 005, 008, 009, 010 | 91 | 364 |
-  | val | 002, 004 | 30 | 120 |
-  | test | 006, 007 | 39 | 156 |
+PSNR and SSIM are computed on RGB values in [0, 1] with a 4-pixel border removed. SSIM
+uses an 11-pixel Gaussian window, sigma 1.5 and population covariance.
 
-  Train crops are reserved for the M2 self-supervised model and are unused in M1.
-- **Cropping.** Four fixed, non-overlapping 256x256 crops per capture, centred on the
-  quarter points of each axis. Deterministic — no random crop sampling.
-- **Scoring.** PSNR and SSIM on clipped `[0,1]` RGB, 4-pixel border discarded, identical
-  for every method. SSIM is Gaussian-weighted (11-px window, sigma 1.5, population
-  covariance); SSIM values are not comparable across implementations that differ here.
-- **Calibration.** Each filter's single parameter is selected by mean validation PSNR over
-  `{0.02, 0.04, 0.08, 0.12, 0.16, 0.20, 0.24}`. Test scenes are untouched during
-  calibration. Because BM3D costs ~5–8 s per crop, calibration uses a seeded 24-crop
-  subsample of the 120 validation crops (`N_CALIB`); set `N_CALIB = None` to sweep all.
+To build the report, from `m3-report/m3/`:
 
-### Known limitations
-
-- Only **2 held-out scenes**, so the generalization estimate is weak. Per-crop standard
-  deviations are recorded in `results/test_results.json` (BM3D PSNR std 4.39 dB).
-- Calibration uses a 24-crop subsample, so the selected parameters are not guaranteed
-  globally optimal.
-- This is a **local cropped holdout**, not the official SIDD benchmark. Numbers here are
-  not comparable to published SIDD leaderboard entries.
-
-
+```bash
+pdflatex report && bibtex report && pdflatex report && pdflatex report
+```
 
 ## Layout
 
 ```
-notebooks/
-  store_sidd.ipynb      # dataset download (run first)
-  m1_baselines.ipynb    # M1 deliverable: split, metrics, BM3D/NLM, results
-  m2_n2n.ipynb          # M2: Zero-Shot Noise2Noise
-  m2_n2v.ipynb          # M2: Noise2Void
-results/                # generated: JSON metrics, figures, LaTeX table
-report/m1/              # M1 proposal (LaTeX source + bibliography)
+notebooks/      one or more notebooks per milestone
+m1-results/     saved M1 scores and figures
+m3-results/     M3 scores
+m1-report/  m2-report/  m3-report/    LaTeX sources
 requirements.txt
 ```
 
-The notebooks are self-contained — there is no importable package to install.
-
----
-
-## Dataset licence & attribution
-
-SIDD is released under the **MIT License** (dataset and associated code repositories), per
-the [official project page](https://abdokamel.github.io/sidd/). Verified 1 Nov 2026.
-
-If you use this data, cite:
-
-> A. Abdelhamed, S. Lin, M. S. Brown. "A High-Quality Denoising Dataset for Smartphone
-> Cameras." *CVPR*, 2018.
-
-We obtained SIDD-Small through a
-[Kaggle mirror](https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset)
-because the official host (`http://130.63.97.225/share/...`) was unreachable from our
-network. The mirror's contents match the official `_ReadMe.txt`: 160 scene instances,
-322 files, 6.16 GB.
-
-The DND benchmark (M3) is a separate dataset with its own terms — review before use.
-
 ## AI-tool usage
 
-Per course policy §9.1: code scaffolding for the baseline notebook was AI-assisted. All
-reported numbers were produced by executing `notebooks/m1_baselines.ipynb` in this
-repository and are reproducible from it.
+An AI assistant was used for code scaffolding, debugging and drafting report text. All
+reported numbers come from executed notebooks in this repository.
