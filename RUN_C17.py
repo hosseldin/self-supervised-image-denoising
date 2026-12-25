@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 from importlib.metadata import version
+from io import BytesIO
 import json
 import math
 import os
@@ -16,6 +17,8 @@ ROOT = Path(__file__).resolve().parent
 M3 = ROOT / "C17/m3"
 RESULTS = M3 / "results"
 MANIFEST = RESULTS / "verification/manifest.csv"
+RGB_HASHES = RESULTS / "verification/test_rgb_sha256.csv"
+RGB_TABLE_SHA256 = "a9b77f83bae8c72a6d62ee6cfd604db8f2a37613d9b5ce688c309c0e6f83fd98"
 METHODS = ("noisy", "bm3d", "nlm")
 
 
@@ -92,6 +95,44 @@ def check_saved() -> list[dict]:
     return test
 
 
+def matches_rgb(png: bytes, expected: str) -> bool:
+    """Compare the decoded RGB bytes of a single 256 x 256 test crop."""
+    from PIL import Image
+
+    try:
+        with Image.open(BytesIO(png), formats=["PNG"]) as image:
+            # The IHDR bit depth matters because Pillow can decode 16-bit RGB as 8-bit.
+            if (image.size != (256, 256) or image.mode != "RGB"
+                    or image.n_frames != 1 or png[24] != 8):
+                return False
+            image.verify()
+        # Pillow requires reopening after verify().
+        with Image.open(BytesIO(png), formats=["PNG"]) as image:
+            return hashlib.sha256(image.tobytes()).hexdigest() == expected
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        return False
+
+
+def verify_inputs(data: Path, test: list[dict]) -> int:
+    """Check every requested pair before filtering and count re-encoded PNGs."""
+    check(digest(data / "manifest.csv") == digest(MANIFEST), "Input manifest mismatch")
+    check(digest(RGB_HASHES) == RGB_TABLE_SHA256, "RGB reference table mismatch")
+    files = rows(RESULTS / "test_noisy/per_crop.csv")
+    pixels = rows(RGB_HASHES)
+    reencoded = 0
+    for crop, record, rgb in zip(test, files[:len(test)], pixels[:len(test)], strict=True):
+        check(crop["id"] == record["id"] == rgb["id"], "Test crop order mismatch")
+        for key in ("noisy", "clean"):
+            png = (data / crop[key]).read_bytes()
+            if hashlib.sha256(png).hexdigest() == record[key + "_sha256"]:
+                continue
+            # PNG compression can change the file hash without changing any pixels.
+            check(matches_rgb(png, rgb[key + "_rgb_sha256"]),
+                  f"Input mismatch for {crop['id']} ({key})")
+            reencoded += 1
+    return reencoded
+
+
 def evaluate(data: Path, output: Path, test: list[dict]) -> None:
     for var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ[var] = "2"
@@ -101,16 +142,13 @@ def evaluate(data: Path, output: Path, test: list[dict]) -> None:
     from c17.data import read_image, write_json
     from c17.metrics import score
 
-    check(digest(data / "manifest.csv") == digest(MANIFEST), "Input manifest mismatch")
-    expected = rows(RESULTS / "test_noisy/per_crop.csv")
-    for crop, record in zip(test, expected[:len(test)], strict=True):
-        for key in ("noisy", "clean"):
-            check(digest(data / crop[key]) == record[key + "_sha256"],
-                  f"Input mismatch for {crop['id']} ({key})")
+    reencoded = verify_inputs(data, test)
+    print(f"PASS | Checked {2 * len(test)} PNGs ({reencoded} matched by RGB)")
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "config.json", {
         "split": "test", "count": len(test), "split_seed": 681,
         "methods": METHODS, "manifest_sha256": digest(MANIFEST),
+        "rgb_table_sha256": RGB_TABLE_SHA256, "pngs_matched_by_rgb": reencoded,
         "settings": read(RESULTS / "test_bm3d/protocol.json")["filter_settings"],
         "python": sys.version, "device": "cpu", "requested_threads": 2,
         "versions": {name: version(name) for name in

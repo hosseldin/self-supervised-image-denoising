@@ -40,4 +40,16 @@ Then prepare the data and try one crop:
 
 ```sh
 python -m pip install -r requirements-m2.txt
-python scripts/run_m2_baselines.py prepare --sidd-dir "../SIDD_Small_sRGB_Only/Data" 
+python scripts/run_m2_baselines.py prepare --sidd-dir "../SIDD_Small_sRGB_Only/Data" --output ../prepared
+python RUN_C17.py --data ../prepared --output ../example --limit 1
+```
+
+For all 156 pairs, run `python RUN_C17.py --data ../prepared --output ../full_baselines`.
+Use a new output folder each time.
+
+Different PNG encoders can save the same crop with different file hashes.
+The runner first checks each file against the recorded SHA-256. If it differs,
+the decoded 256 × 256 RGB pixels must match the [reference hashes](results/verification/test_rgb_sha256.csv)
+for that crop and role. These hashes cover the raw 8-bit RGB bytes in row order,
+from the 312 original PNGs verified against the saved measurements.
+The run records how many files matched by pixels in `config.json`.
