@@ -5,6 +5,18 @@
 Self-supervised denoising of real camera noise on SIDD and DND, compared with classical
 filtering. The final report is [`m3-report/m3/report.pdf`](m3-report/m3/report.pdf).
 
+The Milestone 3 code and report are on the
+[`m3_dnd_n2n`](https://github.com/hosseldin/self-supervised-image-denoising/tree/m3_dnd_n2n)
+branch.
+
+## Milestones
+
+| Milestone | Work | Report | Notebooks |
+|---|---|---|---|
+| M1 | scene split, BM3D and NLM baselines | [PDF](m1-report/m1/c17-report.pdf) | `m1_baselines.ipynb` |
+| M2 | Zero-Shot Noise2Noise and Noise2Void | [PDF](m2-report/m2/report.pdf) | `m2_n2n.ipynb`, `m2_n2v.ipynb` |
+| M3 | comparison with BM3D, loss ablation, DND crop, final report | [PDF](m3-report/m3/report.pdf) | `m3_sidd_comparison.ipynb`, `m3_n2n_dnd.ipynb` |
+
 ## Methods
 
 - **BM3D and non-local means** (baselines), calibrated on the SIDD validation split.
@@ -12,6 +24,8 @@ filtering. The final report is [`m3-report/m3/report.pdf`](m3-report/m3/report.p
 - **Noise2Void**, a small U-Net trained on noisy patches with hidden pixels.
 
 ## Results
+
+![M3 comparison on the four SIDD test crops](m3-report/m3/figures/sidd_comparison.png)
 
 Mean over the four 256x256 crops of the first SIDD test capture
 ([`m3_sidd_comparison.ipynb`](notebooks/m3_sidd_comparison.ipynb)):
@@ -39,7 +53,7 @@ Classical filters on all 156 SIDD test crops
 Developed with Python 3.14.6 on Windows 11, CPU only.
 
 ```bash
-git clone https://github.com/hosseldin/self-supervised-image-denoising
+git clone -b m3_dnd_n2n https://github.com/hosseldin/self-supervised-image-denoising
 cd self-supervised-image-denoising
 python -m venv .venv
 .venv\Scripts\activate        # Windows
