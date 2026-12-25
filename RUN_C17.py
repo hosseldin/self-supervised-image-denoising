@@ -47,8 +47,7 @@ def check_saved() -> list[dict]:
         subprocess.run([sys.executable, "-E", "-B", str(ROOT / "scripts" / script)],
                        cwd=ROOT, check=True)
 
-    # The M2 checks above cover the split and scene leakage. Require the
-    # exact same manifest before comparing the M3 test rows.
+    # M3 must use the same manifest as M2 (split and leakage already checked above)
     manifest_hash = digest(MANIFEST)
     check(manifest_hash == digest(ROOT / "results/verification/manifest.csv"),
           "M3 has a different crop manifest")
@@ -89,14 +88,14 @@ def check_saved() -> list[dict]:
               f"{method} timing mismatch")
         print(f"{method:8} {summary['psnr_db']:9.4f}   {summary['ssim']:.5f}   "
               f"{summary['median_seconds']:12.6f}")
-    print("PASS | Saved classical results agree with the per-crop records.")
+    print("PASS | Summaries match per-crop results")
     return test
 
 
 def evaluate(data: Path, output: Path, test: list[dict]) -> None:
     for var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ[var] = "2"
-    # Use the M3 filters and the shared metric implementation from the repo.
+    # M3 filters + shared metrics
     sys.path[:0] = [str(M3 / "src"), str(ROOT / "src")]
     from c17.baselines import denoise
     from c17.data import read_image, write_json
@@ -158,7 +157,7 @@ def main() -> None:
     if args.data:
         out = args.output.resolve()
         for saved in (ROOT / "results", RESULTS, args.data.resolve()):
-            check(not out.is_relative_to(saved), "Keep new outputs outside saved evidence and inputs")
+            check(not out.is_relative_to(saved), "Output folder can't be inside results or data")
         evaluate(args.data.resolve(), out, test[:args.limit])
 
 
