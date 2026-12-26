@@ -33,7 +33,7 @@ Prepared data in this package are cropped sRGB derivatives of SIDD-Small,
 downloaded from the Kaggle mirror used in this project:
 https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset
 
-The archive's SHA-256 is recorded in results/verification/provenance.json
+The archive's SHA-256 is recorded in data-preparation/verification/provenance.json
 to identify the exact downloaded copy used. This does not claim verification
 against an official checksum published by the dataset authors.
 

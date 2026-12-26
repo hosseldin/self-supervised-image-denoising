@@ -39,7 +39,7 @@ The clean images are only used to calculate the scores, not in the filtering. Th
 Then prepare the data and try one crop:
 
 ```sh
-python -m pip install -r requirements-m2.txt
+python -m pip install -r m2/requirements-m2.txt
 python scripts/run_m2_baselines.py prepare --sidd-dir "../SIDD_Small_sRGB_Only/Data" --output ../prepared
 python RUN_C17.py --data ../prepared --output ../example --limit 1
 ```
