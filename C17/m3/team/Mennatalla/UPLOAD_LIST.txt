@@ -1,0 +1,24 @@
+مسؤوليتك: مصدر وتقسيم SIDD ونتائج BM3D/NLM. راجعي إعدادات sigma_psd=0.20 وh=0.08 ونفس الـ156 صورة.
+
+دي قائمة ملفات مسؤوليتك داخل m3/ في المستودع، وليست مشروعًا منفصلًا يعمل وحده.
+للتشغيل نزلي كل C17_M3_Reproduction_XX.zip من Reproduction_Assets وافكيهم في نفس المكان، مع ملفي SIDD، واتبعي README.
+بعد مراجعتك ارفعي ملفاتك على نفس فرع m3-final المتفق عليه؛ لا تغيّري نتائج M1/M2.
+لا تكتبي إنك نفذتِ/نفذت تشغيلًا أو مراجعة مستقلة إلا إذا حدث فعلًا.
+
+m3/docs/DATA_PROVENANCE.txt
+m3/docs/SIDD_LICENSE.txt
+m3/docs/SIDD_ORIGINAL_README.txt
+m3/results/test_bm3d/per_crop.csv
+m3/results/test_bm3d/protocol.json
+m3/results/test_bm3d/summary.json
+m3/results/test_nlm/per_crop.csv
+m3/results/test_nlm/protocol.json
+m3/results/test_nlm/summary.json
+m3/results/test_noisy/per_crop.csv
+m3/results/test_noisy/protocol.json
+m3/results/test_noisy/summary.json
+m3/results/verification/manifest.csv
+m3/results/verification/provenance.json
+m3/src/c17/baseline_data.py
+m3/src/c17/baselines.py
+m3/src/c17/data.py
