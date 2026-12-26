@@ -1,0 +1,13 @@
+{
+  "stage": "M3, declared before new training or test scoring",
+  "seed": 681,
+  "preserved_history": "M1/M2 files and their recorded numbers remain unchanged; new runs get new directories.",
+  "training": {"architecture": "Malak M2 N2VUNet base32 unchanged", "train_crops": 364, "patch_size": 64, "patches_per_crop_per_epoch": 2, "epochs": 30, "batch_size": 16, "adam_lr": 0.0004, "mask_stride": 4, "replacement_radius": 5, "augmentation": "random rotations and horizontal flip", "targets": "noisy RGB only"},
+  "selection": "lowest fixed noisy masked MSE over centre 64x64 patches of all 120 validation crops; no clean reference is loaded",
+  "main_evaluation": {"split": "all 156 test crops", "methods": ["noisy", "BM3D sigma_psd=0.20", "NLM h=0.08", "frozen N2V stride4"], "metric": "unchanged M1/M2 RGB PSNR and Gaussian SSIM, 4px border"},
+  "n2n_scope": {"reason": "original 3000-step per-image CPU adaptation cost; retain as an explicitly separate matched three-crop comparison", "test_indices": [0, 78, 155], "steps": 3000, "adam_lr": 0.001, "lr_step": 1000, "lr_gamma": 0.5, "model": "unchanged Malak M2 22275-parameter residual CNN"},
+  "ablation": {"factor": "masked inference grid stride", "values": [4, 8], "same_frozen_checkpoint": true, "validation_indices": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110], "changes_to_headline_after_ablation": "none; stride4 remains predeclared"},
+  "qualitative_examples": "test indices 0,78,155 for matched five-method panels; additionally identify worst N2V-minus-noisy test crop as a clearly labelled failure example",
+  "dnd": "export frozen N2V stride4 on all 1000 official sRGB crops; report only official server scores, and retain pending status until returned",
+  "limits": "No claim that real sRGB noise satisfies independent zero-mean assumptions. No claim that a higher PSNR than BM3D is guaranteed. No old-model DND score may be attributed to this checkpoint."
+}

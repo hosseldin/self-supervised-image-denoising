@@ -1,0 +1,21 @@
+{
+  "submission_id": 12551,
+  "name": "C17 M3 N2V U-Net seed 681",
+  "visibility": "private",
+  "track": "sRGB",
+  "status": "official_evaluation_complete",
+  "accepted_file_count": 50,
+  "accepted_crop_count": 1000,
+  "queue_confirmed_observed_utc": "2026-12-08T11:48:33Z",
+  "queue_source_url": "https://noise.visinf.tu-darmstadt.de/start_evaluation/?submission_id=12551",
+  "server_message": "Your submission is queued for evaluation. We will notify you when your results are ready.",
+  "upload_url": "https://noise.visinf.tu-darmstadt.de/fileupload/?submission_id=12551",
+  "checkpoint_sha256": "93f1770f5b17f125d531cc01ea542f862f05474ec033cc48975e58ea3c6a5821",
+  "submitted_runtime_seconds": 7.893752,
+  "runtime_scope": "Median inference time over the first 640 DND crops; excludes loading and MAT writing; desktop activity was not controlled.",
+  "source_of_creation_confirmation": "DND browser redirected from Create Submission to the upload URL for submission 12551.",
+  "official_psnr_db": 27.9929,
+  "official_ssim": 0.6815,
+  "official_source_url": "https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20N2V%20U-Net%20seed%20681_12551",
+  "official_observed_utc": "2026-12-08 12:10:14 UTC"
+}

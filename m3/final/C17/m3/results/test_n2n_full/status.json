@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "complete_crops": 156,
+  "summary": {
+    "method": "n2n",
+    "split": "test",
+    "scope": "full_split",
+    "count": 156,
+    "psnr_db": 36.596637340148135,
+    "ssim": 0.8782613968093711,
+    "median_seconds": 90.14085090005392
+  },
+  "completed_utc": "2026-12-09T13:11:06.517862+00:00"
+}

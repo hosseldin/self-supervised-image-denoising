@@ -1,0 +1,14 @@
+{
+  "status": "shared_copies_verified",
+  "scope": "Recorded N2N DND model states and MAT prediction bundles only",
+  "private_drive_copy_verified": true,
+  "model_count": 1000,
+  "prediction_bundle_count": 50,
+  "shared_weights_archive": "C17_M3_Reproduction_13.zip",
+  "shared_weights_archive_uploaded": true,
+  "shared_predictions_uploaded": true,
+  "note": "All 50 shared prediction copies match the private official submission files. The shared model archive matches its verified local bytes. Original private copies are preserved.",
+  "predictions_url": "https://drive.google.com/drive/folders/134XvKjuYZN_Xc-j5UbX9T-7zLOpD_2iT",
+  "weights_url": "https://drive.google.com/file/d/1C99IrjZDw09RO7c8y9W6KswzdEVYO9vr/view?usp=drivesdk",
+  "sharing": "Anyone with the link can read; explicitly authorized by the owner."
+}

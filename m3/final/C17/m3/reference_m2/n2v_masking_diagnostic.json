@@ -1,0 +1,13 @@
+{
+  "seed": 0,
+  "earlier_position": [
+    42,
+    44
+  ],
+  "changed_hidden_target": [
+    44,
+    48
+  ],
+  "input_change_at_other_masked_pixel": 0.0020833611488342285,
+  "finding": "A hidden target can affect another input replacement. Center exclusion alone does not remove this dependency."
+}

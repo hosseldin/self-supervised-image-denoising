@@ -1,0 +1,19 @@
+The official server returned 27.993 dB PSNR and 0.68150 SSIM for this checkpoint (submission 12551). Evidence: \url{https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20N2V%20U-Net%20seed%20681_12551}. The recorded median export inference time is 7.918 seconds per crop on the Intel GPU backend. It excludes loading and MAT-file writing, retains all recorded samples, and is not a controlled comparison with the SIDD CPU timings. The submission form recorded 7.893752 seconds per crop, the median of the first 640 crops available when the request was created; the export median above uses all 1,000 recorded crops. 
+
+The official server separately returned 35.838 dB PSNR and 0.90450 SSIM for the frozen ZS-N2N recipe on all 1,000 sRGB crops (private submission 12562). Evidence: \url{https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20ZS-N2N%20PD4%20D4%20seed%20681_12562}. Each crop receives its own noisy-only model. Twenty independent models are computed together with grouped convolutions; weights and optimizer moments are not shared. The GPU backend uses Tesla T4, PyTorch 2.14.1+cu130 and Python 3.13.16, float32 with TF32 and mixed precision disabled. The architecture, loss, 64-pixel patches, pixel-shuffle stride 4, 3,000 steps, eight D4 transforms and seed 681 remain fixed from SIDD validation; DND scores do not select settings. Median batch-compute/20 is 2.518 seconds per crop, including adaptation and inference. This is throughput normalized across independent parallel models, not single-crop latency; it excludes loading, progress checkpoints and MAT writes. It is not directly comparable with serial CPU timings. The required submission form recorded 2.512135 seconds from the first 640 crops available at request creation; the median above includes all 1,000 crops. 
+
+\begin{table}[htbp]\centering\small
+\caption{Official project results and external benchmark context. BM3D is the published sRGB row on the official DND website \citep{dndbenchmark2026}, not a rerun of our SIDD-tuned filter. The diffusion value is reported by \citet{cheng2025blindspot}; training recipes and compute differ.}\label{tab:dnd}
+\begin{tabular}{lrr}
+\toprule
+DND sRGB method & PSNR (dB) & SSIM \\
+\midrule
+M3 N2V U-Net & 27.993 & 0.68150 \\
+M3 ZS-N2N (selected) & 35.838 & 0.90450 \\
+BM3D (published) & 34.51 & 0.8507 \\
+Blind-Spot Guided Diffusion & 38.99 & 0.943 \\
+\bottomrule\end{tabular}\end{table}
+
+\FloatBarrier
+
+For literature context, Blind-Spot Guided Diffusion reports 38.99 dB/0.943 on DND and 37.98 dB/0.944 on the official SIDD benchmark \citep{cheng2025blindspot}. The latter uses a different benchmark population from our local SIDD split and is not a matched comparison. We do not reproduce that method or imply that its training data and compute budget match ours.

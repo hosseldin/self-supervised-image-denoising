@@ -1,0 +1,21 @@
+DND private submission 12562 — M3 ZS-N2N
+
+Submitted name: C17 M3 ZS-N2N PD4 D4 seed 681
+Track: sRGB; no variance-stabilizing transform.
+Scope: 50 official source images, 20 crops each, 1000 independent noisy-only models.
+Selection: frozen SIDD validation recipe; patch 64, PD stride 4, 3000 steps,
+Adam 0.001, StepLR(1000, 0.5), eight D4 transforms, seed 681.
+Backend: Colab Tesla T4, PyTorch 2.14.1+cu130, Python 3.13.16, two CPU threads,
+float32; TF32 and mixed precision disabled. Twenty independent grouped models;
+no shared parameters, training examples or optimizer moments.
+Official result: 35.8381 dB PSNR / 0.9045 SSIM.
+Source: https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20ZS-N2N%20PD4%20D4%20seed%20681_12562
+Export identity: c5b0debb66b1797c94a0c56eee0cbc3444dc00328b4b94f278338ab19b918725
+Median batch-compute/20: 2.518321 seconds per crop.
+The required submission form recorded 2.512135 seconds
+from the first 640 crops available at request creation.
+The report median above instead includes all 1000 crops.
+This includes adaptation plus inference, excludes loading/checkpoint/MAT writing,
+and is throughput-normalized, not single-crop latency or a CPU speedup claim.
+The source, all MAT pixel hashes and all independent model states were audited.
+Audit integrity is distinct from the official server quality score.

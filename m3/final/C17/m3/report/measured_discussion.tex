@@ -1,0 +1,8 @@
+BM3D has the highest mean PSNR on the matched 156-crop test split. The selected ZS-N2N configuration obtains 36.597 dB / 0.8783, changing mean PSNR by +8.430 dB relative to noisy input, -1.844 dB relative to BM3D and +7.957 dB relative to N2V. It exceeds noisy-input PSNR on 155/156 crops and BM3D on 12/156. These crop counts are descriptive and do not establish significance across independent scenes.
+
+On the original three displayed crops, the new N2N recipe averages 39.174 dB versus 33.089 dB for the archived original recipe. Both use those same three crop IDs; the contrast changes multiple declared settings and is a small-sample check, not a full-test estimate of the original recipe or an isolated causal attribution.
+
+The N2V checkpoint changes mean PSNR by +0.473 dB relative to noisy input, and by -7.886 dB relative to its untrained neighbour-average control. Its improvement over noisy input alone therefore does not establish a benefit from learning beyond that interpolation control. The visible grid in the labelled N2V failure remains a limitation of that model.
+
+N2N selection used a small, previously used validation subset. The calibration difference can overestimate generalization; the full-test table reports the frozen recipe without further tuning. The full N2N run records 2 optimization steps over 30 seconds (the longest is 55,064.5 seconds); 0 crops were reloaded from progress checkpoints. All measured times remain in the median; long steps are not automatically attributed to sleep. The new four-thread timing is not a controlled speed comparison with the original two-thread run.
+

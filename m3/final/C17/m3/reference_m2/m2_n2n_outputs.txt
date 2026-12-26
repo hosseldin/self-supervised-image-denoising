@@ -1,0 +1,34 @@
+Note: you may need to restart the kernel to use updated packages.
+
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+device: cpu
+
+SIDD captures: 160
+SIDD scenes: 10
+
+held-out scenes: ['006', '007']
+held-out captures: 39
+sample capture: 0118_006_N6_00100_00025_3200_L
+image shape: (3120, 4208, 3)
+
+M1 crops: 4 of size (256, 256, 3)
+
+view shapes: (1, 3, 128, 128) (1, 3, 128, 128)
+
+<Figure size 1100x400 with 3 Axes>
+parameters: 22275
+
+training crop: 0
+
+epoch 1000 loss 0.000200 rate 0.0005
+epoch 2000 loss 0.000199 rate 0.00025
+epoch 3000 loss 0.000198 rate 0.000125
+seconds: 689.8
+
+noisy  PSNR 31.026 dB SSIM 0.61650
+denoised PSNR 32.890 dB SSIM 0.72109
+
+<Figure size 1200x400 with 3 Axes>

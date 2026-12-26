@@ -1,0 +1,21 @@
+\begin{table}[htbp]\centering\small
+\caption{Controlled pixel-shuffle ablation proposed in M1: identical U-Net, 20 epochs, 48-pixel patches, seed and 12 validation crops. These models are separate from the headline checkpoint.}\label{tab:pd}
+\begin{tabular}{lrrr}
+\toprule
+PD stride & PSNR (dB) & SSIM & Median s/crop \\
+\midrule
+1 & 25.774 & 0.5672 & 5.670 \\
+2 & 27.191 & 0.6700 & 5.939 \\
+5 & 27.449 & 0.7034 & 15.692 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Inference-only mask ablation: one frozen headline checkpoint and the same 12 validation crops. Stride 4 remains the predeclared test configuration.}\label{tab:mask}
+\begin{tabular}{lrrr}
+\toprule
+Mask stride & PSNR (dB) & SSIM & Median s/crop \\
+\midrule
+4 & 27.428 & 0.5427 & 4.489 \\
+8 & 27.411 & 0.5422 & 18.066 \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.72\linewidth]{pd_ablation.png}
+\caption{The controlled pixel-shuffle comparison on the declared validation subset. Lines connect tested conditions, not intermediate measurements.}\end{figure}

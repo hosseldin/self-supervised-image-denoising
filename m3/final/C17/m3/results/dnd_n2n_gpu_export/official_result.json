@@ -1,0 +1,16 @@
+{
+  "submission_id": 12562,
+  "name": "C17 M3 ZS-N2N PD4 D4 seed 681",
+  "track": "sRGB",
+  "visibility": "private",
+  "status": "official_evaluation_complete",
+  "psnr_db": 35.8381,
+  "ssim": 0.9045,
+  "count": 1000,
+  "source_image_count": 50,
+  "uses_vst": false,
+  "export_fingerprint_sha256": "c5b0debb66b1797c94a0c56eee0cbc3444dc00328b4b94f278338ab19b918725",
+  "source_url": "https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20ZS-N2N%20PD4%20D4%20seed%20681_12562",
+  "observed_utc": "2026-12-09T16:51:49.846093+00:00",
+  "precision_note": "Values transcribed exactly as displayed in the official My Results sRGB table."
+}

@@ -1,0 +1,21 @@
+{
+  "m3_folder": "https://drive.google.com/drive/folders/1gGaBCZe9MVqKaDLCL0mSmZBZyhpKXVyI",
+  "reproduction_assets": "https://drive.google.com/drive/folders/1GEh8Oy4DnSu7kIYHK6ZRVbla2IqGOuwO",
+  "sidd_train": {
+    "url": "https://drive.google.com/file/d/17vkTB0zjIm2zuMAiBIV4AENxoRRm-NEj/view?usp=drivesdk",
+    "bytes": 49115006,
+    "md5": "8e72e66d18371523f9f6b1c622061556"
+  },
+  "sidd_evaluation": {
+    "url": "https://drive.google.com/file/d/1OxrMnt_9cKEs5LzxZVMK8o-1LkxLMEDA/view?usp=drivesdk",
+    "bytes": 57353271,
+    "md5": "5f32cfde91576f97042afc3df51f487d"
+  },
+  "sharing": "Inherited project-folder permissions were preserved. The team must confirm the grader can access required artifacts before submission.",
+  "presentation": "https://docs.google.com/presentation/d/145Zv4iCxQ8n4G6V_mo4Y2RPVimEwagXlNu3OH0QfBU4/edit",
+  "dnd_submission_bundles": "https://drive.google.com/drive/folders/1JcEfX7oqlvjZnl7aj2xL0KAr2jFox7AU",
+  "dnd_bundles_manifest": "https://drive.google.com/file/d/1c_bjpXRCxkv1j3ncoyE7YHOwazUI-Kw8/view",
+  "dnd_export_readme": "https://drive.google.com/file/d/1tzKAp2x9dQL0KPqCyoX6jS0_d3fDjNTz/view",
+  "dnd_n2n_submission_bundles": "https://drive.google.com/drive/folders/134XvKjuYZN_Xc-j5UbX9T-7zLOpD_2iT",
+  "dnd_n2n_models": "https://drive.google.com/file/d/1C99IrjZDw09RO7c8y9W6KswzdEVYO9vr/view?usp=drivesdk"
+}

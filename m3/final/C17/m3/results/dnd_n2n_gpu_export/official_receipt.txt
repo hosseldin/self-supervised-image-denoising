@@ -1,0 +1,12 @@
+Official DND result observed on 2026-12-09 16:51:43 UTC
+Submission 12562: C17 M3 ZS-N2N PD4 D4 seed 681
+Manage Submissions status: processed; visibility: Private
+Results row, copied from the official sRGB table:
+Name: C17 M3 ZS-N2N PD4 D4 seed 681
+Uses VST: 0
+Denoised on: srgb
+PSNR on sRGB: 35.8381
+SSIM on sRGB: 0.9045
+Source: https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20ZS-N2N%20PD4%20D4%20seed%20681_12562
+Scope: 50 accepted MAT bundles, containing all 1000 official crops. The local full export audit passed before queueing.
+The official_result.json binds these displayed scores to the exact export signature and bundle hashes. These are server-reported values, not locally inferred metrics.

@@ -1,0 +1,25 @@
+{
+  "declared_utc": "2026-12-08T15:15:39Z",
+  "stage": "Extension requested after the initial M3 delivery; plan written before new validation or test scores",
+  "purpose": "Evaluate ZS-N2N on all 156 fixed SIDD test crops and attempt a validation-selected improvement",
+  "preserve": "The original three-crop 3000-step run, M1/M2, frozen N2V and its official DND result remain unchanged",
+  "seed": 681,
+  "model": "Same Malak M2 residual CNN, 22275 parameters",
+  "calibration_indices": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110],
+  "recipes": [
+    {"name": "original_full", "patch_size": 0, "pd_stride": 1},
+    {"name": "patch64_pd1", "patch_size": 64, "pd_stride": 1},
+    {"name": "patch64_pd2", "patch_size": 64, "pd_stride": 2},
+    {"name": "patch64_pd4", "patch_size": 64, "pd_stride": 4}
+  ],
+  "checkpoints": [500, 1500, 3000],
+  "inference_candidates": ["single", "eight_transform_average"],
+  "optimizer": {"name": "Adam", "lr": 0.001, "decay_step": 1000, "decay_gamma": 0.5},
+  "patch_sampling": "For patch recipes, choose a phase and 64x64 noisy patch at every update; random rotations and horizontal flips; no clean targets",
+  "selection": "Highest mean PSNR over the same 12 validation crops. Candidates within 0.01dB of the highest use the shortest median measured adaptation-plus-inference time. The original-full 3000-step single-output candidate provides the matched calibration reference.",
+  "reference_usage": "Clean validation images are loaded only after noisy adaptation and all candidate predictions for that crop are complete. They select global settings, never gradient targets or per-test-image stopping.",
+  "freeze_before_test": "Write selected configuration with calibration IDs and result hashes, then process every test crop with the identical frozen recipe. No test-score-driven retuning.",
+  "test": {"count": 156, "order": "preserved manifest order", "metrics": "unchanged RGB PSNR and Gaussian SSIM, 4-pixel border"},
+  "timing": "Record actual wall-clock adaptation and inference time separately, requested CPU threads, checkpoints/resumes and long scheduling gaps. Do not replace measured times with estimated runtimes.",
+  "limits": "Validation contains earlier calibration crops and is not an independent held-out test. Test scenes were inspected earlier. Improvement and superiority to BM3D are not guaranteed. DND12551 evaluates N2V only, not this N2N extension."
+}

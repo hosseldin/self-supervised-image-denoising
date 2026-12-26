@@ -1,0 +1,27 @@
+M3 N2N DND — saved predictions and model states
+
+Official private submission 12562: 35.8381 dB PSNR, 0.9045 SSIM.
+There are 50 MAT bundles containing 1,000 sRGB denoised crops, and 1,000
+independent per-crop model states. These are the files behind that result.
+
+1. Extract all C17_M3_Reproduction_XX.zip archives into the SAME folder.
+   Part 01 contains code, receipts and per-image complete.json metadata.
+   Part 13 adds results/dnd_n2n_gpu_export/adaptation/0001/models.pt through
+   adaptation/0050/models.pt. Parts 02-12 retain the SIDD evidence.
+2. Download 0001.mat through 0050.mat from the N2N prediction folder.
+   Place them in m3/results/dnd_n2n_gpu_export/bundled/.
+3. From m3/, run:
+   python scripts/verify_dnd_n2n.py --folder results/dnd_n2n_gpu_export
+   This checks file identities, crop structure, model states and the frozen
+   source recipe. It does not calculate the official PSNR/SSIM: the DND
+   server alone has its clean reference images.
+4. See README.md for a fresh export using your own authorized DND input.
+   The noisy input crops are not included in these shared prediction files.
+   Do not submit these predictions again: request 12562 is already scored.
+
+Do not upload the MAT bundles or model binaries to ordinary GitHub commits.
+Keep the code, official receipts and checks in the repository and link to Drive.
+The shared copies are readable by anyone with the link, as authorized by the owner.
+
+Predictions: https://drive.google.com/drive/folders/134XvKjuYZN_Xc-j5UbX9T-7zLOpD_2iT
+Model archive: https://drive.google.com/file/d/1C99IrjZDw09RO7c8y9W6KswzdEVYO9vr/view?usp=drivesdk

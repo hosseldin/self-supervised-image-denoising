@@ -1,0 +1,25 @@
+DND private submission 12551 — M3 N2V U-Net
+
+Submitted name: C17 M3 N2V U-Net seed 681
+Track: sRGB
+Model: Malak's M2 U-Net architecture, newly trained for M3 with simultaneous
+target exclusion and a noisy-only masked loss on the fixed SIDD training split.
+Training: all 364 training crops, 30 epochs, seed 681; checkpoint selected on
+masked noisy validation loss, without clean references or DND feedback.
+Inference: each of the 1000 official 512x512 DND crops independently, 16 mask
+phases, clipping to [0,1], no per-image training and no variance-stabilizing transform.
+Backend: same frozen weights; FP32 OpenVINO on Intel UHD Graphics 620, with
+reference-equivalence validation before export. No quantization.
+
+Checkpoint SHA256:
+93f1770f5b17f125d531cc01ea542f862f05474ec033cc48975e58ea3c6a5821
+
+All 50 files were accepted and private evaluation completed on 8 December 2026.
+Official score on the 1000 sRGB crops: PSNR 27.9929 dB; SSIM 0.6815.
+See results/dnd_export/official_result.json and official_receipt.txt for the
+server source URL and exact displayed values. This is a separate population
+from the local SIDD test split. Earlier queue confirmation is retained as history.
+The form used the first-640-crop median of 7.893752 seconds;
+the completed export's 1000-crop median is 7.9181165 seconds. Both exclude loading
+and MAT writing; desktop activity was not controlled.
+Previous submissions 12395, 12415 and 12430 are different models.

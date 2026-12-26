@@ -1,0 +1,9 @@
+{
+  "method": "n2n",
+  "split": "test",
+  "count": 3,
+  "scope": "specified_subset",
+  "psnr_db": 33.08891551775086,
+  "ssim": 0.7256505899692846,
+  "median_seconds": 973.0709230999928
+}

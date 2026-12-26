@@ -1,0 +1,9 @@
+{
+  "method": "n2v",
+  "split": "test",
+  "count": 156,
+  "scope": "full_split",
+  "psnr_db": 28.639619481045628,
+  "ssim": 0.5823691682079192,
+  "median_seconds": 6.1120613499952015
+}

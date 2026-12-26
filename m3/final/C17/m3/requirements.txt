@@ -1,0 +1,11 @@
+# Recorded M3 CPU environment, Python 3.12. GPU users may install a matching
+# PyTorch build separately, but must report their own runtime measurements.
+numpy==2.3.5
+scipy==1.16.3
+scikit-image==0.25.2
+pillow==11.3.0
+matplotlib==3.10.0
+bm3d==4.0.3
+bm4d==4.2.5
+torch==2.6.0
+h5py==3.15.1

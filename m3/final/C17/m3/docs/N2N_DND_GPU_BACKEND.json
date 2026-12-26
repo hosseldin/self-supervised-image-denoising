@@ -1,0 +1,47 @@
+{
+  "purpose": "Accelerate the frozen N2N DND evaluation without sharing model weights across crops",
+  "cpu_pilot": "Original CPU exporter completed five crops and saved resumable progress for a sixth. This pilot is not mixed into the GPU submission.",
+  "selected_recipe_unchanged": {
+    "patch_size": 64,
+    "pd_stride": 4,
+    "steps": 3000,
+    "ensemble": true,
+    "seed": 681
+  },
+  "gpu": "Tesla T4",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cpu_threads": 2
+  },
+  "precision": "float32; no automatic mixed precision; CUDA matmul and cuDNN TF32 disabled; deterministic algorithms enabled",
+  "parallelism": "Twenty independent models per official source image, implemented with grouped convolutions. Each model has separate weights and Adam moments. Sum per-crop mean losses, preserving individual gradient scale. CPU initialization and random patch choices follow the original seed sequence.",
+  "differences_to_sidd_run": "SIDD used Torch 2.6 CPU with 4 threads. GPU backend/version and floating-point reduction differences are recorded explicitly; exact byte identity with CPU training is not claimed.",
+  "timing": "Report GPU batch compute or throughput-normalized batch/20. This is not the latency of a single crop and must not be compared directly with serial CPU timings.",
+  "input_storage": "Private Drive folder; exact float32 official noisy crop pixels, checksummed against the local DND archive. No clean images and no public data redistribution.",
+  "checkpointing": "Every 250 steps, save all independent weights, optimizer states, scheduler and CPU RNG to private Drive. Verify MAT pixels and persistent final weights before marking each bundle complete.",
+  "official_result": {
+    "submission_id": 12562,
+    "name": "C17 M3 ZS-N2N PD4 D4 seed 681",
+    "track": "sRGB",
+    "visibility": "private",
+    "status": "official_evaluation_complete",
+    "psnr_db": 35.8381,
+    "ssim": 0.9045,
+    "count": 1000,
+    "source_image_count": 50,
+    "uses_vst": false,
+    "export_fingerprint_sha256": "c5b0debb66b1797c94a0c56eee0cbc3444dc00328b4b94f278338ab19b918725",
+    "source_url": "https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20ZS-N2N%20PD4%20D4%20seed%20681_12562",
+    "observed_utc": "2026-12-09T16:51:49.846093+00:00",
+    "precision_note": "Values transcribed exactly as displayed in the official My Results sRGB table."
+  },
+  "export_status": {
+    "status": "export_complete_pending_official_evaluation",
+    "images": 50,
+    "crops": 1000,
+    "completed_utc": "2026-12-09T16:36:42.348644+00:00",
+    "total_batch_compute_seconds": 2520.8431149780013
+  },
+  "runtime_recovery": "The Colab runtime restarted after 37 complete image bundles. Those saved bundles passed resume validation; images 38-50 used a new T4 runtime with the same frozen signature. No within-image checkpoint resume was required."
+}
