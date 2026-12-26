@@ -1,0 +1,13 @@
+DND official result — observed 2026-12-08 12:10:14 UTC
+Source: https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20N2V%20U-Net%20seed%20681_12551
+Result row ID: row12551
+
+Official table columns:
+Name | Uses VST | Denoised on | PSNR on sRGB | SSIM on sRGB
+C17 M3 N2V U-Net seed 681 | 0 | srgb | 27.9929 | 0.6815
+
+The submission management page showed request 12551 as processed and Private.
+The accepted export contains 50 MAT files / 1000 crops.
+Local checkpoint SHA256: 93f1770f5b17f125d531cc01ea542f862f05474ec033cc48975e58ea3c6a5821
+The checkpoint hash is the local export identity, not a field supplied by the server.
+Previous request IDs 12395, 12415 and 12430 concern different models.

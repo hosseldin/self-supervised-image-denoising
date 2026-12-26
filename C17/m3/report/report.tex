@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[round]{natbib}
+\usepackage{xcolor,hyperref,enumitem,caption}
+\usepackage{placeins}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+\title{\LARGE Self-Supervised Real-World Image Denoising\\[4pt]\large Final Report}
+\author{Mennatalla Mostafa Mohamed Kamal Ibrahem\\Malak Ali Mahrouss Ali\\Hossam Eldin Mahmoud Atta Mohamed Ali}
+\date{Milestone 3, 9 December 2026\\CSE 681, Digital Image Processing}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+
+\section{Introduction}
+Learning to denoise real photographs without clean training targets is attractive when repeated, aligned exposures are unavailable. Our project asks how far noisy-only learning can go on the small, fixed smartphone subset introduced in M1. Classical BM3D and non-local means (NLM) remain comparison baselines; they are not described as self-supervised learning methods. The learned methods are the zero-shot Noise2Noise (ZS-N2N) residual CNN and the Noise2Void-style U-Net implemented in Malak's M2 notebooks.
+
+M3 preserves the M1 scene split and metrics, and extends the actual M2 U-Net rather than substituting the separate compact-CNN experiment prepared earlier. We repair a target-leakage path in simultaneous masking, train on patches from all 364 training crops, retain the selected checkpoint, and compare both learned methods with classical filters and an untrained neighbour-average control on the same 156 test crops. A later N2N extension selects one global recipe on validation data before running the full test split; the original three-crop N2N run remains archived separately. We also test the pixel-shuffle design choice proposed in M1. The measured results and limitations below determine our conclusions; outperforming BM3D is not a prerequisite for a valid experiment.
+\input{headline_findings.tex}
+
+\section{Related Work}
+\paragraph{Classical and noisy-only learning.}
+BM3D groups similar patches and filters them collaboratively \citep{dabov2007bm3d}; NLM averages similar neighbourhoods \citep{buades2011nlm}. Noise2Noise learns from noisy targets under assumptions on their noise and conditional expectation \citep{lehtinen2018noise2noise}. Our N2N experiment follows the \emph{zero-shot} variant: two downsampled views of one noisy image train a small residual CNN, without a paired second exposure \citep{mansour2023zsn2n}. Noise2Void excludes a target pixel from its input and fits a masked loss \citep{krull2019noise2void}; Noise2Self formalizes the corresponding independence condition \citep{batson2019noise2self}. Real sRGB processing can correlate neighbouring noise, so satisfying an input mask alone does not establish an unbiased clean-image objective.
+
+\paragraph{Recent real-noise methods.}
+Pixel-shuffle downsampling addresses spatial correlation by separating neighbouring source pixels before blind-spot processing \citep{lee2022apbsn}. The 2025 MID work combines input masking with synthetic-pair training and iterative noise estimation, using an unpaired-clean-data setting that differs from our noisy-only training \citep{chihaoui2025sparsity}. Blind-Spot Guided Diffusion combines blind-spot guidance with a conventional diffusion branch \citep{cheng2025blindspot}. These are literature context, not algorithms reproduced by this project. Their official benchmark numbers are reported separately from our local subset.
+
+\section{Method}
+\subsection{Noise2Void-style U-Net}
+The network is the same M2 U-Net: double $3\times3$ convolution blocks with batch normalization and ReLU at widths 32, 64, 128 and 256; three max-pooling stages; transpose-convolution upsampling with skip concatenations; and a final $1\times1$ RGB output. M3 retains this architecture exactly. M1 proposed a smaller plain CNN; the switch to U-Net occurred in the team's M2 implementation and is an explicit architectural deviation from that proposal.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{architecture.png}
+\caption{The implemented U-Net has 1,928,483 parameters. Decoder blocks concatenate the corresponding encoder features. Masking is applied before the network; only hidden-position outputs enter the training loss or the phase-assembled inference result.}
+\end{figure}
+
+For a noisy RGB image $y$, let $J$ be one residue class of a spatial grid. We hide all three channels of every location in $J$. With $V=\mathbf{1}_{J^c}$ and an $11\times11$ neighbourhood $N(p)$, the replacement is
+\begin{equation}
+\tilde y_p=\begin{cases}
+\displaystyle\frac{\sum_{q\in N(p)}V_qy_q}{\max(1,\sum_{q\in N(p)}V_q)},&p\in J,\\
+y_p,&p\notin J.
+\end{cases}
+\end{equation}
+All targets are excluded \emph{before} forming any replacement. M2's sequential replacement excluded only the current centre, so another hidden target could influence its neighbour's replacement. A perturbation test verifies that changing any hidden values leaves the complete masked input unchanged. Padding, when needed, occurs after masking so it cannot duplicate an unmasked target into the network input.
+
+The training objective is
+\begin{equation}
+\mathcal L=\frac{1}{3|J|}\sum_{p\in J}\|f_\theta(\tilde y)_p-y_p\|_2^2.
+\end{equation}
+The grid stride is 4, hiding approximately $1/16$ of the pixels. Each epoch draws two random $64\times64$ patches from every training crop, with rotations and horizontal flips. Adam uses learning rate $4\times10^{-4}$, batch size 16 and 30 epochs, with seed 681. Checkpoint selection minimizes masked MSE on fixed central $64\times64$ patches of all 120 noisy validation crops, with fixed mask phases. Clean references and test crops are not loaded by the training or checkpoint-selection path. At inference, 16 mask phases cover every pixel exactly once; only predictions at hidden positions are retained.
+
+\subsection{Zero-shot Noise2Noise}
+The preserved M2 model has two $3\times3$ layers of width 48, LeakyReLU with slope 0.2, and a $1\times1$ RGB output, giving 22,275 parameters. Diagonal $2\times2$ averaging filters generate views $A(y)$ and $B(y)$. A residual prediction $g_\theta$ is fitted by the sum of symmetric reconstruction and consistency losses:
+\begin{align}
+\mathcal L_r&=\tfrac12\bigl(\|A(y)-g_\theta(A(y))-B(y)\|^2+\|B(y)-g_\theta(B(y))-A(y)\|^2\bigr),\\
+\mathcal L_c&=\tfrac12\sum_{Q\in\{A,B\}}\|Q(y)-g_\theta(Q(y))-Q(y-g_\theta(y))\|^2.
+\end{align}
+Each squared norm denotes a mean over its tensor entries. The original M2 recipe and archived three-crop M3 run use 3,000 Adam steps per image, learning rate $10^{-3}$ halved every 1,000 steps, and seed 681. Output is $\mathrm{clip}(y-g_\theta(y),0,1)$. N2N timing includes adaptation; it cannot be compared with a pretrained model's forward-pass time as if they were the same operation.
+\input{n2n_extension_method.tex}
+
+\subsection{Untrained control and ablations}
+The untrained control returns the same allowed-neighbour mean used to replace targets, collecting all 16 grid phases without a network. It answers whether learning adds value beyond the interpolation supplied to the model.
+
+Our principal ablation follows M1: pixel-shuffle strides $s\in\{1,2,5\}$. Each condition uses the identical M2 U-Net, seed, optimizer and 20-epoch schedule. Every epoch takes one $48\times48$ patch from one randomly selected shuffled view of each of the 364 training crops. The common size 48 is necessary because a stride-5 view of a fixed 256-pixel crop is only 51 or 52 pixels wide. Inference processes all $s^2$ views and interleaves them back without interpolation. All three conditions score the same 12 validation crops, fixed as every tenth validation-manifest row. They are controlled ablation models, not the 30-epoch headline checkpoint. A secondary ablation changes only inference mask stride (4 versus 8) for the frozen headline checkpoint. Neither ablation changes the predeclared test model.
+
+\section{Experimental Setup}
+\subsection{Dataset and continuity with M1/M2}
+We use the same 640 $256\times256$ SIDD-Small sRGB crops: 364 training, 120 validation and 156 test \citep{abdelhamed2018sidd}. Four crops per capture are centred at quarter positions in row-major order. Seed 681 assigns scenes 001,003,005,008,009,010 to training; 002,004 to validation; and 006,007 to testing. Captures from one scene never cross splits. The exact capture IDs and coordinates remain in the preserved manifest. Training rows contain no clean-image paths; the training code additionally reads only noisy paths.
+
+The acquisition source was the recorded Kaggle mirror \url{https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset}, with attribution to the original SIDD authors. The official SIDD page describes the dataset/code license as MIT; the accompanying notices are retained. Local hashes establish file identity and continuity, not publisher verification of the mirror. We normalize PNG intensities to $[0,1]$. The 24 M1 calibration crops belong to the 120 validation crops, so validation is not an independent held-out test. The two test scenes are held out from training, but their outputs were already examined in M1/M2; they are not a newly untouched benchmark.
+
+\subsection{Baselines and comparison scope}
+BM3D uses \texttt{sigma\_psd=0.20} with the same default profile; NLM uses $h=0.08$, patch size 7, search distance 11 and fast mode. We freeze these M1/M2 settings. Their old validation results remain archived; M3 recomputes the test comparison and saves per-crop records. These are local reproductions on our fixed subset, not claims of matching published SIDD leaderboard numbers.
+
+The main table covers all 156 test crops for noisy input, both filters, the untrained control, frozen N2V and the selected N2N recipe. The original 3,000-step N2N run at predeclared test indices 0,78,155 is retained in a separate historical table. Its mean is not compared to a 156-image mean as if the populations were equal. The laptop entered sleep during that original run's second crop. Its raw elapsed time is preserved, but the historical table's N2N runtime median uses only the two uninterrupted crops and is marked explicitly. That exception does not apply to the new full-test table, which retains all recorded times. The three visual examples keep the same predeclared indices and now show the selected N2N predictions.
+
+\subsection{Metrics, runtime and reproducibility}
+We preserve the M1/M2 metrics: clipped RGB arrays cast to float64, four pixels removed at each edge, PSNR with data range 1, and Gaussian SSIM with window 11, $\sigma=1.5$, population covariance and channel-wise averaging. We average per-crop scores, rather than computing PSNR from a pooled mean squared error. Tables also report crop dispersion and separate scene means. Only one model seed is used; crop dispersion is not a confidence interval over independent scenes.
+
+The recorded environment is Python 3.12.16, PyTorch 2.6.0 CPU, NumPy 2.3.5, SciPy 1.16.3, scikit-image 0.25.2 and BM3D 4.0.3, on an Intel Core i7-8665U CPU under Windows. Earlier runs request two PyTorch/OMP/MKL/OpenBLAS threads; the N2N extension requests four and uses channels-last tensors. BM3D retains its package profile and may manage native workers separately. Timings exclude file loading, metric computation and saving; neural inference includes all masked passes, and N2N includes adaptation plus its selected inference option. Intermediate checkpoint writes and calibration-only inference are excluded from N2N adaptation time. All full-test samples are retained, with unusually long steps and resumed crops recorded explicitly. The package records hardware separately and versions per run. Other desktop activity was not disabled, so timings are indicative rather than a controlled hardware benchmark. Thread and recipe differences prevent attributing a speed difference to one algorithmic change.
+
+\section{Results}
+Table~\ref{tab:main} reports the full-test comparison, followed by the scene breakdown in Table~\ref{tab:scenes}. Historical runs remain separately labelled because their sample sizes and procedures differ.
+\input{results_tables.tex}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.78\linewidth]{training.png}
+\caption{The headline U-Net's training and noisy-validation masked MSE over 30 epochs. Validation uses fixed patches and mask phases; training uses random patches and augmentation. The lowest noisy-validation loss selects the checkpoint. These losses are not clean-reference PSNR or SSIM.}
+\end{figure}
+\FloatBarrier
+
+\subsection{Qualitative comparisons}
+The three examples were selected by manifest index before inspecting the new results, not by selecting the best-looking output. Each row shows the same crop, scale and methods. Printed scores refer to that crop only. The additional failure panel is deliberately selected as the most negative N2V-minus-noisy PSNR difference on the fixed test split, and is labelled accordingly.
+\input{qualitative.tex}
+\FloatBarrier
+
+\subsection{Ablation studies}
+\input{ablation_tables.tex}
+\FloatBarrier
+\subsection{N2N validation calibration}
+\input{n2n_calibration.tex}
+\FloatBarrier
+
+\subsection{DND external evaluation}
+DND provides 50 sRGB images with 20 specified $512\times512$ crops each and keeps clean references private \citep{plotz2017dnd}. We export the frozen M3 N2V U-Net checkpoint independently on all 1,000 crops, with no retraining or reference access. Submission files follow the official MAT cell-array schema. Checkpoint hashes and source-image identities link the export to this model. The export uses an equivalent OpenVINO 2025.4.1 float32 forward pass on Intel UHD Graphics 620, with unchanged masking and no quantization. A full-output probe is compared against the reference PyTorch path before export; its numerical tolerance and observed difference are recorded. SIDD timings remain those of the CPU path. Older project DND submissions used different models and are not evidence for this checkpoint. The selected ZS-N2N recipe is evaluated separately on the same 1,000 official crops, with independent noisy-only adaptation per crop and the GPU protocol described below.
+\input{dnd_status.tex}
+\FloatBarrier
+
+\section{Discussion and Limitations}
+\input{measured_discussion.tex}
+\par
+Our input-removal tests establish a narrower property than independence of real sensor noise: a hidden target cannot enter its replacement, but neighbouring noisy measurements can remain statistically correlated. This is a plausible reason for residual noise and weak learned-model performance, not a causal conclusion established by our experiment. U-Net capacity, a small training subset, short CPU training and distribution differences across cameras are additional limitations.
+
+The ablations and N2N configuration search use validation data and one seed. They test declared choices within this implementation, without reproducing AP-BSN's full training recipe. The original M1 plain-CNN proposal became a U-Net in M2, and M3's denser simultaneous grid masking and broader training coverage change the run relative to the single-image M2 demonstration. We do not attribute any difference solely to masking unless a controlled comparison establishes it. The optional supervised DnCNN stretch baseline was not trained. Further work should test repeated seeds, more scenes and camera-specific noise correlations.
+
+\section{Conclusion}
+\input{conclusion.tex}
+
+\section*{Individual Contributions and Execution Provenance}
+Mennatalla owns the SIDD data preparation, fixed split and classical-baseline component, continuing her M1/M2 work. Malak supplied the M2 ZS-N2N and N2V notebooks and owns the learned-model component. Hossam's assigned component is evaluation and integration, including the matched comparisons, DND evidence, figures and demonstration. These are component responsibilities, not a claim that each member independently executed every new run. AI assistance was used to adapt and debug code, execute M3 runs, check saved measurements and draft documentation; all reported new measurements come from the accompanying executed artifacts. Each member must review the part they submit and be able to explain the whole pipeline.
+
+\section*{Repository and preserved evidence}
+The existing project repository is available on \href{https://github.com/hosseldin/self-supervised-image-denoising}{GitHub}. The M3 package is prepared separately for integration; a public M3 revision must be recorded before submission. Source snapshots identify the reviewed Menna and Malak branch heads. \texttt{docs/EXPERIMENT\_PLAN.json} and its M1 continuity addendum record the initial M3 choices. The later \texttt{docs/N2N\_EXTENSION\_PLAN.json} declares the N2N search before calibration, and \texttt{selected\_config.json} fixes its winner before full-test adaptation. Saved JSON/CSV files retain exact values while report tables round only for display. The reproduction guide separates training, fresh evaluation and review of saved results.
+\begingroup
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\end{document}

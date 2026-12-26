@@ -1,0 +1,24 @@
+{
+  "scope": "full 156-crop N2N extension",
+  "timing": "All recorded adaptation plus inference times are retained; the summary is their median.",
+  "long_step_threshold_seconds": 30,
+  "long_steps": [
+    {
+      "crop_id": "0122_006_G4_00100_00050_3200_N_0",
+      "step": 1682,
+      "seconds": 432.16076729999986,
+      "note": "Long step; cause not inferred"
+    },
+    {
+      "crop_id": "0157_007_GP_01600_01600_5500_N_3",
+      "step": 2618,
+      "seconds": 55064.545326900006,
+      "note": "Long step; cause not inferred"
+    }
+  ],
+  "largest_step_seconds": 55064.545326900006,
+  "crops_reloaded_from_progress_checkpoints": 0,
+  "cause": "Not inferred. Long elapsed intervals can include system suspension or contention.",
+  "effect_on_scores": "The same fixed number of optimizer steps is completed; no crop is omitted.",
+  "historical_three_crop_exception": "See results/TIMING_NOTES.json; its exclusion does not apply to this full run."
+}

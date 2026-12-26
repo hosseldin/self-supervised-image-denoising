@@ -1,0 +1,8 @@
+{
+  "completed_images_before_resume": 43,
+  "completed_crops_before_resume": 860,
+  "observation": "The saved export contained 43 completed images when work resumed. The export was incomplete; the reason for the interruption was not established.",
+  "action": "Resume the same exporter with the same frozen checkpoint, data signature and OpenVINO GPU backend. Previously completed bundle hashes are verified and skipped; only unfinished images are processed.",
+  "timing_note": "The gap between processes is not included in per-crop inference times. No recorded crop timings are removed.",
+  "resumed_date_utc": "2026-12-08"
+}

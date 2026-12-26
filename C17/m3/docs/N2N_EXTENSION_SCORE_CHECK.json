@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "validation_crops": 12,
+  "calibration_candidates": 24,
+  "test_crops": 156,
+  "predictions_rescored": 444,
+  "maximum_score_error": 0.0,
+  "selected": {
+    "recipe": "patch64_pd4",
+    "steps": 3000,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 35.792359927917836,
+    "ssim": 0.8631912896705017,
+    "median_seconds": 56.22180454997033
+  },
+  "selection_uses_validation_only": true,
+  "official_dnd_scope": "This verifies SIDD evidence. Official DND scores use separate server receipts; scripts/dnd_n2n_receipt.py validates the N2N receipt against its complete export audit."
+}

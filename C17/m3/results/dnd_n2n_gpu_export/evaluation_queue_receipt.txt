@@ -1,0 +1,8 @@
+Official DND queue confirmation
+Observed UTC: 2026-12-09 16:45:09 UTC
+Submission: 12562
+URL: https://noise.visinf.tu-darmstadt.de/start_evaluation/?submission_id=12562
+Exact page text: Your submission is queued for evaluation. We will notify you when your results are ready.
+The preceding upload page reported the submission complete and listed all 50 files (0001.mat through 0050.mat).
+The local saved-export audit passed for all 1000 crops and 1000 independent model states before requesting evaluation.
+No official PSNR or SSIM was available on the first results-page check.

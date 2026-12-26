@@ -1,0 +1,13 @@
+{
+  "task": "Evaluate the already selected M3 ZS-N2N recipe on all official DND sRGB crops",
+  "selection_source": "results/n2n_calibration/selected_config.json",
+  "recipe": {"patch_size": 64, "pd_stride": 4, "steps": 3000, "ensemble": true, "seed": 681, "threads": 4},
+  "training": "Initialize a separate residual CNN for each noisy crop. Same M2 architecture, two-view loss, Adam 0.001 and StepLR 1000/gamma0.5. No clean DND targets or score-based tuning.",
+  "population": "50 official source images, 20 official 512x512 RGB crops each, 1000 crops total",
+  "export": "50 compressed MAT bundles; Idenoised is a 1x20 cell of float32 512x512x3 in [0,1]; israw=false; eval_version=1.0",
+  "persistence": "Atomic optimizer/RNG checkpoints every 250 steps; permanent per-crop weights, hashes and timings; completed bundle verification before deleting temporary per-crop prediction copies",
+  "timing": "Measure adaptation plus D4 inference; exclude HDF5 reads, checkpoints and MAT writes. Keep long steps and resume counts explicitly.",
+  "evaluation": "One private DND submission for this fixed recipe; official PSNR and SSIM remain null until the server returns them",
+  "preservation": "Previous N2V export, official result 12551 and all SIDD results remain separate and unchanged. No GitHub push requested.",
+  "delivery": "Update report and the existing native Slides only from the official N2N result; update source, ownership and reproduction evidence on Drive."
+}

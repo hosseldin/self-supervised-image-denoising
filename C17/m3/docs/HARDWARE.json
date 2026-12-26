@@ -1,0 +1,7 @@
+{
+  "cpu_name": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+  "logical_processors": 8,
+  "os": "Microsoft Windows 10.0.26300",
+  "torch_requested_threads": 2,
+  "purpose": "Hardware for the recorded M3 CPU runs; package-specific worker behaviour may differ"
+}

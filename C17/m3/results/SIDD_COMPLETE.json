@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "jobs": [
+    "test_n2v",
+    "test_noisy",
+    "test_nlm",
+    "test_bm3d",
+    "ablation_stride4",
+    "ablation_stride8",
+    "test_n2n_three_crops"
+  ]
+}

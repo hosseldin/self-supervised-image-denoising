@@ -1,0 +1,30 @@
+C17 M3 presentation — 8 to 10 minutes, followed by questions
+
+0:00–0:35  Team / problem: noisy-only real smartphone denoising, not synthetic clean-target training.
+0:35–1:20  Menna: what stays fixed from M1/M2; scene split and source/license.
+1:20–2:10  Malak: N2V U-Net masking, loss, saved checkpoint, no clean-target selection.
+2:10–2:50  Malak: ZS-N2N two views, noisy-only per-image adaptation, and the frozen full-test recipe.
+2:50–4:00  Hossam: matched 156-crop table for both networks; explain the 12-crop validation search,
+            clean-reference selection of global N2N settings, and four-thread adaptation timing.
+4:00–5:00  Team: three preselected examples and the deliberately selected failure case.
+5:00–6:10  Malak: PD 1/2/5 controlled ablation and inference-stride comparison.
+6:10–6:50  Hossam: official private DND scores on the same 1000 sRGB crops: N2V request 12551, 27.9929 dB / 0.6815 SSIM; N2N request 12562, 35.8381 dB PSNR / 0.9045 SSIM. N2N uses independent noisy-only adaptation; N2V uses its frozen checkpoint. GPU throughput differs from serial CPU latency. Published references have different training protocols; do not mix DND with local SIDD averages.
+6:50–8:20  Live demo: open demo/index.html, change crop/method, show the saved CSV score;
+            then run verify_m3.py. If the prepared Python environment is available, run
+            fresh single-crop inference into a NEW output directory using README's command.
+8:20–9:15  Limits, conclusions and ownership; leave time for transition and questions.
+
+The browser viewer displays saved predictions. Say that explicitly. Do not present it
+as a new training run or official DND evaluation. Prepare a local copy in case Wi-Fi fails.
+
+Questions to rehearse:
+- Why split by scene rather than random crops?
+- What does the no-clean-path check prove, and what must training code additionally guarantee?
+- Why is BM3D a baseline, not a self-supervised network?
+- Why can noisy-only training still fail on correlated sRGB noise?
+- Why are the M2 single-crop and M3 full-split scores not a controlled improvement claim?
+- Why does N2N timing include optimization while N2V timing is inference only?
+- How does N2N clean-reference validation calibration differ from clean-target training?
+- Why is the selected validation gain not an unbiased full-test improvement over the original recipe?
+- What changes in each ablation, and what stays fixed?
+- Which conclusions remain unsupported with only two test scenes and one training seed?

@@ -1,0 +1,20 @@
+{
+  "checked_on": "2026-12-07",
+  "bm3d": {
+    "source_url": "https://noise.visinf.tu-darmstadt.de/benchmark/",
+    "table": "Results for denoising on sRGB Data",
+    "method": "BM3D",
+    "uses_vst": false,
+    "denoised_on": "srgb",
+    "psnr_db": 34.51,
+    "ssim": 0.8507,
+    "scope": "Published benchmark reference, not a rerun of the project's SIDD-tuned BM3D configuration."
+  },
+  "diffusion": {
+    "source_url": "https://arxiv.org/html/2509.16091v1",
+    "method": "Blind-Spot Guided Diffusion",
+    "psnr_db": 38.99,
+    "ssim": 0.943,
+    "scope": "Published DND sRGB reference; not reproduced here, different training recipe and compute."
+  }
+}

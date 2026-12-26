@@ -1,0 +1,2 @@
+# Optional Intel GPU inference only; recorded SIDD runs use requirements.txt.
+openvino==2025.4.1

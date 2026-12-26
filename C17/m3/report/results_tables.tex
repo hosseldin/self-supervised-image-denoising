@@ -1,0 +1,55 @@
+\begin{table}[htbp]\centering\small
+\caption{Matched evaluation on all 156 fixed SIDD test crops. ZS-N2N uses one globally frozen validation-selected recipe; its time includes per-image adaptation on four CPU threads. Earlier methods requested two threads. SD describes crop dispersion, not independent-scene uncertainty.}\label{tab:main}
+\begin{tabular}{lrrrr}
+\toprule
+Method & PSNR (dB) & SSIM & PSNR SD & Median s/crop \\
+\midrule
+Noisy input & 28.166 & 0.5096 & 4.942 & 0.000 \\
+BM3D & 38.440 & 0.9360 & 4.403 & 6.648 \\
+NLM & 36.717 & 0.9248 & 3.549 & 0.337 \\
+Neighbour mean & 36.525 & 0.9189 & 4.168 & 2.213 \\
+N2V U-Net & 28.640 & 0.5824 & 3.874 & 6.112 \\
+ZS-N2N & 36.597 & 0.8783 & 3.606 & 90.141 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{The same full comparison separated by test scene. Only two test scenes are represented.}\label{tab:scenes}
+\begin{tabular}{lrrrr}
+\toprule
+Scene & Method & Crops & PSNR (dB) & SSIM \\
+\midrule
+006 & Noisy input & 76 & 28.041 & 0.5038 \\
+006 & BM3D & 76 & 38.059 & 0.9272 \\
+006 & NLM & 76 & 36.336 & 0.9132 \\
+006 & Neighbour mean & 76 & 36.548 & 0.9115 \\
+006 & N2V U-Net & 76 & 28.847 & 0.5835 \\
+006 & ZS-N2N & 76 & 36.511 & 0.8768 \\
+007 & Noisy input & 80 & 28.286 & 0.5151 \\
+007 & BM3D & 80 & 38.803 & 0.9444 \\
+007 & NLM & 80 & 37.080 & 0.9358 \\
+007 & Neighbour mean & 80 & 36.504 & 0.9259 \\
+007 & N2V U-Net & 80 & 28.443 & 0.5813 \\
+007 & ZS-N2N & 80 & 36.678 & 0.8796 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Historical original-recipe three-crop comparison at predeclared test indices 0, 78 and 155. ZS-N2N time includes 3,000 adaptation steps per image. These are not full-test means. *ZS-N2N timing uses only the two uninterrupted crops: the laptop slept during the other crop. Raw elapsed times remain in the CSV; PSNR and SSIM still average all three crops.}\label{tab:three}
+\begin{tabular}{lrrr}
+\toprule
+Method & PSNR (dB) & SSIM & Median s/crop \\
+\midrule
+Noisy input & 31.245 & 0.6323 & 0.000 \\
+BM3D & 40.563 & 0.9524 & 7.395 \\
+NLM & 39.113 & 0.9468 & 0.331 \\
+Neighbour mean & 38.710 & 0.9376 & 2.398 \\
+N2V U-Net & 30.740 & 0.6996 & 5.095 \\
+ZS-N2N & 33.089 & 0.7257 & 769.031* \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Historical values preserved from Malak's executed M2 notebook outputs. The first test crop had noisy PSNR 31.026 dB and SSIM 0.61650. These historical runs differ from M3 and are not pooled with it.}\label{tab:m2}
+\begin{tabular}{lrrr}
+\toprule
+M2 method & PSNR (dB) & SSIM & Scope \\
+\midrule
+ZS-N2N & 32.890 & 0.72109 & 1 test crop \\
+N2V U-Net & 27.095 & 0.54116 & 1 test crop \\
+\bottomrule\end{tabular}\end{table}
+
