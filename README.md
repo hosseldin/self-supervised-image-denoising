@@ -114,10 +114,10 @@ Use Python 3.12 or 3.13. From the repository root on Windows:
 
 ```bat
 python -m venv .venv-m2
-.venv-m2\Scripts\python.exe -m pip install -r requirements-m2.txt
+.venv-m2\Scripts\python.exe -m pip install -r m2/requirements-m2.txt
 ```
 
-On Linux/macOS use `.venv-m2/bin/python` instead. `requirements-m2.txt` defines
+On Linux/macOS use `.venv-m2/bin/python` instead. `m2/requirements-m2.txt` defines
 the baseline-only environment; the original `requirements.txt` is for M1.
 Historical Colab versions are preserved in
 `m2/results/mennatalla_m2_2026_11_22/environment_and_protocol.json` (Python 3.13.18,
@@ -201,7 +201,7 @@ Basic correctness and input checks can be run with:
 
 SIDD-Small sRGB (~6.2 GB) is pulled from a Kaggle mirror and cached outside the repo.
 
-1. Run [`notebooks/store_sidd.ipynb`](notebooks/store_sidd.ipynb) — needs a free Kaggle
+1. Run [`data-preparation/store_sidd.ipynb`](data-preparation/store_sidd.ipynb) — needs a free Kaggle
    account. It downloads and extracts 160 noisy/ground-truth capture pairs.
 2. Run [`m1/notebooks/m1_baselines.ipynb`](m1/notebooks/m1_baselines.ipynb) — resolves the
    dataset path through `kagglehub`, so no path needs hardcoding.
@@ -260,17 +260,21 @@ requests fail with `CERTIFICATE_VERIFY_FAILED`.
 
 ## Layout
 
+See the [archive index](archive/README.md) for historical copies and the [M3 plan](docs/M3_PLAN.md) for project tasks. The [course instructions](docs/c17-project-instructions.md) and [project catalog](docs/project-catalog.md) are kept together.
+
+For Windows checkouts, choose a short folder such as `C:/C17` to accommodate nested archive paths.
+
 ```text
 m1/           report, alternative-report, notebooks, results
 m2/           report, notebooks, results
 m3/           report, notebooks, results, src, docs, demo, presentation
-notebooks/    shared dataset preparation
+data-preparation/  shared dataset notebooks and verification manifest
 scripts/      M2 data preparation and evidence checks
 src/c17/      shared metrics and M2 baseline code
 tests/        baseline and PNG input checks
-results/      shared verification manifest and original M1 files
-report/m1/    original M1 proposal copy
-versions/     alternate versions and historical snapshots
+docs/         course instructions, project catalog, plan and data notes
+archive/      original M1 copies, alternate versions and historical snapshots
+m2/requirements-m2.txt  pinned CPU baseline environment
 RUN_C17.py    saved-result checks and optional classical evaluation
 ```
 

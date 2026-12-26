@@ -10,8 +10,8 @@ The project manifest describes fixed 256 x 256 cropped derivatives:
 Training rows contain no clean-target paths. The full prepared dataset,
 full-resolution SIDD archive and DND dataset are kept outside this repository.
 
-results/verification/provenance.json records the original local archive hash
-and scene split. results/verification/manifest.csv records capture IDs and crop
+data-preparation/verification/provenance.json records the original local archive hash
+and scene split. data-preparation/verification/manifest.csv records capture IDs and crop
 coordinates.
 For the December classical baseline run, input-file hashes are recorded in
 m2/results/m2_classical_2026_12_04/input_files_sha256.json. Filter settings and

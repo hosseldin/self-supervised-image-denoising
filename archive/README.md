@@ -10,6 +10,10 @@ This integration originally preserved every path on main at f95e2cc. Matching fi
 - The [M3 pilot source](../m3/report/report.tex) shows an omission notice unless a local DND figure is available. The crop and rendered PDF remain outside this integration. The [DND notebook](../m3/notebooks/m3_n2n_dnd.ipynb) retains its cell sources with outputs cleared. See the [dataset license](https://noise.visinf.tu-darmstadt.de/license/).
 - The [final-review snapshot](m3/final-review/C17/) from bec67c2 stays separate from the root runner. Only 97 of 282 files in its manifest are present. Its demo, slides and official DND receipts are missing. Treat the README as a draft. Its data preparation code and provenance documents differ from the [classical branch files](../m3/).
 
+## Original M1 copies
+
+The [proposal](original-m1/report/m1/c17-report.pdf) and [results](original-m1/results/) preserve their original relative layout. For the working versions see [M1](../m1/).
+
 ## Alternate files
 
 | Working path | Archived copy |
@@ -27,7 +31,7 @@ This integration originally preserved every path on main at f95e2cc. Matching fi
 | [m1/notebooks/m1_baselines.ipynb](../m1/notebooks/m1_baselines.ipynb) | [m3/malak-n2n-dnd/notebooks/m1_baselines.ipynb](m3/malak-n2n-dnd/notebooks/m1_baselines.ipynb) |
 | [m2/notebooks/m2_baselines_run.ipynb](../m2/notebooks/m2_baselines_run.ipynb) | [m2/menna-baselines/notebooks/m2_baselines_run.ipynb](m2/menna-baselines/notebooks/m2_baselines_run.ipynb) |
 | [m2/notebooks/m2_n2v.ipynb](../m2/notebooks/m2_n2v.ipynb) | [m3/malak-n2n-dnd/notebooks/m2_n2v.ipynb](m3/malak-n2n-dnd/notebooks/m2_n2v.ipynb) |
-| [notebooks/sidd.ipynb](../notebooks/sidd.ipynb) | [m2/malak-n2n/notebooks/sidd.ipynb](m2/malak-n2n/notebooks/sidd.ipynb) |
+| [data-preparation/sidd.ipynb](../data-preparation/sidd.ipynb) | [m2/malak-n2n/notebooks/sidd.ipynb](m2/malak-n2n/notebooks/sidd.ipynb) |
 | [requirements.txt](../requirements.txt) | [m2/malak-n2n/requirements.txt](m2/malak-n2n/requirements.txt) |
 | [requirements.txt](../requirements.txt) | [m2/n2n-n2v/requirements.txt](m2/n2n-n2v/requirements.txt) |
 | [requirements.txt](../requirements.txt) | [m3/malak-n2n-dnd/requirements.txt](m3/malak-n2n-dnd/requirements.txt) |

@@ -9,7 +9,7 @@ CSE681 team project C17: denoise real smartphone noise (SIDD sRGB) **without cle
 targets**, and compare against classical filters (BM3D, NLM) and a supervised DnCNN if time permits. M1 and
 M2 are submitted; we are now doing **M3**: final model, full SIDD + DND table, ablation,
 final LaTeX report, slides, and **double-click executables the instructor runs himself**.
-The plan and task board is `M3_PLAN.md` — read it before starting any task.
+The plan and task board is `docs/M3_PLAN.md` — read it before starting any task.
 The course rules are in `../project-instructions-reduced-edited.md` (§7.3 = M3 rubric).
 
 ## Commands
@@ -17,7 +17,7 @@ The course rules are in `../project-instructions-reduced-edited.md` (§7.3 = M3 
 ```powershell
 # setup (Windows; Python 3.12 is the target)
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-m2.txt  # current CPU baseline only
+.venv\Scripts\python.exe -m pip install -r m2/requirements-m2.txt  # current CPU baseline only
 # tests (must stay < 1 min on CPU)
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 # M2 evidence checks (stdlib only) — run after changing any results folder
@@ -30,7 +30,7 @@ subcommands land.
 
 ## Repository facts
 
-Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ folders. Shared data notebooks remain in notebooks/. Run python RUN_C17.py from the root to verify saved results. Keep versions/ snapshots intact.
+Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ folders. Shared data notebooks live in data-preparation/. Run python RUN_C17.py from the root to verify saved results. Keep archive/ snapshots intact.
 
 - Code: `src/c17/`. Metrics live only in `src/c17/metrics.py` (RGB PSNR, Gaussian SSIM
   11 px / σ 1.5, 4-px border, clipped [0,1]). Never write a second metric implementation.
@@ -41,7 +41,7 @@ Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ 
 - Data is never in git (`data/`, `runs/` are ignored). SIDD-Small comes from the Kaggle
   mirror `rajat95gupta/smartphone-image-denoising-dataset` via kagglehub.
 - `m2/results/m2_baselines/**`, `m2/results/mennatalla_m2_2026_11_22/**`,
-  `results/verification/**` are **hashed evidence** (`-text` in `.gitattributes`). Do not
+  `data-preparation/verification/**` are **hashed evidence** (`-text` in `.gitattributes`). Do not
   edit, reformat or re-save them. Moving them is allowed only with `git mv`.
 - The path to this repo contains an apostrophe (`CSE Master's`) and spaces. Always quote
   paths; prefer paths relative to the repo root in code and scripts.
@@ -64,7 +64,7 @@ Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ 
 
 ## Git rules
 
-- Never commit or push to `main` directly or force-push. Work on `m3/<short-name>` and open a PR. A remote branch may be retired only after explicit user approval and the ancestry checks in `M3_PLAN.md` §2.4. Never rewrite a remote branch or tag.
+- Never commit or push to `main` directly or force-push. Work on `m3/<short-name>` and open a PR. A remote branch may be retired only after explicit user approval and the ancestry checks in `docs/M3_PLAN.md` §2.4. Never rewrite a remote branch or tag.
 - Commit history is evidence of individual contribution: keep commits small and
   descriptive; never squash away another person's commits; merge unrelated histories with
   `--allow-unrelated-histories`, not by copying files.
@@ -95,7 +95,7 @@ Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ 
 
 ## Working together (Claude Code + Codex + humans)
 
-- **Task board = `M3_PLAN.md` §4.** Before starting, pick one unchecked item, put your
+- **Task board = `docs/M3_PLAN.md` §4.** Before starting, pick one unchecked item, put your
   name after it (`— in progress: codex, m3/<branch>`), and work on that branch only.
 - **One writer per file set.** If a task needs files another open task is changing, wait
   or coordinate in the plan file; do not edit the same files on two branches at once.
@@ -106,4 +106,4 @@ Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ 
   `BLOCKED: <reason>` next to it.
 - Items tagged **[human]** need a team member — do not do them; prepare everything so
   they're one command.
-- Keep this file and `M3_PLAN.md` current when commands, layout or decisions change.
+- Keep this file and `docs/M3_PLAN.md` current when commands, layout or decisions change.

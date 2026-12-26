@@ -52,7 +52,7 @@ def check_saved() -> list[dict]:
 
     # M3 must use the same manifest as M2 (split and leakage already checked above)
     manifest_hash = digest(MANIFEST)
-    check(manifest_hash == digest(ROOT / "results/verification/manifest.csv"),
+    check(manifest_hash == digest(ROOT / "data-preparation/verification/manifest.csv"),
           "M3 has a different crop manifest")
     test = [r for r in rows(MANIFEST) if r["split"] == "test"]
     ids = [r["id"] for r in test]
@@ -194,7 +194,7 @@ def main() -> None:
     test = check_saved()
     if args.data:
         out = args.output.resolve()
-        for saved in (ROOT / "results", ROOT / "m1/results", ROOT / "m2/results", RESULTS, args.data.resolve()):
+        for saved in (ROOT / "archive", ROOT / "data-preparation", ROOT / "m1/results", ROOT / "m2/results", RESULTS, args.data.resolve()):
             check(not out.is_relative_to(saved), "Output folder can't be inside results or data")
         evaluate(args.data.resolve(), out, test[:args.limit])
 

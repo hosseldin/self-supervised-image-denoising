@@ -16,7 +16,7 @@ def manifest_rows(path):
 
 
 def fixed_manifest(repo):
-    return Path(repo) / 'results/verification/manifest.csv'
+    return Path(repo) / 'data-preparation/verification/manifest.csv'
 
 
 def prepare_validation_zip(archive_path, output, repo):

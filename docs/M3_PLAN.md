@@ -1,7 +1,7 @@
 # C17 — Milestone 3 Plan (final report, repo, demo)
 
 Planning snapshot based on local Git refs. Check remote tips before integration.
-Use §4 as the shared task board. The course source is `../project-instructions-reduced-edited.md`.
+Use §4 as the shared task board. Paths below are relative to the repository root. The course source is `../project-instructions-reduced-edited.md`.
 
 **First working demo** → one local example through the existing metrics and NLM, then add a
 frozen Noise2Void checkpoint. Build this before adding more models. The commands in §3.4
@@ -9,7 +9,7 @@ are proposed interfaces. No M3 launcher exists on the reviewed main commit `d3c0
 
 ## Current layout
 
-Use m1/, m2/ and m3/ for milestone reports, notebooks and results. Run python RUN_C17.py from the root. The earlier branch survey and proposed layout below are historical. See README.md for current paths.
+Use data-preparation/ for shared notebooks and verification, archive/ for historical copies, and m1/, m2/ and m3/ for milestone reports, notebooks and results. Run python RUN_C17.py from the root. The earlier branch survey and proposed layout below are historical. See README.md for current paths.
 
 ## 1. What M3 must deliver
 
@@ -62,14 +62,14 @@ Known technical debt carried into M3:
 
 | Folder / file | What it is | Recommendation |
 |---|---|---|
-| `../Previous Iteration/report/m1/c17-report.pdf` | Identical to main's `report/m1/c17-report.pdf` (Git blob prefix 74ad4cc0) | Keep the repo copy canonical. Outer copy now preserved in Previous Iteration. |
+| `../Previous Iteration/report/m1/c17-report.pdf` | Identical to the original `archive/original-m1/report/m1/c17-report.pdf` (Git blob prefix 74ad4cc0) | Keep the repo copy canonical. Outer copy now preserved in Previous Iteration. |
 | `../Previous Iteration/Docs/report.pdf` | Matches neural branch `m1/alternative-report/report.pdf` (04c7f166), differs from main | Retain as a separate version. |
 | `../Previous Iteration/Docs/M1.pdf` | Distinct (d38e21c8) | Confirm provenance before archiving. |
 | `../Previous Iteration/C17 - Progress Report.pdf` | 06c11834 differs from neural branch `m2/report/report.pdf` (ae155015) | Check submission receipt. Different bytes alone do not prove different content. Preserve both until resolved. |
 | `../Course Material/Lectures/`, `../ignore/`, `../Previous Iteration/c17-denoising/` | Excluded | Leave in place. |
 | Course PDFs, assignments, older instructions | Course material | Course material is organized under `../Course Material/`; project instructions remain at workspace root. |
 
-Workspace organization is now in place. The user moved earlier project work, including the M2 progress PDF, into `Previous Iteration/`. Keep all versions; index verified submissions, source commits and build commands in `report/README.md`. Preserve submitted PDFs byte for byte even if a rebuild differs. No further external moves are planned.
+Workspace organization is now in place. The user moved earlier project work, including the M2 progress PDF, into `Previous Iteration/`. Keep all versions; index verified submissions, source commits and build commands in `archive/README.md`. Preserve submitted PDFs byte for byte even if a rebuild differs. No further external moves are planned.
 
 ### 2.3 Local readiness
 
@@ -108,7 +108,7 @@ Never squash these integration PRs, force-push, rewrite main, or delete unmerged
 
 ### 3.1 Final self-supervised method
 
-The M1 MVP (`report/m1/report.tex`, lines 305–320) is **plain Noise2Void (N2V)** on
+The M1 MVP (`m1/report/report.tex`, lines 305–320) is **plain Noise2Void (N2V)** on
 noisy training crops, compared with neighbour-average and the classical methods. Deliver
 that first. Train a small RGB U-Net using masked MSE, replacing selected pixels from
 unmasked neighbours only. Predict disjoint masks in passes and stitch only held-out
@@ -186,7 +186,7 @@ self-supervised-image-denoising/
 ├── notebooks/                # M1, M2 notebooks kept as history; M3 notebook imports src/
 ├── results/  <existing evidence>/  m3/   # curated, committed; runs/ is gitignored scratch
 ├── report/   m1/  m2/  m3/  slides/   references.bib (shared)
-├── M3_PLAN.md
+├── docs/M3_PLAN.md
 ├── docs/     PROTOCOL.md  DATA.md
 └── tests/
 ```
@@ -198,7 +198,8 @@ self-supervised-image-denoising/
 Owner tags: **[human]** = a team member must do it · **[agent]** = Claude or Codex ·
 **[any]**. Mark `[x]` when merged to `main`. One branch per task: `m3/<short-name>`.
 
-- [ ] [agent] Organize milestone folders and verify relative paths - codex, m3/repository-organization (ready for review)
+- [x] [agent] Organize milestone folders and verify relative paths - merged in PR #2.
+- [ ] [agent] Organize root files and check shared paths - codex, m3/root-cleanup (ready for review)
 
 ### Phase 0 — Baseline and integration (first session)
 

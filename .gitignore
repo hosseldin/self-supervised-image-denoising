@@ -12,12 +12,12 @@ data/
 runs/
 
 # LaTeX build artefacts
-report/**/*.aux
-report/**/*.bbl
-report/**/*.blg
-report/**/*.log
-report/**/*.out
-report/**/*.synctex.gz
+archive/original-m1/report/**/*.aux
+archive/original-m1/report/**/*.bbl
+archive/original-m1/report/**/*.blg
+archive/original-m1/report/**/*.log
+archive/original-m1/report/**/*.out
+archive/original-m1/report/**/*.synctex.gz
 
 # Build artifacts in milestone reports
 m[123]/**/report.aux

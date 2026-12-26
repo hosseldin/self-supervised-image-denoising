@@ -76,7 +76,7 @@ class BaselineChecks(unittest.TestCase):
             output.mkdir()
             marker = output / 'keep.txt'
             marker.write_text('keep this run')
-            manifest = ROOT / 'results/verification/manifest.csv'
+            manifest = ROOT / 'data-preparation/verification/manifest.csv'
             (data / 'manifest.csv').write_bytes(manifest.read_bytes())
             row = next(r for r in manifest_rows(manifest) if r['split'] == 'val')
             for key in ('noisy', 'clean'):
@@ -110,9 +110,9 @@ class BaselineChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary)
             repo, source, output = path / 'repo', path / 'source', path / 'output'
-            manifest = repo / 'results/verification/manifest.csv'
+            manifest = repo / 'data-preparation/verification/manifest.csv'
             manifest.parent.mkdir(parents=True)
-            rows = manifest_rows(ROOT / 'results/verification/manifest.csv')
+            rows = manifest_rows(ROOT / 'data-preparation/verification/manifest.csv')
             colors = [(20, 40, 60), (80, 100, 120), (140, 160, 180), (200, 220, 240)]
             image = Image.new('RGB', (512, 512))
             for k, color in enumerate(colors):

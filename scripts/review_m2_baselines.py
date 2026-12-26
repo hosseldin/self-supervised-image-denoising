@@ -20,7 +20,7 @@ def review(root=ROOT):
         if actual != expected:
             raise ValueError(f'Saved evidence changed: {relative}')
 
-    with (Path(root) / 'results/verification/manifest.csv').open(encoding='utf-8') as f:
+    with (Path(root) / 'data-preparation/verification/manifest.csv').open(encoding='utf-8') as f:
         manifest = list(csv.DictReader(f))
 
     # Different captures can still show the same scene.
