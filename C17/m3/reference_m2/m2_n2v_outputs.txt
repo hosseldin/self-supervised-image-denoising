@@ -1,0 +1,52 @@
+Note: you may need to restart the kernel to use updated packages.
+
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+Note: you may need to restart the kernel to use updated packages.
+
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+device: cpu
+
+SIDD captures: 160
+SIDD scenes: 10
+
+train scenes: ['003', '005', '008', '009', '001', '010']
+validation scenes: ['004', '002']
+test scenes: ['006', '007']
+
+training patches: 492
+validation patches: 124
+patch shape: (64, 64, 3)
+
+epoch 1/20 train 0.275130 val 0.186283
+epoch 2/20 train 0.115598 val 0.105640
+epoch 3/20 train 0.053918 val 0.109609
+epoch 4/20 train 0.026394 val 0.251953
+epoch 5/20 train 0.014053 val 0.186530
+epoch 6/20 train 0.007923 val 0.093802
+epoch 7/20 train 0.005275 val 0.097185
+epoch 8/20 train 0.003789 val 0.091404
+epoch 9/20 train 0.003950 val 0.090906
+epoch 10/20 train 0.003042 val 0.075214
+epoch 11/20 train 0.002326 val 0.073745
+epoch 12/20 train 0.002660 val 0.085703
+epoch 13/20 train 0.001881 val 0.063938
+epoch 14/20 train 0.002237 val 0.047099
+epoch 15/20 train 0.001986 val 0.049032
+epoch 16/20 train 0.001814 val 0.043350
+epoch 17/20 train 0.001498 val 0.049078
+epoch 18/20 train 0.002012 val 0.033461
+epoch 19/20 train 0.001462 val 0.029944
+epoch 20/20 train 0.001220 val 0.028393
+seconds: 617.0
+
+<Figure size 800x400 with 1 Axes>
+noisy  PSNR 31.026 dB SSIM 0.61650
+N2V denoised PSNR 27.095 dB SSIM 0.54116
+
+<Figure size 1200x400 with 3 Axes>

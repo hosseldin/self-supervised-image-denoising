@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "scope": "validation_parameter_calibration",
+  "ids": [
+    "0034_002_GP_00100_00160_3200_N_0",
+    "0036_002_GP_06400_03200_3200_N_2",
+    "0040_002_IP_00800_02000_5500_L_0",
+    "0043_002_IP_00800_01520_5500_N_2",
+    "0047_002_G4_00800_00640_3200_L_0",
+    "0050_002_N6_03200_03200_5500_L_2",
+    "0075_004_N6_00800_00080_3200_L_0",
+    "0077_004_G4_00100_00025_3200_N_2",
+    "0081_004_S6_00800_00160_4400_L_0",
+    "0084_004_GP_00200_00100_4400_N_2",
+    "0088_004_IP_00100_00050_5500_N_0",
+    "0090_004_IP_01600_00750_5500_N_2"
+  ],
+  "plan_sha256": "5d5c6f315bdcb398f4d6915d9613b9cc83ad97ccddee5452498c93263f4c36fe",
+  "source_sha256": {
+    "scripts/run_n2n_extended.py": "bf50f5f23f86f1c66de8566c1ce3a4aa5c285a22ac995b4e833ec20b996b6e49",
+    "scripts/run_m3.py": "be2b51fc3330900ce6d1cb207c8ed202d096f33340392ecfe6cccca617de334f",
+    "src/c17/n2n_extended.py": "d91e58150b7e852d8060a255ed8b17eea2794ffd337cc44aa44b50d50eeaf2ab",
+    "src/c17/selfsup.py": "ce97fa1ffc4ae9b3d0cb27fdc0cfcf737448f74896ea5391a9e411ce32b8653b",
+    "src/c17/metrics.py": "99871e9555815c31908497b8330079c29c0bda34d7c01586c53dada87a681358"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cpu",
+    "device": "cpu",
+    "threads": 4,
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.0",
+      "bm3d": "4.0.3",
+      "bm4d": "4.2.5"
+    }
+  },
+  "threads": 4,
+  "seed": 681,
+  "started_utc": "2026-12-08T15:17:41.461496+00:00",
+  "clean_targets_used_for_gradients": false,
+  "completed_utc": "2026-12-08T18:02:36.443635+00:00"
+}

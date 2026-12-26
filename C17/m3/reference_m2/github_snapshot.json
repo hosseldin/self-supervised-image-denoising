@@ -1,0 +1,725 @@
+{
+  "branches": [
+    {
+      "name": "feature/m1-baseline",
+      "sha": "6afdd06f9b761807cd3713a99cf54d26caf0e015"
+    },
+    {
+      "name": "m2_n2n_n2v",
+      "sha": "e0a44eed623bd1b1f877fad1bb7061f3e2939066"
+    },
+    {
+      "name": "main",
+      "sha": "d3c086a5eefbf1744efc9e95eabe8d1b1d5c04d8"
+    },
+    {
+      "name": "menna-m2-review",
+      "sha": "55ea83d309a2dc00bafc6753293f4529e1cdaecc"
+    },
+    {
+      "name": "n2n_m2_malak",
+      "sha": "fa401420a82a7f463ce8a63666f7378034c43dce"
+    }
+  ],
+  "trees": {
+    "menna_tree": [
+      {
+        "path": ".gitignore",
+        "sha": "30c1861846afd3cb4d9f2a1b294df736cd8a6c80"
+      },
+      {
+        "path": "README.md",
+        "sha": "61942b77de02cf566cb024fa77eec08e59fdf7ef"
+      },
+      {
+        "path": "c17-project-instructions.md",
+        "sha": "015f8b786586189a34982aa065f7014d8e3b8a73"
+      },
+      {
+        "path": "docs/DATA_PROVENANCE.txt",
+        "sha": "e2b78222697289d1a2c8aacff50ea9b61901b2ac"
+      },
+      {
+        "path": "docs/MENNATALLA_ANNOTATION_RECORD.json",
+        "sha": "8e732ea6e3ec035b4f31567e3b1d66410bf3ee1b"
+      },
+      {
+        "path": "docs/SIDD_LICENSE.txt",
+        "sha": "b12fddd48f5e3e82e45407e6ed4850811f295c89"
+      },
+      {
+        "path": "docs/SIDD_ORIGINAL_README.txt",
+        "sha": "69e9c246e38010949b90e1ee4fc4a0179d6c75de"
+      },
+      {
+        "path": "notebooks/m1_baselines.ipynb",
+        "sha": "6c1915c7c96e383fee1b9639adc59d0fc6de5279"
+      },
+      {
+        "path": "notebooks/m2_baseline_review.ipynb",
+        "sha": "be9f423f605bd86c3828fa4b8320e40d1b47a682"
+      },
+      {
+        "path": "notebooks/m2_baselines_run.ipynb",
+        "sha": "4f856a8a7866371ef8dd28244a5d96d39fafb671"
+      },
+      {
+        "path": "notebooks/sidd.ipynb",
+        "sha": "b1530c55a6c872e641aa10b7cc9a17219e64a56b"
+      },
+      {
+        "path": "notebooks/store_sidd.ipynb",
+        "sha": "b1530c55a6c872e641aa10b7cc9a17219e64a56b"
+      },
+      {
+        "path": "project-catalog.md",
+        "sha": "c5e0dc4ca1520412d5c3ac64f2bf5be73810af47"
+      },
+      {
+        "path": "report/m1/c17-report.pdf",
+        "sha": "74ad4cc0c9377cffda79ef1891a92da03a37982c"
+      },
+      {
+        "path": "report/m1/references.bib",
+        "sha": "e1c22f06b90c64b2e301be9e9c3eb40c80ba40f1"
+      },
+      {
+        "path": "report/m1/report.tex",
+        "sha": "4621d0781254216ec40ebdfda5cf648dc8c14811"
+      },
+      {
+        "path": "requirements-m2.txt",
+        "sha": "ef725811807fd1759fec724ec4c29ecc099882dc"
+      },
+      {
+        "path": "requirements.txt",
+        "sha": "edb28419301634238ff1ec5595ae2904f05ddcc5"
+      },
+      {
+        "path": "results/calibration.json",
+        "sha": "b8859b49d1f5743839da720faf0df39c86e59945"
+      },
+      {
+        "path": "results/figures/calibration.png",
+        "sha": "94e6d2009349034e7cc3d007ab925213179aed72"
+      },
+      {
+        "path": "results/figures/qualitative.png",
+        "sha": "c779585230a81d9490f9429dc36f7e9620ba2fb1"
+      },
+      {
+        "path": "results/m2_baselines/baseline_table.csv",
+        "sha": "81fe574192a0f9de1d7232702ddce76af3ab251f"
+      },
+      {
+        "path": "results/m2_baselines/baseline_table.tex",
+        "sha": "e3647e066a2ffed066908fedf3a42b3286db3c25"
+      },
+      {
+        "path": "results/m2_baselines/bm3d/per_crop.csv",
+        "sha": "af491d559e214ff461fb55fe15d3060f0e93ce71"
+      },
+      {
+        "path": "results/m2_baselines/bm3d/summary.json",
+        "sha": "a328dc8cd30d0b94738e2e872ccb6baac355de9d"
+      },
+      {
+        "path": "results/m2_baselines/evidence.json",
+        "sha": "ee00fa979e4380e30435a42e428f8a33526724ad"
+      },
+      {
+        "path": "results/m2_baselines/nlm/per_crop.csv",
+        "sha": "ee0ffee0815997641b538789b14095f3fe91b348"
+      },
+      {
+        "path": "results/m2_baselines/nlm/summary.json",
+        "sha": "1ff6f42b2020966ddedc0407d9ade64ca1cbb298"
+      },
+      {
+        "path": "results/m2_baselines/noisy/per_crop.csv",
+        "sha": "3461f1f556bdb654dfc0afce5806459ec4ab7972"
+      },
+      {
+        "path": "results/m2_baselines/noisy/summary.json",
+        "sha": "33c40e57232141f8686755096fa85be81cb3e23c"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/before_after.png",
+        "sha": "b4b0b7fa7f1172bf7298530cb7c551931cf0944e"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/bm3d.png",
+        "sha": "2bae689e8af6d423ca4ad8b5acd2b1b889f1aed1"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/bm3d/per_crop.csv",
+        "sha": "5e39a3e4003aa5c16f2ca6db158ac92c4d84cc26"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/bm3d/summary.json",
+        "sha": "1108b34e7b66458253f90922547d02a2e5555ab5"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/clean.png",
+        "sha": "5cb40a6d53f38e1764c871823b77a956ecd31322"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/comparison.csv",
+        "sha": "2a5f8873b1fff47e25087fca2bbdb026756e015d"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/environment_and_protocol.json",
+        "sha": "dd41b75bd6fb497f9e083a59bb4abcb2ea389d11"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/input_files_sha256.json",
+        "sha": "b4b89731bc4e0ebec1744732cb0ed1e311755c16"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/nlm.png",
+        "sha": "601eef2f5527e3a4208459d7746694980d7b8ee4"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/nlm/per_crop.csv",
+        "sha": "42e3015e7d6f64fe878b6a67c27d8620ce05af9b"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/nlm/summary.json",
+        "sha": "f584da3007203cd8270469428f2e8520a1fe8c7c"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/noisy.png",
+        "sha": "8b2cabb2f334ecd7e5e6fbf3bfb05572bfffef70"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/noisy/per_crop.csv",
+        "sha": "70da5b21608862388b0bc847150f35447811c89c"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/noisy/summary.json",
+        "sha": "30c694ae6edbb149b485c7a128de5903c905e3f1"
+      },
+      {
+        "path": "results/m2_classical_2026_12_04/validation_comparison.png",
+        "sha": "621786b58423abfd58e771ed5d0b4a68b9b38a50"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/before_after.png",
+        "sha": "98f304c3aa22fe8482c33eab67a9f695f5df2e65"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d.png",
+        "sha": "30d9813c6f51dfb62f102f8ffd30da020584083b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d/per_crop.csv",
+        "sha": "84e18db1da63ea36c69d4e0eb1c6cdb6d9f63350"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d/run_config.json",
+        "sha": "5544e00f4a2196f9e3b7ffbdaf03ce7fd5e4c31b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d/summary.json",
+        "sha": "d4eafeaf0c177858826193f2160cbe94b1d1a721"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/clean_reference.png",
+        "sha": "ceb1f631ca813d4b0a676c5aba358b7413648feb"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/comparison.csv",
+        "sha": "0aaacfd601356e239c8d61aae8ffec5d02393f31"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/environment_and_protocol.json",
+        "sha": "8c68657445f2f7b563b536c40dfd304ce1cf1bac"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/evidence.json",
+        "sha": "4d0369f2f8eb3d2e2b3e7aa46f5e7ce89992b9c9"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm.png",
+        "sha": "a9a5c81662fd586a77a1080804a6c5686bceda8c"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm/per_crop.csv",
+        "sha": "6b9f1db9ae2c775c5e345e9289e9f6f9e5f06b1e"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm/run_config.json",
+        "sha": "ff059890ae07824687f24faf03cca4201bdf3471"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm/summary.json",
+        "sha": "fbd64d7b8d4c564f6e69bc741d96ecee62c7c95b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy.png",
+        "sha": "b63773e8abeccab53309648d8aa15b10fbe368f8"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy/per_crop.csv",
+        "sha": "5618bbe96ad4e0296d136899493d53a4f99e6d2d"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy/run_config.json",
+        "sha": "164d6f8af9e9e4217c45f0e2c4a6fd05bce0166b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy/summary.json",
+        "sha": "c1d695dafedb110f6ca3d54bcb858231420a0915"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/validation_comparison.png",
+        "sha": "403ed8c84c03abd0955b281f65caf5272fa421b8"
+      },
+      {
+        "path": "results/results_table.tex",
+        "sha": "bb6ec23fa4f36893f49f6606ed1a237bfee0a34c"
+      },
+      {
+        "path": "results/split.json",
+        "sha": "ad705366fa3de51c62ac2baf66825b57c08bb06d"
+      },
+      {
+        "path": "results/test_results.json",
+        "sha": "054acd90bba16b25119b6594b20b5595b7cd8859"
+      },
+      {
+        "path": "results/verification/manifest.csv",
+        "sha": "1e35e930524c021df53ff43c9ac3caa05d8a6840"
+      },
+      {
+        "path": "results/verification/provenance.json",
+        "sha": "943b3e3d2abd5f4c75f55fafe47c6a47eaee9fdc"
+      },
+      {
+        "path": "scripts/review_m2_baselines.py",
+        "sha": "cddc1bed05cacea2dde62f6c08eb1b179a25d52b"
+      },
+      {
+        "path": "scripts/review_mennatalla_run.py",
+        "sha": "9437c2828ea6a71b6adae0738ba20fb49ef0c814"
+      },
+      {
+        "path": "scripts/run_m2_baselines.py",
+        "sha": "074b4715962aec5e0ada56e0a12ade19843adcb3"
+      },
+      {
+        "path": "src/c17/baseline_data.py",
+        "sha": "fe0c52fefd17222de1dca6101500bc33a871a5ba"
+      },
+      {
+        "path": "src/c17/baselines.py",
+        "sha": "1cb750778acb37ed7918d5aa71421e13811cb11f"
+      },
+      {
+        "path": "src/c17/data.py",
+        "sha": "929510bb5a613178c54afab61a8017c6b24b530b"
+      },
+      {
+        "path": "src/c17/metrics.py",
+        "sha": "01b947d7538b38360776dde3a802133e4b27882b"
+      },
+      {
+        "path": "tests/test_m2_baselines.py",
+        "sha": "dcdb68c1a165088c9e3d98e2d0348e1e1c045616"
+      }
+    ],
+    "main_tree": [
+      {
+        "path": ".gitattributes",
+        "sha": "cef69fed15459515888e1712c07614a831b7f998"
+      },
+      {
+        "path": ".gitignore",
+        "sha": "30c1861846afd3cb4d9f2a1b294df736cd8a6c80"
+      },
+      {
+        "path": "README.md",
+        "sha": "521dd00e7b98568bbab94a19d53c35761f1c58a9"
+      },
+      {
+        "path": "c17-project-instructions.md",
+        "sha": "015f8b786586189a34982aa065f7014d8e3b8a73"
+      },
+      {
+        "path": "docs/MENNATALLA_ANNOTATION_RECORD.json",
+        "sha": "8e732ea6e3ec035b4f31567e3b1d66410bf3ee1b"
+      },
+      {
+        "path": "docs/SIDD_LICENSE.txt",
+        "sha": "b12fddd48f5e3e82e45407e6ed4850811f295c89"
+      },
+      {
+        "path": "docs/SIDD_ORIGINAL_README.txt",
+        "sha": "69e9c246e38010949b90e1ee4fc4a0179d6c75de"
+      },
+      {
+        "path": "notebooks/m1_baselines.ipynb",
+        "sha": "6c1915c7c96e383fee1b9639adc59d0fc6de5279"
+      },
+      {
+        "path": "notebooks/m2_baseline_review.ipynb",
+        "sha": "be9f423f605bd86c3828fa4b8320e40d1b47a682"
+      },
+      {
+        "path": "notebooks/m2_baselines_run.ipynb",
+        "sha": "d2cc3828222fd50d077fb7b973d32642b8cd33a7"
+      },
+      {
+        "path": "notebooks/sidd.ipynb",
+        "sha": "b1530c55a6c872e641aa10b7cc9a17219e64a56b"
+      },
+      {
+        "path": "notebooks/store_sidd.ipynb",
+        "sha": "b1530c55a6c872e641aa10b7cc9a17219e64a56b"
+      },
+      {
+        "path": "project-catalog.md",
+        "sha": "c5e0dc4ca1520412d5c3ac64f2bf5be73810af47"
+      },
+      {
+        "path": "report/m1/c17-report.pdf",
+        "sha": "74ad4cc0c9377cffda79ef1891a92da03a37982c"
+      },
+      {
+        "path": "report/m1/references.bib",
+        "sha": "e1c22f06b90c64b2e301be9e9c3eb40c80ba40f1"
+      },
+      {
+        "path": "report/m1/report.tex",
+        "sha": "4621d0781254216ec40ebdfda5cf648dc8c14811"
+      },
+      {
+        "path": "requirements-m2.txt",
+        "sha": "ef725811807fd1759fec724ec4c29ecc099882dc"
+      },
+      {
+        "path": "requirements.txt",
+        "sha": "edb28419301634238ff1ec5595ae2904f05ddcc5"
+      },
+      {
+        "path": "results/calibration.json",
+        "sha": "b8859b49d1f5743839da720faf0df39c86e59945"
+      },
+      {
+        "path": "results/figures/calibration.png",
+        "sha": "94e6d2009349034e7cc3d007ab925213179aed72"
+      },
+      {
+        "path": "results/figures/qualitative.png",
+        "sha": "c779585230a81d9490f9429dc36f7e9620ba2fb1"
+      },
+      {
+        "path": "results/m2_baselines/baseline_table.csv",
+        "sha": "81fe574192a0f9de1d7232702ddce76af3ab251f"
+      },
+      {
+        "path": "results/m2_baselines/baseline_table.tex",
+        "sha": "e3647e066a2ffed066908fedf3a42b3286db3c25"
+      },
+      {
+        "path": "results/m2_baselines/bm3d/per_crop.csv",
+        "sha": "af491d559e214ff461fb55fe15d3060f0e93ce71"
+      },
+      {
+        "path": "results/m2_baselines/bm3d/summary.json",
+        "sha": "a328dc8cd30d0b94738e2e872ccb6baac355de9d"
+      },
+      {
+        "path": "results/m2_baselines/evidence.json",
+        "sha": "ee00fa979e4380e30435a42e428f8a33526724ad"
+      },
+      {
+        "path": "results/m2_baselines/nlm/per_crop.csv",
+        "sha": "ee0ffee0815997641b538789b14095f3fe91b348"
+      },
+      {
+        "path": "results/m2_baselines/nlm/summary.json",
+        "sha": "1ff6f42b2020966ddedc0407d9ade64ca1cbb298"
+      },
+      {
+        "path": "results/m2_baselines/noisy/per_crop.csv",
+        "sha": "3461f1f556bdb654dfc0afce5806459ec4ab7972"
+      },
+      {
+        "path": "results/m2_baselines/noisy/summary.json",
+        "sha": "33c40e57232141f8686755096fa85be81cb3e23c"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/before_after.png",
+        "sha": "98f304c3aa22fe8482c33eab67a9f695f5df2e65"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d.png",
+        "sha": "30d9813c6f51dfb62f102f8ffd30da020584083b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d/per_crop.csv",
+        "sha": "84e18db1da63ea36c69d4e0eb1c6cdb6d9f63350"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d/run_config.json",
+        "sha": "5544e00f4a2196f9e3b7ffbdaf03ce7fd5e4c31b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/bm3d/summary.json",
+        "sha": "d4eafeaf0c177858826193f2160cbe94b1d1a721"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/clean_reference.png",
+        "sha": "ceb1f631ca813d4b0a676c5aba358b7413648feb"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/comparison.csv",
+        "sha": "0aaacfd601356e239c8d61aae8ffec5d02393f31"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/environment_and_protocol.json",
+        "sha": "8c68657445f2f7b563b536c40dfd304ce1cf1bac"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/evidence.json",
+        "sha": "4d0369f2f8eb3d2e2b3e7aa46f5e7ce89992b9c9"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm.png",
+        "sha": "a9a5c81662fd586a77a1080804a6c5686bceda8c"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm/per_crop.csv",
+        "sha": "6b9f1db9ae2c775c5e345e9289e9f6f9e5f06b1e"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm/run_config.json",
+        "sha": "ff059890ae07824687f24faf03cca4201bdf3471"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/nlm/summary.json",
+        "sha": "fbd64d7b8d4c564f6e69bc741d96ecee62c7c95b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy.png",
+        "sha": "b63773e8abeccab53309648d8aa15b10fbe368f8"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy/per_crop.csv",
+        "sha": "5618bbe96ad4e0296d136899493d53a4f99e6d2d"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy/run_config.json",
+        "sha": "164d6f8af9e9e4217c45f0e2c4a6fd05bce0166b"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/noisy/summary.json",
+        "sha": "c1d695dafedb110f6ca3d54bcb858231420a0915"
+      },
+      {
+        "path": "results/mennatalla_m2_2026_11_22/validation_comparison.png",
+        "sha": "403ed8c84c03abd0955b281f65caf5272fa421b8"
+      },
+      {
+        "path": "results/results_table.tex",
+        "sha": "bb6ec23fa4f36893f49f6606ed1a237bfee0a34c"
+      },
+      {
+        "path": "results/split.json",
+        "sha": "ad705366fa3de51c62ac2baf66825b57c08bb06d"
+      },
+      {
+        "path": "results/test_results.json",
+        "sha": "054acd90bba16b25119b6594b20b5595b7cd8859"
+      },
+      {
+        "path": "results/verification/manifest.csv",
+        "sha": "1e35e930524c021df53ff43c9ac3caa05d8a6840"
+      },
+      {
+        "path": "results/verification/provenance.json",
+        "sha": "943b3e3d2abd5f4c75f55fafe47c6a47eaee9fdc"
+      },
+      {
+        "path": "scripts/review_m2_baselines.py",
+        "sha": "cddc1bed05cacea2dde62f6c08eb1b179a25d52b"
+      },
+      {
+        "path": "scripts/review_mennatalla_run.py",
+        "sha": "9437c2828ea6a71b6adae0738ba20fb49ef0c814"
+      },
+      {
+        "path": "scripts/run_m2_baselines.py",
+        "sha": "6a576fa02a67bfbba7469981158629986e6adaf0"
+      },
+      {
+        "path": "src/c17/baseline_data.py",
+        "sha": "fe0c52fefd17222de1dca6101500bc33a871a5ba"
+      },
+      {
+        "path": "src/c17/baselines.py",
+        "sha": "0cd7b5825281d1790cd21494b7e5829c9d5f5116"
+      },
+      {
+        "path": "src/c17/data.py",
+        "sha": "929510bb5a613178c54afab61a8017c6b24b530b"
+      },
+      {
+        "path": "src/c17/metrics.py",
+        "sha": "01b947d7538b38360776dde3a802133e4b27882b"
+      },
+      {
+        "path": "tests/test_m2_baselines.py",
+        "sha": "dcdb68c1a165088c9e3d98e2d0348e1e1c045616"
+      }
+    ],
+    "malak_tree": [
+      {
+        "path": ".gitignore",
+        "sha": "d814caec11b2952a18f842e920399900bbec9a7f"
+      },
+      {
+        "path": "M1-TEX/references.bib",
+        "sha": "e1c22f06b90c64b2e301be9e9c3eb40c80ba40f1"
+      },
+      {
+        "path": "M1-TEX/report.aux",
+        "sha": "665f8d16d0b1778dc74b4b886c1521335cf8fe32"
+      },
+      {
+        "path": "M1-TEX/report.bbl",
+        "sha": "bf614a4f3fb5209241dc45023d0c11a8dea5fc83"
+      },
+      {
+        "path": "M1-TEX/report.blg",
+        "sha": "ba9d6c5a93c8c7993e6ec802237418ee37b50200"
+      },
+      {
+        "path": "M1-TEX/report.log",
+        "sha": "7a2c3be90b6026a5c8242cc988959b521effaa22"
+      },
+      {
+        "path": "M1-TEX/report.out",
+        "sha": "0f5e88deda2a5a92a4f224ca092a99c7aa0a8d5e"
+      },
+      {
+        "path": "M1-TEX/report.pdf",
+        "sha": "04c7f1663a9859c97c3d2cb734558a5092e82d3d"
+      },
+      {
+        "path": "M1-TEX/report.tex",
+        "sha": "7e5347d558c83779aece86a9ab877e493b62bf4c"
+      },
+      {
+        "path": "README.md",
+        "sha": "52d5cf43726bbba9ca054ba94a6f849ad86f3568"
+      },
+      {
+        "path": "m1-report/m1/c17-report.pdf",
+        "sha": "74ad4cc0c9377cffda79ef1891a92da03a37982c"
+      },
+      {
+        "path": "m1-report/m1/references.bib",
+        "sha": "e1c22f06b90c64b2e301be9e9c3eb40c80ba40f1"
+      },
+      {
+        "path": "m1-report/m1/report.tex",
+        "sha": "4621d0781254216ec40ebdfda5cf648dc8c14811"
+      },
+      {
+        "path": "m1-results/calibration.json",
+        "sha": "b8859b49d1f5743839da720faf0df39c86e59945"
+      },
+      {
+        "path": "m1-results/figures/calibration.png",
+        "sha": "94e6d2009349034e7cc3d007ab925213179aed72"
+      },
+      {
+        "path": "m1-results/figures/qualitative.png",
+        "sha": "c779585230a81d9490f9429dc36f7e9620ba2fb1"
+      },
+      {
+        "path": "m1-results/results_table.tex",
+        "sha": "bb6ec23fa4f36893f49f6606ed1a237bfee0a34c"
+      },
+      {
+        "path": "m1-results/split.json",
+        "sha": "ad705366fa3de51c62ac2baf66825b57c08bb06d"
+      },
+      {
+        "path": "m1-results/test_results.json",
+        "sha": "054acd90bba16b25119b6594b20b5595b7cd8859"
+      },
+      {
+        "path": "m2-report/m2/figures/m2_n2n.png",
+        "sha": "526c84826ee4f27c5f46241b5ee580b194ab54ea"
+      },
+      {
+        "path": "m2-report/m2/figures/m2_n2v.png",
+        "sha": "8a1fec7fefa339b658155aadffc2a2244cb96a68"
+      },
+      {
+        "path": "m2-report/m2/references.bib",
+        "sha": "db6f7a6299467447680607c62d86652c6e24119c"
+      },
+      {
+        "path": "m2-report/m2/report.aux",
+        "sha": "e89acf342794d90f8bd9309088a0a9aa645f8800"
+      },
+      {
+        "path": "m2-report/m2/report.bbl",
+        "sha": "72df4d608e793d245a61557d3497d32a8a79570c"
+      },
+      {
+        "path": "m2-report/m2/report.blg",
+        "sha": "d5a077bdaf5091bfa2c921ebfc7889c609bb1bd0"
+      },
+      {
+        "path": "m2-report/m2/report.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "m2-report/m2/report.out",
+        "sha": "d0045b6ac8480c91e31eb578f7a07d4a35369869"
+      },
+      {
+        "path": "m2-report/m2/report.pdf",
+        "sha": "ae1550157c3bdb5e1f49b014b17ad22af831631f"
+      },
+      {
+        "path": "m2-report/m2/report.synctex(busy)",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "m2-report/m2/report.synctex.gz",
+        "sha": "5a5625f688d4131cfd1e589ed57d896a7dfc85ec"
+      },
+      {
+        "path": "m2-report/m2/report.tex",
+        "sha": "ba666a9df4460b5ac50cb073e7fb06b226a68af5"
+      },
+      {
+        "path": "notebooks/m1_baselines.ipynb",
+        "sha": "5d60ea088124c84196e7c42e9645ad944eea10dc"
+      },
+      {
+        "path": "notebooks/m2_n2n.ipynb",
+        "sha": "a7ac3d08a8f6747205e3c95af271a45f92146483"
+      },
+      {
+        "path": "notebooks/m2_n2v.ipynb",
+        "sha": "d8295cf008d314d565fb68ecfee945773462dd97"
+      },
+      {
+        "path": "notebooks/save_sidd.ipynb",
+        "sha": "8b0f3962e607c0a1a0145fa32093e00353b5ec45"
+      },
+      {
+        "path": "requirements.txt",
+        "sha": "098552aaa956392b7a6ed0d74ae430cce63f1b14"
+      }
+    ]
+  },
+  "open_prs": []
+}
