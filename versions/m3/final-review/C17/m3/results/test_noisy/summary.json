@@ -1,0 +1,9 @@
+{
+  "method": "noisy",
+  "split": "test",
+  "count": 156,
+  "scope": "full_split",
+  "psnr_db": 28.16638061533021,
+  "ssim": 0.5095967920970219,
+  "median_seconds": 0.00013175001367926598
+}

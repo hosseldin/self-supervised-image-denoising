@@ -1,0 +1,39 @@
+C17 M3 - Data source
+(same data and split as M1 and M2)
+
+Dataset: SIDD-Small sRGB
+Authors: Abdelrahman Abdelhamed, Stephen Lin and Michael S. Brown
+Original page: https://abdokamel.github.io/sidd/
+
+We downloaded it from this Kaggle mirror:
+https://www.kaggle.com/datasets/rajat95gupta/smartphone-image-denoising-dataset
+
+Crops
+-----
+We use 256 x 256 crops from the original images:
+- Train: 364 noisy crops (no clean images)
+- Validation: 120 noisy/clean pairs
+- Test: 156 noisy/clean pairs
+
+The crops are on Drive in two files:
+- C17_M3_SIDD_Train.zip
+- C17_M3_SIDD_Evaluation.zip
+
+Extract both in the same folder. The images will be in m3/data/m1/.
+
+The code package has the manifest and data info only, not the images.
+The ZIP files don't include the full-size SIDD images or the DND dataset.
+
+Files
+-----
+- results/verification/manifest.csv: capture IDs and crop positions
+- results/verification/provenance.json: hash of the SIDD archive we used and
+  the scene split (there is a copy in data/m1/ in the ZIP files)
+- SIDD_LICENSE.txt: dataset license
+- SIDD_ORIGINAL_README.txt: original dataset README
+
+The input file hashes for the M3 run are saved with its checkpoints and results.
+
+Note: the hashes are for our local copy. We didn't compare them with an
+official SIDD checksum. Where the attribution notes say "verified SIDD Small
+archive", they mean our own checks, not a direct download from the official site.

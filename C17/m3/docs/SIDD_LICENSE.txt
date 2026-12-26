@@ -1,0 +1,37 @@
+SIDD dataset license
+
+Authors: Abdelrahman Abdelhamed, Stephen Lin and Michael S. Brown
+Paper: A High-Quality Denoising Dataset for Smartphone Cameras, CVPR 2018
+Dataset page: https://abdokamel.github.io/sidd/
+
+The dataset page says that the dataset and its code are under the MIT license.
+The license below is from the authors' GitHub repo:
+https://github.com/AbdoKamel/sidd-ground-truth-image-estimation/blob/master/LICENSE
+
+MIT License
+
+Copyright (c) 2019 Abdelrahman Abdelhamed
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+About our copy
+--------------
+Our data is made of sRGB crops taken from the SIDD Small images. We kept the
+original capture IDs and crop positions. The original dataset belongs to its
+authors, not to our team.

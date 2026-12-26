@@ -1,0 +1,9 @@
+{
+  "method": "bm3d",
+  "split": "test",
+  "count": 156,
+  "scope": "full_split",
+  "psnr_db": 38.44046866327412,
+  "ssim": 0.9360013522996294,
+  "median_seconds": 6.648370900016744
+}

@@ -1,0 +1,9 @@
+{
+  "method": "nlm",
+  "split": "test",
+  "count": 156,
+  "scope": "full_split",
+  "psnr_db": 36.717224553632576,
+  "ssim": 0.9247625539051271,
+  "median_seconds": 0.3370887000055518
+}
