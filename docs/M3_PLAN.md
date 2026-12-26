@@ -202,7 +202,8 @@ Owner tags: **[human]** = a team member must do it · **[agent]** = Claude or Co
 
 - [x] [agent] Organize milestone folders and verify relative paths - merged in PR #2.
 - [x] [agent] Organize root files and check shared paths - merged in PR #3.
-- [ ] [agent] Integrate and verify the final submission - codex, m3/integrate-final-submission (ready for review)
+- [x] [agent] Integrate and verify the final submission - merged in PR #4.
+- [ ] [agent] Add Windows launchers for the saved demo, checks and report - codex, m3/windows-launchers (ready for review)
 
 ### Phase 0 — Baseline and integration (first session)
 
