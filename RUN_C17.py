@@ -14,7 +14,7 @@ import sys
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent
-M3 = ROOT / "C17/m3"
+M3 = ROOT / "m3"
 RESULTS = M3 / "results"
 MANIFEST = RESULTS / "verification/manifest.csv"
 RGB_HASHES = RESULTS / "verification/test_rgb_sha256.csv"
@@ -41,7 +41,7 @@ def check(ok: bool, detail: str) -> None:
 
 
 def check_saved() -> list[dict]:
-    old = read(ROOT / "results/test_results.json")
+    old = read(ROOT / "m1/results/test_results.json")
     print("M1 | reported SIDD test means (dB)")
     for method in METHODS:
         print(f"  {method:6} {old['results'][method]['psnr']:.4f}")
@@ -194,7 +194,7 @@ def main() -> None:
     test = check_saved()
     if args.data:
         out = args.output.resolve()
-        for saved in (ROOT / "results", RESULTS, args.data.resolve()):
+        for saved in (ROOT / "results", ROOT / "m1/results", ROOT / "m2/results", RESULTS, args.data.resolve()):
             check(not out.is_relative_to(saved), "Output folder can't be inside results or data")
         evaluate(args.data.resolve(), out, test[:args.limit])
 

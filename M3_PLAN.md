@@ -7,6 +7,10 @@ Use §4 as the shared task board. The course source is `../project-instructions-
 frozen Noise2Void checkpoint. Build this before adding more models. The commands in §3.4
 are proposed interfaces. No M3 launcher exists on the reviewed main commit `d3c086a`.
 
+## Current layout
+
+Use m1/, m2/ and m3/ for milestone reports, notebooks and results. Run python RUN_C17.py from the root. The earlier branch survey and proposed layout below are historical. See README.md for current paths.
+
 ## 1. What M3 must deliver
 
 From `project-instructions-reduced-edited.md` (§4, §7.3, §9.4) and the C17 catalog row:
@@ -33,7 +37,7 @@ M3 is 50% of the project grade. Deadline confirmed by Hossam: Monday, 21 Decembe
 | Branch | What it holds | Relation to `main` | Action |
 |---|---|---|---|
 | `main` | M1 notebook + clean M2 classical-baseline package: `src/c17/{data,baseline_data,baselines,metrics}.py`, `scripts/run_m2_baselines.py`, tests, saved hashed results | — | **Keep. Base for M3.** |
-| `menna-m2-review` | 14 commits by Mennatalla (Dec 4): refactored `baselines.py`, new `results/m2_classical_2026_12_04/`, `docs/DATA_PROVENANCE.txt` | Branched from `main` before its last merge; not merged | Review changes and test on an integration branch before PR |
+| `menna-m2-review` | 14 commits by Mennatalla (Dec 4): refactored `baselines.py`, new `m2/results/m2_classical_2026_12_04/`, `docs/DATA_PROVENANCE.txt` | Branched from `main` before its last merge; not merged | Review changes and test on an integration branch before PR |
 | `m2_n2n_n2v` | ZS-N2N + N2V notebooks (Malak/Hossam), M2 report LaTeX + figures. **Unrelated git history** (no common ancestor with `main`) | Not merged | **Integrate on a separate branch with `--allow-unrelated-histories`** so authorship history is kept (history is contribution evidence, §9.3), then move files into the new layout |
 | `n2n_m2_malak` | Older state of the same work | Fully contained in `m2_n2n_n2v` | Retire branch reference after §2.4 checks and approval |
 | `feature/m1-baseline` | M1 work | Fully contained in `main` | Retire branch reference after §2.4 checks and approval |
@@ -59,9 +63,9 @@ Known technical debt carried into M3:
 | Folder / file | What it is | Recommendation |
 |---|---|---|
 | `../Previous Iteration/report/m1/c17-report.pdf` | Identical to main's `report/m1/c17-report.pdf` (Git blob prefix 74ad4cc0) | Keep the repo copy canonical. Outer copy now preserved in Previous Iteration. |
-| `../Previous Iteration/Docs/report.pdf` | Matches neural branch `M1-TEX/report.pdf` (04c7f166), differs from main | Retain as a separate version. |
+| `../Previous Iteration/Docs/report.pdf` | Matches neural branch `m1/alternative-report/report.pdf` (04c7f166), differs from main | Retain as a separate version. |
 | `../Previous Iteration/Docs/M1.pdf` | Distinct (d38e21c8) | Confirm provenance before archiving. |
-| `../Previous Iteration/C17 - Progress Report.pdf` | 06c11834 differs from neural branch `m2-report/m2/report.pdf` (ae155015) | Check submission receipt. Different bytes alone do not prove different content. Preserve both until resolved. |
+| `../Previous Iteration/C17 - Progress Report.pdf` | 06c11834 differs from neural branch `m2/report/report.pdf` (ae155015) | Check submission receipt. Different bytes alone do not prove different content. Preserve both until resolved. |
 | `../Course Material/Lectures/`, `../ignore/`, `../Previous Iteration/c17-denoising/` | Excluded | Leave in place. |
 | Course PDFs, assignments, older instructions | Course material | Course material is organized under `../Course Material/`; project instructions remain at workspace root. |
 
@@ -194,6 +198,8 @@ self-supervised-image-denoising/
 Owner tags: **[human]** = a team member must do it · **[agent]** = Claude or Codex ·
 **[any]**. Mark `[x]` when merged to `main`. One branch per task: `m3/<short-name>`.
 
+- [ ] [agent] Organize milestone folders and verify relative paths - codex, m3/repository-organization (ready for review)
+
 ### Phase 0 — Baseline and integration (first session)
 
 - [ ] [agent] Review rubric, reports and release plan — in progress: codex, m3/plan-review (ready for review)
@@ -216,9 +222,9 @@ Owner tags: **[human]** = a team member must do it · **[agent]** = Claude or Co
 
 ### Phase 3 — Evaluation (allow server turnaround)
 
-- [ ] [human] Submit classical and selected neural DND outputs early. Save receipts, IDs, commit, settings and hashes in results/m3/. If blocked, document attempts and consult instructor about the missing requirement.
+- [ ] [human] Submit classical and selected neural DND outputs early. Save receipts, IDs, commit, settings and hashes in m3/results/. If blocked, document attempts and consult instructor about the missing requirement.
 - [ ] [agent] Generate comparison and ablation tables from per-crop records. Reject duplicate, missing or mismatched IDs. Save versions, device, timings, seed and checkpoint identity.
-- [ ] [human] Run full SIDD evaluation and ablation. Independently verify aggregates, inspect successes and failures and freeze results/m3/.
+- [ ] [human] Run full SIDD evaluation and ablation. Independently verify aggregates, inspect successes and failures and freeze m3/results/.
 
 ### Phase 4 — Release rehearsal (last quarter)
 

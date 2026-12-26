@@ -19,6 +19,18 @@ report/**/*.log
 report/**/*.out
 report/**/*.synctex.gz
 
+# Build artifacts in milestone reports
+m[123]/**/report.aux
+m[123]/**/report.bbl
+m[123]/**/report.blg
+m[123]/**/report.log
+m[123]/**/report.out
+m[123]/**/report.synctex*
+m[123]/**/report.fls
+m[123]/**/report.fdb_latexmk
+m[123]/**/report.toc
+m3/report/figures/dnd_crop.png
+
 # OS
 Thumbs.db
 .DS_Store

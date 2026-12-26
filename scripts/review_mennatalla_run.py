@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def review(root=ROOT):
-    folder = Path(root) / 'results/mennatalla_m2_2026_11_22'
+    folder = Path(root) / 'm2/results/mennatalla_m2_2026_11_22'
     evidence = json.loads((folder / 'evidence.json').read_text(encoding='utf-8'))
 
     # Check that each result file still matches its recorded hash.

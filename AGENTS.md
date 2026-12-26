@@ -20,7 +20,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-m2.txt  # current CPU baseline only
 # tests (must stay < 1 min on CPU)
 .venv\Scripts\python.exe -m unittest discover -s tests -v
-# M2 evidence checks (stdlib only) — run after touching results/
+# M2 evidence checks (stdlib only) — run after changing any results folder
 python scripts/review_m2_baselines.py
 python scripts/review_mennatalla_run.py
 ```
@@ -30,6 +30,8 @@ subcommands land.
 
 ## Repository facts
 
+Milestones use m1/, m2/ and m3/ with their own report/, notebooks/ and results/ folders. Shared data notebooks remain in notebooks/. Run python RUN_C17.py from the root to verify saved results. Keep versions/ snapshots intact.
+
 - Code: `src/c17/`. Metrics live only in `src/c17/metrics.py` (RGB PSNR, Gaussian SSIM
   11 px / σ 1.5, 4-px border, clipped [0,1]). Never write a second metric implementation.
 - Split: scene-level 6/2/2 with `SEED = 681`; train scenes 001,003,005,008,009,010 (364
@@ -38,7 +40,7 @@ subcommands land.
   Four fixed non-overlapping 256×256 crops per capture at the quarter points.
 - Data is never in git (`data/`, `runs/` are ignored). SIDD-Small comes from the Kaggle
   mirror `rajat95gupta/smartphone-image-denoising-dataset` via kagglehub.
-- `results/m2_baselines/**`, `results/mennatalla_m2_2026_11_22/**`,
+- `m2/results/m2_baselines/**`, `m2/results/mennatalla_m2_2026_11_22/**`,
   `results/verification/**` are **hashed evidence** (`-text` in `.gitattributes`). Do not
   edit, reformat or re-save them. Moving them is allowed only with `git mv`.
 - The path to this repo contains an apostrophe (`CSE Master's`) and spaces. Always quote

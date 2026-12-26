@@ -1,2 +1,6 @@
 # Keep the submitted bytes and receipt hashes stable across operating systems.
-* -text
+/results/test_*/** -text
+/results/verification/** -text
+/docs/** -text
+/src/** -text
+/BASELINES.md -text

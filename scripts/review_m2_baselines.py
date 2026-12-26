@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def review(root=ROOT):
     # Keep this earlier run separate from the later Colab results.
-    folder = Path(root) / 'results/m2_baselines'
+    folder = Path(root) / 'm2/results/m2_baselines'
     evidence = json.loads((folder / 'evidence.json').read_text(encoding='utf-8'))
 
     # Check that each result file still matches its recorded hash.
