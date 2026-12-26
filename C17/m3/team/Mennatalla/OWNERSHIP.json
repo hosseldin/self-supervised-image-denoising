@@ -1,6 +1,6 @@
 {
   "member": "Mennatalla",
-  "scope": "review and upload responsibility, not execution authorship",
+  "scope": "Review and submission of SIDD data preparation and classical baseline results",
   "files": [
     "docs/DATA_PROVENANCE.txt",
     "docs/SIDD_LICENSE.txt",

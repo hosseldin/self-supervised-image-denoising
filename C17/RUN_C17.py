@@ -19,9 +19,10 @@ METHODS = ('noisy', 'bm3d', 'nlm', 'neighbor_mean', 'n2v', 'n2n_full')
 EARLY = ('m1_baselines', 'm2_n2n', 'm2_n2v')
 sys.dont_write_bytecode = True
 
-# The release ZIPs keep the original data notes. check() verifies the edited
-# project copy against SHA256.json before unpack() checks the archived copy.
+# The release ZIPs retain the original documentation. Verify the project
+# files against SHA256.json and the archived versions against their own hashes.
 ARCHIVED_DOC_SHA256 = {
+    'm3/team/Mennatalla/OWNERSHIP.json': '471959740c7d1228e404456837867cc22a20466ef42d0c8c2bac870b51abeba3',
     'm3/docs/DATA_PROVENANCE.txt': '8859a0c3f034beefd17f894ee7b2b3245599e43ccd16656396a4ecdc1e949453',
 }
 
