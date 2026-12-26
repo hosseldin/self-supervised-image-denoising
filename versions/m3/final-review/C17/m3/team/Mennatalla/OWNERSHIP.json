@@ -1,0 +1,23 @@
+{
+  "member": "Mennatalla",
+  "scope": "Review and submission of SIDD data preparation and classical baseline results",
+  "files": [
+    "docs/DATA_PROVENANCE.txt",
+    "docs/SIDD_LICENSE.txt",
+    "docs/SIDD_ORIGINAL_README.txt",
+    "results/test_bm3d/per_crop.csv",
+    "results/test_bm3d/protocol.json",
+    "results/test_bm3d/summary.json",
+    "results/test_nlm/per_crop.csv",
+    "results/test_nlm/protocol.json",
+    "results/test_nlm/summary.json",
+    "results/test_noisy/per_crop.csv",
+    "results/test_noisy/protocol.json",
+    "results/test_noisy/summary.json",
+    "results/verification/manifest.csv",
+    "results/verification/provenance.json",
+    "src/c17/baseline_data.py",
+    "src/c17/baselines.py",
+    "src/c17/data.py"
+  ]
+}
