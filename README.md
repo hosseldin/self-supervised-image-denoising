@@ -3,7 +3,20 @@
 
 ## **CSE681 Advanced Digital Image Processing Team Project**
 
-Implementation and evaluation of self-supervised image denoising on real-world sensor noise (SIDD), compared against classical filtering and, if time allows, a supervised baseline.
+We compare self-supervised image denoising with classical filters on real smartphone noise. The final study evaluates six methods on the same 156 SIDD test crops and records two DND server submissions.
+
+## Final submission
+
+[Report PDF](m3/final/C17/m3/report/report.pdf) · [LaTeX source](m3/final/C17/m3/report/report.tex) · [Slides PDF](m3/final/C17/presentation/C17_M3_Final.pdf) · [PowerPoint](m3/final/C17/presentation/C17_M3_Final.pptx)
+
+From the repository root, use Python 3.12 to verify the saved submission offline. The second command checks the package and opens the [saved comparison](m3/final/C17/m3/demo/index.html) in your browser.
+
+```sh
+python m3/final/C17/RUN_C17.py check
+python m3/final/C17/RUN_C17.py demo
+```
+
+The check validates 282 files against the original manifest, reviews the M2 evidence, recomputes M3 averages, checks stored DND receipts and compiles notebook cells. It runs without training or downloading data. To reproduce experiments, see the [package guide](m3/final/C17/README.md) and [external assets](m3/final/C17/ASSETS.md).
 
 ### Milestones
 
@@ -11,13 +24,14 @@ Implementation and evaluation of self-supervised image denoising on real-world s
 | --- | --- | --- | --- |
 | M1 | [Proposal](m1/report/c17-report.pdf) / [Alternative](m1/alternative-report/report.pdf) | [Baseline notebook](m1/notebooks/) | [Calibration and test](m1/results/) |
 | M2 | [Progress report](m2/report/report.pdf) | [Classical and neural notebooks](m2/notebooks/) | [Validation](m2/results/) |
-| M3 | [Pilot report source](m3/report/report.tex) | [SIDD and DND notebooks](m3/notebooks/) | [Classical evaluation](m3/BASELINES.md) / [Four-crop pilot](m3/results/sidd/results.json) |
+| M3 final | [Final report](m3/final/C17/m3/report/report.pdf) | [Reproduction notes](m3/final/C17/m3/README.md) | [Final results](m3/final/C17/m3/results/) |
+| M3 development | [Pilot report source](m3/report/report.tex) | [SIDD and DND notebooks](m3/notebooks/) | [Classical evaluation](m3/BASELINES.md) / [Four-crop pilot](m3/results/sidd/results.json) |
 
-Run `python RUN_C17.py` at the repository root to check the saved results. The M3 classical run covers 156 crops. The neural pilot covers four. Keep those averages separate.
+Run `python RUN_C17.py` from the repository root for the earlier classical checks. The four-crop neural pilot is separate from the final comparison.
 
 Start each notebook with its own folder as the working directory. New M1 and M3 SIDD runs write to fresh folders under `runs/`. DND resumes from `runs/m3-dnd/` and expects a separately obtained `dnd_data-local/dnd_2017.zip` beside the repository.
 
-To rebuild a report, copy its milestone folder to a temporary location and run `latexmk -pdf report.tex` from the copied report directory. Copy `m1/` alongside `m3/` for the calibration figure. The M3 source displays a notice when the local DND image is missing. Keep the tracked PDFs unchanged.
+To rebuild a development report, copy its milestone folder to a temporary location and run `latexmk -pdf report.tex` from the copied report directory. Copy `m1/` alongside `m3/` for the calibration figure. The M3 pilot source displays a notice when the local DND image is missing. Keep tracked PDFs and the verified `m3/final/C17/` package unchanged.
 
 ### M1 and M2 classical baselines
 
@@ -267,7 +281,8 @@ For Windows checkouts, choose a short folder such as `C:/C17` to accommodate nes
 ```text
 m1/           report, alternative-report, notebooks, results
 m2/           report, notebooks, results
-m3/           report, notebooks, results, src, docs, demo, presentation
+m3/final/C17/ verified submission with its original folder structure
+m3/           development reports, notebooks, results, source and guides
 data-preparation/  shared dataset notebooks and verification manifest
 scripts/      M2 data preparation and evidence checks
 src/c17/      shared metrics and M2 baseline code

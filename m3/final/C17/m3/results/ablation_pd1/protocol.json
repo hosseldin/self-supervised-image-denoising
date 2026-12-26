@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "method": "n2v_pd1",
+  "split": "val",
+  "ids": [
+    "0034_002_GP_00100_00160_3200_N_0",
+    "0036_002_GP_06400_03200_3200_N_2",
+    "0040_002_IP_00800_02000_5500_L_0",
+    "0043_002_IP_00800_01520_5500_N_2",
+    "0047_002_G4_00800_00640_3200_L_0",
+    "0050_002_N6_03200_03200_5500_L_2",
+    "0075_004_N6_00800_00080_3200_L_0",
+    "0077_004_G4_00100_00025_3200_N_2",
+    "0081_004_S6_00800_00160_4400_L_0",
+    "0084_004_GP_00200_00100_4400_N_2",
+    "0088_004_IP_00100_00050_5500_N_0",
+    "0090_004_IP_01600_00750_5500_N_2"
+  ],
+  "count": 12,
+  "pd_stride": 1,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cpu",
+    "device": "cpu",
+    "threads": 2,
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.0",
+      "bm3d": "4.0.3",
+      "bm4d": "4.2.5"
+    }
+  },
+  "manifest_sha256": "405739931b1915746af4643b35a59ddaa4293876472c64d43a8346040498099e",
+  "selection": "predeclared all test crops or every tenth validation crop",
+  "source_sha256": "619f3bdac33715a990249a7f2892e517fd93ef530b8be4dc3cb285d30c04ce64",
+  "checkpoint_sha256": "b2f4e6f6de6f3ebf008d3bfefefed695cafe07c72150a402841048b8e8c7f73b",
+  "checkpoint_epoch": 15
+}

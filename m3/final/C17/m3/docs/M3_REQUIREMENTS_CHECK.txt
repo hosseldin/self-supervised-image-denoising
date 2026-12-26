@@ -1,0 +1,75 @@
+C17 — M3 submission checklist
+
+Source: official CSE 681 project instructions, sections 6.3, 7.3 and 9,
+and the Project 17 catalog. Check the current LMS assignment for submission
+changes. The assignment reviewed on 7 December lists 18 December 2026,
+11:59 PM, as displayed by LMS.
+
+Technical implementation (20 points)
+  Evidence: src/c17/models.py, selfsup.py, scripts/run_m3.py, reference_m2/.
+  N2V retains Malak's M2 U-Net. ZS-N2N retains her architecture and two-view loss;
+  the extension tests patch adaptation, phase separation, steps and D4 averaging.
+  M3 corrections and the change from M1's plain CNN are described explicitly.
+
+Quantitative comparison (20 points)
+  Evidence: results/test_*/per_crop.csv, report/results_tables.tex.
+  N2V, N2N, BM3D, NLM, neighbour mean and noisy input use the same 156 test crops.
+  The original three-crop N2N experiment remains a separate historical result.
+  The full N2N recipe is selected on 12 fixed validation crops and frozen before
+  testing. Clean validation PSNR selects global settings; noisy pixels alone
+  provide adaptation targets. See N2N_EXTENSION_PLAN.json and selected_config.json.
+  Published DND and SIDD literature numbers use their original benchmark
+  populations and are labelled external references, not matched local reruns.
+
+Ablations (15 points)
+  Evidence: results/ablation_pd1, ablation_pd2, ablation_pd5,
+  ablation_stride4 and ablation_stride8; report/ablation_tables.tex.
+  PD 1/2/5 follows M1's proposal. Architecture, schedule, seed and the 12
+  validation crops are held fixed within that comparison. Inference-mask
+  stride is a separate comparison using the same headline checkpoint.
+
+Reproducibility / public repository (10 points)
+  Evidence: README.md, requirements.txt, verification manifest, protocol.json,
+  saved weights and float predictions in the Drive reproduction archives,
+  scripts/verify_m3.py, ARTIFACT_SHA256.json, and tests/.
+  TEAM ACTION: integrate m3 into the agreed public GitHub branch, record the
+  final commit, and check asset links using the grader's access. This task
+  prepares files but does not push M3 changes to GitHub.
+
+Report (15 points)
+  Evidence: report/report.tex, references.bib and the compiled PDF.
+  Includes a 150–250-word abstract, related work with recent references,
+  methods/losses/settings, data provenance, comparisons, ablations, three
+  matched examples, a labelled failure, limitations, conclusions and roles.
+  TEAM ACTION: read the final PDF, check the recorded official DND result, and
+  submit one final-report PDF per team through LMS.
+
+Presentation / demonstration (10 points)
+  Evidence: native Google Slides deck, docs/PRESENTATION_CUES.txt,
+  demo/index.html and the fresh one-crop inference command in README.
+  TEAM ACTION: rehearse 8–10 minutes and 5 minutes of unscripted questions.
+  The HTML viewer displays saved results; the Python command runs inference.
+
+Individual contribution (10 points)
+  Evidence: team/*/UPLOAD_LIST.txt and OWNERSHIP.json, report contribution
+  statement and preserved M1/M2 source identities.
+  TEAM ACTION: each member reviews and runs their assigned component and
+  completes the required peer-evaluation process using the instructor's form. Assignment
+  of ownership is not evidence of an independent review already performed.
+
+Project-specific DND evaluation
+  COMPLETE for N2V U-Net: private request 12551, 1000 sRGB crops; official PSNR 27.9929 dB
+  and SSIM 0.6815, observed on 8 December 2026. See
+  results/dnd_export/official_result.json and official_receipt.txt for the
+  source URL and checkpoint identity. Earlier project submissions belong
+  to different models. The export/queue records are retained as history.
+  COMPLETE separately for ZS-N2N: private request 12562, 1000 sRGB crops; 35.8381 dB PSNR / 0.9045 SSIM.
+  See results/dnd_n2n_gpu_export/official_result.json, official_receipt.txt and
+  export_verification.json. The recipe is frozen from SIDD validation.
+  GPU batch throughput is labelled separately from serial SIDD CPU timing.
+
+Scope limits to retain in the submitted materials
+  One seed, two test scenes, 12 crops used to select N2N settings,
+  and previously inspected test scenes. The supervised DnCNN stretch goal
+  was conditional on time and was not run. Do not replace these limitations
+  with unmeasured performance or claims of independent replication.

@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "selected": {
+    "recipe": "patch64_pd4",
+    "steps": 3000,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 35.792359927917836,
+    "ssim": 0.8631912896705017,
+    "median_seconds": 56.22180454997033
+  },
+  "completed_recipe_crops": 48
+}

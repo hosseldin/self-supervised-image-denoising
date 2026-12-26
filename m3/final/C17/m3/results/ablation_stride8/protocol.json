@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "method": "n2v",
+  "split": "val",
+  "scope": "specified_subset",
+  "ids": [
+    "0034_002_GP_00100_00160_3200_N_0",
+    "0036_002_GP_06400_03200_3200_N_2",
+    "0040_002_IP_00800_02000_5500_L_0",
+    "0043_002_IP_00800_01520_5500_N_2",
+    "0047_002_G4_00800_00640_3200_L_0",
+    "0050_002_N6_03200_03200_5500_L_2",
+    "0075_004_N6_00800_00080_3200_L_0",
+    "0077_004_G4_00100_00025_3200_N_2",
+    "0081_004_S6_00800_00160_4400_L_0",
+    "0084_004_GP_00200_00100_4400_N_2",
+    "0088_004_IP_00100_00050_5500_N_0",
+    "0090_004_IP_01600_00750_5500_N_2"
+  ],
+  "count": 12,
+  "seed": 681,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cpu",
+    "device": "cpu",
+    "threads": 2,
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.0",
+      "bm3d": "4.0.3",
+      "bm4d": "4.2.5"
+    }
+  },
+  "source_sha256": {
+    "scripts/run_m3.py": "be2b51fc3330900ce6d1cb207c8ed202d096f33340392ecfe6cccca617de334f",
+    "src/c17/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/c17/baseline_data.py": "f856b3176444dbe40bce2c70e836d2b1e55c48b2601bc5daacda7d44da37ac11",
+    "src/c17/baselines.py": "41077b099e51d1aaca0809a2600c2b6bcb521fe8683791a798ad08748954be9b",
+    "src/c17/data.py": "21bb29614cd53083e4f30686457c21bd8626c79c25102ad939799ad345fb1c8b",
+    "src/c17/inference_cpu.py": "098471a14517fb541633e46d15bd4fd6f31af52bf06e67cd99a1bb9bc2fc746f",
+    "src/c17/metrics.py": "99871e9555815c31908497b8330079c29c0bda34d7c01586c53dada87a681358",
+    "src/c17/models.py": "1b0fba28d7ccc276418076322b6d79a0f3824f3cade5c016b4fbc3c472d6c6e7",
+    "src/c17/selfsup.py": "ce97fa1ffc4ae9b3d0cb27fdc0cfcf737448f74896ea5391a9e411ce32b8653b"
+  },
+  "scoring": "RGB float64 clipped [0,1], border 4, Gaussian SSIM window11 sigma1.5 population covariance",
+  "manifest_sha256": "405739931b1915746af4643b35a59ddaa4293876472c64d43a8346040498099e",
+  "timing": "denoising call including conversion/clipping; N2N includes 3000 update adaptation; excludes images/metrics/disk I/O",
+  "checkpoint_sha256": "93f1770f5b17f125d531cc01ea542f862f05474ec033cc48975e58ea3c6a5821",
+  "checkpoint_epoch": 29,
+  "inference_stride": 8
+}

@@ -1,0 +1,8 @@
+{
+  "method": "neighbor_mean",
+  "split": "test",
+  "count": 156,
+  "psnr_db": 36.52543181515999,
+  "ssim": 0.9188739638715149,
+  "median_seconds": 2.2129646499815863
+}

@@ -1,0 +1,9 @@
+{
+  "run": "test_n2n_three_crops",
+  "excluded_from_runtime_summary_ids": ["0142_007_N6_00100_00100_4400_N_2"],
+  "reason": "The laptop slept or was closed during this crop's 3000-step adaptation. The user confirmed the interruption after a roughly two-hour clock gap was observed. Elapsed wall time includes that interruption.",
+  "confirmed_at_utc": "2026-12-07T16:46:30Z",
+  "raw_csv_and_summary": "Preserved unchanged, including the original elapsed time and its three-crop median.",
+  "report_runtime": "Median over the two uninterrupted N2N crops only, labelled with an asterisk and explicit sample size. PSNR and SSIM still use all three crops.",
+  "training_schedule": "Still 3000 optimizer updates per crop; no scores, weights, or updates are discarded because of the timing interruption."
+}

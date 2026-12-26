@@ -1,0 +1,218 @@
+[
+  {
+    "recipe": "original_full",
+    "steps": 500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 28.853244055683074,
+    "ssim": 0.5451885897974211,
+    "median_seconds": 96.53233084998101
+  },
+  {
+    "recipe": "original_full",
+    "steps": 500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 28.90419235368094,
+    "ssim": 0.5480164746118963,
+    "median_seconds": 96.80009044998042
+  },
+  {
+    "recipe": "original_full",
+    "steps": 1500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 28.906241906812085,
+    "ssim": 0.5467270181741067,
+    "median_seconds": 293.086301349982
+  },
+  {
+    "recipe": "original_full",
+    "steps": 1500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 28.988392446220818,
+    "ssim": 0.5513165112730846,
+    "median_seconds": 293.315061699981
+  },
+  {
+    "recipe": "original_full",
+    "steps": 3000,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 28.921178961642678,
+    "ssim": 0.5464048897352994,
+    "median_seconds": 598.4140595499266
+  },
+  {
+    "recipe": "original_full",
+    "steps": 3000,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 29.029446574283217,
+    "ssim": 0.5525541817370344,
+    "median_seconds": 598.6270146499282
+  },
+  {
+    "recipe": "patch64_pd1",
+    "steps": 500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 28.779967285103876,
+    "ssim": 0.5418341795022634,
+    "median_seconds": 9.33947040000021
+  },
+  {
+    "recipe": "patch64_pd1",
+    "steps": 500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 28.785485467683003,
+    "ssim": 0.5422085319029446,
+    "median_seconds": 9.550932100000864
+  },
+  {
+    "recipe": "patch64_pd1",
+    "steps": 1500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 28.993045554693058,
+    "ssim": 0.5517391760322834,
+    "median_seconds": 28.152321149953423
+  },
+  {
+    "recipe": "patch64_pd1",
+    "steps": 1500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 29.00080228916987,
+    "ssim": 0.5522627764398031,
+    "median_seconds": 28.373051549951924
+  },
+  {
+    "recipe": "patch64_pd1",
+    "steps": 3000,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 29.064067358272265,
+    "ssim": 0.554059193075904,
+    "median_seconds": 56.92382039987933
+  },
+  {
+    "recipe": "patch64_pd1",
+    "steps": 3000,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 29.072231138654928,
+    "ssim": 0.5546414616027232,
+    "median_seconds": 57.14795589987989
+  },
+  {
+    "recipe": "patch64_pd2",
+    "steps": 500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 31.892124886561998,
+    "ssim": 0.7048878831666725,
+    "median_seconds": 9.278441799991924
+  },
+  {
+    "recipe": "patch64_pd2",
+    "steps": 500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 31.934972152621338,
+    "ssim": 0.7077085282467336,
+    "median_seconds": 9.505715899991628
+  },
+  {
+    "recipe": "patch64_pd2",
+    "steps": 1500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 32.37188936845769,
+    "ssim": 0.713794180969959,
+    "median_seconds": 28.322715199985396
+  },
+  {
+    "recipe": "patch64_pd2",
+    "steps": 1500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 32.40854310274336,
+    "ssim": 0.7160577169193827,
+    "median_seconds": 28.555445649984904
+  },
+  {
+    "recipe": "patch64_pd2",
+    "steps": 3000,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 32.67216344510163,
+    "ssim": 0.7206817733751004,
+    "median_seconds": 57.181684349989155
+  },
+  {
+    "recipe": "patch64_pd2",
+    "steps": 3000,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 32.710021045099616,
+    "ssim": 0.722710015417011,
+    "median_seconds": 57.40631920008127
+  },
+  {
+    "recipe": "patch64_pd4",
+    "steps": 500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 34.924282713764505,
+    "ssim": 0.8297560714272003,
+    "median_seconds": 9.283200650012077
+  },
+  {
+    "recipe": "patch64_pd4",
+    "steps": 500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 34.99450073579364,
+    "ssim": 0.8341620199585186,
+    "median_seconds": 9.5589925500135
+  },
+  {
+    "recipe": "patch64_pd4",
+    "steps": 1500,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 35.52663948207666,
+    "ssim": 0.8518714920373963,
+    "median_seconds": 28.496212800007925
+  },
+  {
+    "recipe": "patch64_pd4",
+    "steps": 1500,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 35.60194343056913,
+    "ssim": 0.8559038413748011,
+    "median_seconds": 28.78589295000893
+  },
+  {
+    "recipe": "patch64_pd4",
+    "steps": 3000,
+    "ensemble": false,
+    "count": 12,
+    "psnr_db": 35.716790999968374,
+    "ssim": 0.8595699270824487,
+    "median_seconds": 55.95408799997131
+  },
+  {
+    "recipe": "patch64_pd4",
+    "steps": 3000,
+    "ensemble": true,
+    "count": 12,
+    "psnr_db": 35.792359927917836,
+    "ssim": 0.8631912896705017,
+    "median_seconds": 56.22180454997033
+  }
+]

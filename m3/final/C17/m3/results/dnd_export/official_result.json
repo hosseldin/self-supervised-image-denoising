@@ -1,0 +1,16 @@
+{
+  "submission_id": 12551,
+  "name": "C17 M3 N2V U-Net seed 681",
+  "track": "sRGB",
+  "visibility": "private",
+  "status": "official_evaluation_complete",
+  "psnr_db": 27.9929,
+  "ssim": 0.6815,
+  "crop_count": 1000,
+  "source_image_count": 50,
+  "uses_vst": false,
+  "checkpoint_sha256": "93f1770f5b17f125d531cc01ea542f862f05474ec033cc48975e58ea3c6a5821",
+  "source_url": "https://noise.visinf.tu-darmstadt.de/my-results/#C17%20M3%20N2V%20U-Net%20seed%20681_12551",
+  "observed_utc": "2026-12-08 12:10:14 UTC",
+  "precision_note": "Values transcribed exactly as displayed in the official My Results sRGB table."
+}

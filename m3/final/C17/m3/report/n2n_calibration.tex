@@ -1,0 +1,14 @@
+\begin{table}[htbp]\centering\small
+\caption{N2N parameter calibration on 12 fixed validation crops: best-PSNR candidate per recipe, plus the original 3,000-step single-pass reference and selected candidate if distinct. D4 averages eight rotated/flipped predictions. These are validation means, not test results.}\label{tab:n2n-calibration}
+\begin{tabular}{lrrrr}
+\toprule
+Recipe & Steps & D4 & PSNR (dB) & SSIM \\
+\midrule
+Full crop, PD1 & 3000 & Yes & 29.029 & 0.5526 \\
+64-pixel patch, PD1 & 3000 & Yes & 29.072 & 0.5546 \\
+64-pixel patch, PD2 & 3000 & Yes & 32.710 & 0.7227 \\
+64-pixel patch, PD4 & 3000 & Yes & 35.792 & 0.8632 \\
+Full crop, PD1 & 3000 & No & 28.921 & 0.5464 \\
+\bottomrule\end{tabular}\end{table}
+The selected configuration is 64-pixel patch, PD4, 3,000 steps, D4 averaging. Its validation mean is 35.792 dB / 0.8632 SSIM; the original full-crop, 3,000-step, single-pass reference obtains 28.921 dB / 0.5464. The matched validation PSNR difference is +6.871 dB. This difference is measured on the selection set and is not an unbiased estimate of improvement on unseen data. The selected settings are then fixed for all 156 test crops. We do not have an original-recipe 156-crop run, so we do not claim a matched full-test improvement over that recipe.
+

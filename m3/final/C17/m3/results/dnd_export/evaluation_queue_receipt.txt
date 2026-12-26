@@ -1,0 +1,14 @@
+DND private submission 12551: C17 M3 N2V U-Net seed 681
+Observed on 8 December 2026 (UTC), before 11:48:33.
+
+The upload page displayed accepted download links for all files 0001.mat through
+0050.mat and the message:
+Your submission is complete. Please click here to start evaluating your submission.
+
+After activating the start-evaluation link, the page at
+https://noise.visinf.tu-darmstadt.de/start_evaluation/?submission_id=12551
+displayed:
+Your submission is queued for evaluation. We will notify you when your results are ready.
+
+This confirms upload and queueing, not a PSNR or SSIM score.
+Checkpoint SHA256: 93f1770f5b17f125d531cc01ea542f862f05474ec033cc48975e58ea3c6a5821

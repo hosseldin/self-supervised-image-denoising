@@ -1,0 +1,8 @@
+{
+  "declared": "Before any M3 validation/test reference scores were computed, after reading M1's exact MVP/stretch text",
+  "main_model": "Unchanged Malak M2 U-Net architecture, retrained with corrected masking. The compact CNN described in the original proposal is an explained M1-to-M2 architecture change, not silently substituted.",
+  "mvp_control": "Add the untrained allowed-neighbour average on all 156 test crops. Use the same 11x11 replacement window, exclude the entire hidden grid and retain only the replaced positions.",
+  "m1_ablation": {"factor": "pixel-shuffle downsampling stride", "values": [1,2,5], "architecture": "same Malak M2 U-Net", "epochs_each": 20, "patch_size_each": 48, "patches_per_training_crop_each_epoch": 1, "train_crops": 364, "batch_size": 16, "adam_lr": 0.0004, "seed": 681, "hidden_grid_stride": 4, "replacement_radius": 5, "checkpoint_selection": "fixed noisy validation masked MSE", "evaluation": "the same 12 predeclared validation IDs, every tenth manifest row", "reason_for_48px": "Stride5 views of the fixed256px crops are51/52px, so all ablation conditions use48px training patches without padding targets.", "headline_test_model_changes": "none; ablation remains validation-only"},
+  "optional_supervised_baseline": "Not implemented: the M1 plan explicitly made DnCNN conditional on remaining time. Describe as an uncompleted optional stretch item.",
+  "generalisation": "Preserve the original two test scenes and report per-scene means and crop dispersion. Test crops have been inspected in M1/M2; call them the fixed held-out scene split, not a newly untouched benchmark."
+}

@@ -9,6 +9,8 @@ are proposed interfaces. No M3 launcher exists on the reviewed main commit `d3c0
 
 ## Current layout
 
+The [final submission](../m3/final/C17/README.md) includes the report, slides, saved demo, results and original manifest. From the repository root run `python m3/final/C17/RUN_C17.py check` for the submission and `python RUN_C17.py` for the original classical checks.
+
 Use data-preparation/ for shared notebooks and verification, archive/ for historical copies, and m1/, m2/ and m3/ for milestone reports, notebooks and results. Run python RUN_C17.py from the root. The earlier branch survey and proposed layout below are historical. See README.md for current paths.
 
 ## 1. What M3 must deliver
@@ -199,7 +201,8 @@ Owner tags: **[human]** = a team member must do it · **[agent]** = Claude or Co
 **[any]**. Mark `[x]` when merged to `main`. One branch per task: `m3/<short-name>`.
 
 - [x] [agent] Organize milestone folders and verify relative paths - merged in PR #2.
-- [ ] [agent] Organize root files and check shared paths - codex, m3/root-cleanup (ready for review)
+- [x] [agent] Organize root files and check shared paths - merged in PR #3.
+- [ ] [agent] Integrate and verify the final submission - codex, m3/integrate-final-submission (ready for review)
 
 ### Phase 0 — Baseline and integration (first session)
 
