@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Milestone 3: Final Report
+% CSE 681 Digital Image Processing
+%
+% Build: pdflatex report -> bibtex report -> pdflatex report -> pdflatex report
+% ============================================================
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{figures/}{../../m1-results/figures/}}
+
+\title{\LARGE Self-Supervised Real-World Image Denoising Without Paired Data \\[4pt]
+\large Final Report}
+\author{
+  Mennatalla Mostafa Mohamed Kamal Ibrahem \\ \normalsize ID 2101377 \and
+  Malak Ali Mahrous Ali \\ \normalsize ID 2501933 \and
+  Hossam Eldin Mahmoud Atta Mohamed Ali \\ \normalsize ID 2200015
+}
+\date{Milestone 3, 25 December 2026 \\{} CSE 681, Digital Image Processing}
+
+\begin{document}
+\maketitle
+\begin{center}
+Code: \url{https://github.com/hosseldin/self-supervised-image-denoising} \\
+Branch: \href{https://github.com/hosseldin/self-supervised-image-denoising/tree/m3_dnd_n2n}{\texttt{m3\_dnd\_n2n}}
+\end{center}
+
+\begin{abstract}
+Supervised image denoisers need pairs of noisy and clean images, which are expensive to collect for real camera noise. We study two self-supervised alternatives on real smartphone noise from SIDD: Zero-Shot Noise2Noise (ZS-N2N), which fits a 22,275-parameter network to the single noisy image, and Noise2Void (N2V), which trains a U-Net on noisy patches with hidden pixels. We compare them with BM3D, calibrated on a validation split, using PSNR and SSIM on four $256\times256$ crops from a test scene that is not used for training or calibration, and we remove the consistency term of the ZS-N2N loss in an ablation. ZS-N2N reaches a mean of 34.19\,dB and 0.768 SSIM, 1.80\,dB above the noisy input, without any training data. N2V, trained on 492 patches, reaches 30.07\,dB and 0.639. BM3D reaches 43.88\,dB and 0.982 and gives the highest scores on every crop. Removing the consistency loss lowers ZS-N2N by 0.69\,dB. We also apply ZS-N2N to a real photograph from the Darmstadt Noise Dataset, where it lowers the noise amplitude and keeps a dark edge.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Phone cameras have small sensors, so their images carry visible noise, and the camera's own processing makes that noise depend on the signal and on neighbouring pixels \citep{abdelhamed2018sidd}. Supervised denoisers learn to remove it from pairs of noisy and clean images. Such pairs are expensive to collect: the clean images of SIDD were estimated from many captures of each scene under controlled conditions. A denoiser that learns from noisy images only removes this requirement.
+
+We study two self-supervised denoisers on real smartphone noise. Zero-Shot Noise2Noise (ZS-N2N) fits a small network to the single image being denoised \citep{mansour2023zsn2n}. Noise2Void (N2V) trains a U-Net on noisy patches in which some pixels are hidden \citep{krull2019noise2void}. We compare both with BM3D \citep{dabov2007bm3d}, a classical filter that we calibrated on the SIDD validation split, run an ablation on the ZS-N2N loss, and apply ZS-N2N to a real photograph from the Darmstadt Noise Dataset (DND).
+
+On our test crops ZS-N2N improves on the noisy input by 1.5 to 1.9\,dB on every crop, BM3D remains well ahead of both learned methods, and the consistency loss adds 0.69\,dB to ZS-N2N on average.
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Learning without clean targets.}
+Noise2Noise showed that a network trained to map one noisy observation to a second noisy observation of the same scene can reach the quality of clean-target training, because zero-mean noise in the target does not move the minimum of the expected squared error \citep{lehtinen2018noise2noise}. ZS-N2N builds such a pair from one image by downsampling it in two complementary ways, so it needs neither a training set nor a noise model \citep{mansour2023zsn2n}.
+
+\paragraph{Blind-spot methods.}
+N2V predicts each pixel from its surroundings while hiding the pixel itself, which prevents the network from learning the identity mapping \citep{krull2019noise2void}. Noise2Self formalizes the condition as $\mathcal{J}$-invariance: the self-supervised loss matches the supervised one when the noise at the predicted pixels is independent of the noise in the pixels used for prediction \citep{batson2019noise2self}. Camera sRGB noise is spatially correlated, which strains this condition. AP-BSN addresses it with asymmetric downsampling in front of a blind-spot network \citep{lee2022apbsn}, and \citet{cheng2025blindspot} guide a diffusion model with a blind-spot branch.
+
+\paragraph{Real camera noise.}
+SIDD provides real smartphone images with estimated clean references \citep{abdelhamed2018sidd}, and DND provides real consumer-camera images whose references are kept private for benchmarking \citep{plotz2017dnd}. Denoisers built for additive white Gaussian noise lose quality on real noise \citep{zhou2020awgn}. \citet{chihaoui2025sparsity} report real-world denoising from unpaired data using sparsity.
+
+\paragraph{Classical filtering and quality metrics.}
+BM3D groups similar patches and filters them jointly in a transform domain \citep{dabov2007bm3d}, and non-local means averages pixels with similar neighbourhoods \citep{buades2011nlm}. We measure quality with PSNR and the structural similarity index, SSIM \citep{wang2004ssim}.
+
+\section{Method}
+\label{sec:method}
+Let $y$ be a noisy sRGB image with values in $[0,1]$ and $f_\theta$ a convolutional network. No clean image enters either training loss. Figure~\ref{fig:arch} shows the ZS-N2N pipeline, which is our main method.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum height=9mm, inner sep=4pt, font=\small},
+  arrow/.style={-{Latex[length=2mm]}},
+  node distance=7mm and 9mm]
+  \node[box] (y) {noisy crop $y$};
+  \node[box, above right=of y] (down) {diagonal downsampling\\$D_1(y),\ D_2(y)$};
+  \node[box, right=of down] (res) {$f_\theta$ on each view\\$\mathcal{L}_{\mathrm{res}}$};
+  \node[box, below right=of y] (full) {$f_\theta$ on full crop\\$\hat{x}=y-f_\theta(y)$};
+  \node[box, right=of full] (cons) {downsample $\hat{x}$\\$\mathcal{L}_{\mathrm{cons}}$};
+  \node[box, below=of full] (out) {after 3000 updates:\\clip $\hat{x}$ to $[0,1]$};
+  \draw[arrow] (y) |- (down);
+  \draw[arrow] (down) -- (res);
+  \draw[arrow] (y) |- (full);
+  \draw[arrow] (full) -- (cons);
+  \draw[arrow] (res) -- (cons);
+  \draw[arrow] (full) -- (out);
+\end{tikzpicture}
+\caption{ZS-N2N pipeline. One network is fitted to each noisy crop with the sum of a residual loss on the two downsampled views and a consistency loss that links them to the denoised full crop.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Zero-Shot Noise2Noise}
+\label{sec:zsn2n}
+Each non-overlapping $2\times2$ block of each colour channel is reduced to two values by averaging its two diagonals:
+\begin{equation}
+D_1(y)=\frac{y_{0,1}+y_{1,0}}{2},\qquad
+D_2(y)=\frac{y_{0,0}+y_{1,1}}{2}.
+\end{equation}
+Both views have half the height and width of $y$. They show the same content with different noise samples. The network predicts the noise, and the denoised image is
+\begin{equation}
+\hat{x}=y-f_\theta(y).
+\end{equation}
+The residual loss asks each denoised view to match the other view, and the consistency loss asks that denoising then downsampling agree with downsampling then denoising:
+\begin{align}
+\mathcal{L}_{\mathrm{res}} &= \tfrac{1}{2}\Bigl[
+\mathrm{MSE}\bigl(D_1(y)-f_\theta(D_1(y)),\,D_2(y)\bigr)
++\mathrm{MSE}\bigl(D_2(y)-f_\theta(D_2(y)),\,D_1(y)\bigr)\Bigr], \\
+\mathcal{L}_{\mathrm{cons}} &= \tfrac{1}{2}\sum_{i=1}^{2}
+\mathrm{MSE}\bigl(D_i(y)-f_\theta(D_i(y)),\,D_i(y-f_\theta(y))\bigr), \\
+\mathcal{L} &= \mathcal{L}_{\mathrm{res}}+\mathcal{L}_{\mathrm{cons}}.
+\end{align}
+
+The network is a $3\times3$ convolution from 3 to 48 channels, a $3\times3$ convolution from 48 to 48 channels, each followed by LeakyReLU with slope 0.2, and a $1\times1$ convolution back to 3 channels, for 22,275 parameters. For every crop a new network is initialized with seed 681 and trained with Adam for 3000 updates on that crop. The learning rate starts at $10^{-3}$ and is halved every 1000 updates.
+
+\subsection{Noise2Void}
+\label{sec:n2v}
+For a patch $y$ we draw a set of pixel positions $J$ and replace each selected value by the mean of its $11\times11$ neighbourhood, clipped at the patch border and excluding the pixel itself. The network sees the modified patch $\tilde{y}$, and the loss is measured only at the hidden positions against the original noisy values:
+\begin{equation}
+\mathcal{L}(\theta)=\frac{1}{3|J|}\sum_{p\in J}\sum_{c\in\{R,G,B\}}
+\left(f_\theta(\tilde{y})_{p,c}-y_{p,c}\right)^2.
+\end{equation}
+We hide 8 pixels in each $64\times64$ patch, about 0.2\% of its pixels. The network is a U-Net with three downsampling levels of 32, 64 and 128 channels, a 256-channel bottom level, two $3\times3$ convolutions with batch normalization and ReLU per level, transposed convolutions for upsampling, skip connections and a $1\times1$ output convolution. It follows the structure of a public RGB Noise2Void notebook \citep{bnsreenu2021}, rewritten in PyTorch.
+
+The training set is the first 492 non-overlapping $64\times64$ patches, in row-major order, of the first training capture, and the validation set is the first 124 patches of the first validation capture. We train for 20 epochs with batch size 32 and Adam at $4\times10^{-4}$, and use the weights of the last epoch. At inference every output pixel is predicted while hidden: the input is processed in 256 passes, one for each offset of a $16\times16$ grid, and each pass keeps only the predictions at the positions it masked.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Dataset}
+\paragraph{SIDD.}
+We use SIDD-Small sRGB \citep{abdelhamed2018sidd}: 160 noisy and clean pairs of 10 scenes captured with five smartphones, released under the MIT License and downloaded from a Kaggle mirror (6.16\,GB). Captures of one scene show the same objects, so we split by scene with seed 681 (Table~\ref{tab:split}). Four fixed $256\times256$ crops, centred at the quarter points of each image, are used for classical evaluation. Images are scaled to $[0,1]$ with no other preprocessing.
+
+\begin{table}[ht]
+\centering
+\caption{Scene split of SIDD-Small with seed 681.}
+\label{tab:split}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Split} & \textbf{Scenes} & \textbf{Captures} & \textbf{Crops} \\
+\midrule
+Train      & 001, 003, 005, 008, 009, 010 & 91 & 364 \\
+Validation & 002, 004                     & 30 & 120 \\
+Test       & 006, 007                     & 39 & 156 \\
+\midrule
+Total      &                              & 160 & 640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison of all methods (Table~\ref{tab:main}) and the ablation use the four crops of the first test capture, \texttt{0118\_006\_N6\_00100\_00025\_3200\_L}.
+
+\paragraph{DND.}
+DND has 50 real photographs from four consumer cameras, with 20 official $512\times512$ boxes per sRGB image \citep{plotz2017dnd}. The data is downloaded with a registered account from the benchmark website, and we use it for academic evaluation only. We denoise box 1 of image 1.
+
+\subsection{Baselines}
+The baseline is BM3D \citep{dabov2007bm3d} on RGB images, using the \texttt{bm3d} Python package. Its noise level $\sigma_{psd}$ was chosen from $\{0.02, 0.04, 0.08, 0.12, 0.16, 0.20, 0.24\}$ by PSNR on 24 validation crops, giving $\sigma_{psd}=0.20$. We calibrated non-local means \citep{buades2011nlm} the same way (patch size 7, search distance 11, $h=0.08$). Table~\ref{tab:classical} shows both on all 156 test crops. BM3D is the stronger of the two, so it is the baseline for the learned methods.
+
+\begin{table}[ht]
+\centering
+\caption{Classical filters on the 156 SIDD test crops, CPU.}
+\label{tab:classical}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Parameter} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{s/crop} \\
+\midrule
+Noisy input & none                  & 28.166 & 0.5096 & n/a \\
+NLM         & $h=0.08$              & 36.717 & 0.9248 & 0.19 \\
+BM3D        & $\sigma_{psd}=0.20$   & \textbf{38.440} & \textbf{0.9360} & 5.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Published results for BM3D on the official SIDD benchmark are 25.65\,dB and 0.685 SSIM \citep{zamir2021mprnet}. Our figures are not directly comparable with these: they come from different images, taken from our scene split of SIDD-Small, and use a noise level calibrated on our validation crops.
+
+\subsection{Metrics and Protocol}
+PSNR is $10\log_{10}(1/\mathrm{MSE})$ over all RGB values clipped to $[0,1]$. SSIM \citep{wang2004ssim} uses an 11-pixel Gaussian window with $\sigma=1.5$, population covariance and data range 1, averaged over the three channels. A 4-pixel border is removed from every image before scoring. Clean references are used for scoring only, except that the BM3D and NLM parameters were calibrated against validation references. Every method receives the same noisy crops. The learned methods are run with a single seed, 681. All runs use the CPU with Python 3.14 and PyTorch. Runtimes in Tables~\ref{tab:classical} and~\ref{tab:main} were measured in separate runs, so they are comparable only within one table.
+
+DND publishes no clean images, so we inspect that result visually.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Comparison with the Baseline}
+Table~\ref{tab:main} reports the mean over the four test crops. Per-crop values are in Appendix~\ref{sec:appendix}.
+
+\begin{table}[ht]
+\centering
+\caption{Mean results on the four SIDD test crops. Runtime is per $256\times256$ crop on CPU; for ZS-N2N it includes fitting, and for N2V it is inference with the trained model.}
+\label{tab:main}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Runtime (s)} \\
+\midrule
+Noisy input & 32.395 & 0.6771 & n/a \\
+BM3D        & \textbf{43.883} & \textbf{0.9822} & 16.7 \\
+N2V         & 30.067 & 0.6387 & 109 \\
+ZS-N2N      & 34.191 & 0.7676 & 1797 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ZS-N2N raises the mean PSNR of the noisy input by 1.80\,dB and the mean SSIM by 0.090, with a gain on each of the four crops. It is 4.12\,dB and 0.129 SSIM above N2V. BM3D is 9.69\,dB and 0.215 SSIM above ZS-N2N and is the best method on every crop. N2V scores above the noisy input on crop~1 (35.65 against 35.31\,dB) and below it on the other three. Figure~\ref{fig:qual} shows the outputs. BM3D removes almost all the grain and stays close to the clean reference. ZS-N2N keeps the edges and colours of the input and lowers the grain, part of which remains in the dark flat areas. The N2V outputs show colour casts and a fine regular texture, strongest on crops~0, 2 and~3. The fitting time of ZS-N2N ranged from 17 to 50 minutes between crops of the same size, so its runtime on this machine is indicative.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{sidd_comparison.png}
+\caption{The four SIDD test crops, one per row. From left to right: noisy input, BM3D, Noise2Void, ZS-N2N and clean reference, with PSNR above each image.}
+\label{fig:qual}
+\end{figure}
+
+\subsection{DND}
+Figure~\ref{fig:dnd} shows ZS-N2N, with the settings of Section~\ref{sec:zsn2n}, on a DND crop. The loading and result-bundling steps follow the DND script of R-ZS-N2N \citep{rzsn2n}; the denoiser is our ZS-N2N. In the enlarged patch the noise has lower amplitude after denoising and the dark edge is kept, while colour grain remains visible across the flat surface.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{dnd_crop.png}
+\caption{DND image 1, box 1. From left to right: noisy crop, ZS-N2N output, and the central $128\times128$ pixels of each, enlarged. No clean reference is available.}
+\label{fig:dnd}
+\end{figure}
+
+\subsection{Ablation Studies}
+\label{sec:ablation}
+The consistency loss is the term that uses the full-resolution crop during fitting. We remove it and train with $\mathcal{L}_{\mathrm{res}}$ alone, keeping the network, seed, learning-rate schedule and number of updates unchanged (Table~\ref{tab:ablation}).
+
+\begin{table}[ht]
+\centering
+\caption{Effect of the consistency loss in ZS-N2N on the four SIDD test crops (PSNR in dB / SSIM).}
+\label{tab:ablation}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Crop} & \textbf{$\mathcal{L}_{\mathrm{res}}$ only} & \textbf{$\mathcal{L}_{\mathrm{res}}+\mathcal{L}_{\mathrm{cons}}$} \\
+\midrule
+0 & 32.23 / 0.689 & 32.89 / 0.721 \\
+1 & 36.23 / 0.848 & 36.84 / 0.866 \\
+2 & 31.74 / 0.656 & 32.50 / 0.696 \\
+3 & 33.81 / 0.758 & 34.53 / 0.787 \\
+\midrule
+Mean & 33.50 / 0.737 & \textbf{34.19 / 0.768} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adding the consistency loss raises PSNR on every crop, by 0.60 to 0.76\,dB, and raises the mean SSIM from 0.737 to 0.768. The residual loss trains the network only on the half-resolution views, while the network is finally applied to the full crop. The consistency term trains it on the full crop as well, which is the likely source of the gain. The outputs of the two variants look close (Figure~\ref{fig:ablation}), and both keep some grain in flat dark areas.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{sidd_ablation.png}
+\caption{Ablation of the ZS-N2N loss on the four test crops. From left to right: noisy input, residual loss only, residual and consistency losses, and clean reference.}
+\label{fig:ablation}
+\end{figure}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+ZS-N2N assumes that its two downsampled views carry independent noise. Camera sRGB noise is spatially correlated, so neighbouring pixels share part of their noise, and a network fitted to such views has no reason to remove the shared part \citep{batson2019noise2self}. The grain left in the ZS-N2N outputs is consistent with this. BM3D does not rely on this assumption, and its strong filtering ($\sigma_{psd}=0.20$) suits the smooth, dark content of these crops.
+
+For N2V the training data are the main limit. All training patches come from a single capture, and the masked loss after the last epoch was 0.0186 on the validation capture against 0.0015 on the training patches. What the network learned therefore carries over poorly to other captures, which fits the colour casts in Figure~\ref{fig:qual}. ZS-N2N avoids this transfer step because it fits each crop on its own, at the cost of a much longer runtime per image.
+
+\paragraph{Limitations.}
+The learned methods are compared on four crops of one capture from one test scene, with one seed, so the means do not describe the whole of SIDD. This low-light capture is also less noisy than the average test crop: the noisy input scores 32.40\,dB here and 28.17\,dB over all 156 test crops. N2V is trained on 492 patches for 20 epochs, which is a small training set and a short schedule. BM3D has its noise level calibrated on validation references, information that the self-supervised methods do not use. The DND result covers one of the 1000 benchmark crops and is judged by eye only, because the benchmark server scores complete submissions and our CPU budget does not allow one: the single crop took 89 minutes. A full DND submission and an evaluation on all 156 SIDD test crops need GPU compute.
+
+\section{Conclusion}
+\label{sec:conclusion}
+BM3D gives the best scores on our SIDD test crops, with 43.88\,dB and 0.982 SSIM. Of the two self-supervised methods ZS-N2N is the stronger: it needs no training data and raises PSNR over the noisy input by 1.80\,dB on average, improving all four crops. Its consistency loss contributes 0.69\,dB of that gain.
+
+\section*{Individual Contributions}
+\label{sec:contributions}
+\begin{description}[leftmargin=*]
+  \item[Mennatalla Mostafa Mohamed Kamal Ibrahem] built the SIDD data pipeline and scene split, calibrated the BM3D and NLM baselines, and prepared the training patches and DND data.
+  \item[Malak Ali Mahrous Ali] implemented and trained the ZS-N2N and Noise2Void models.
+  \item[Hossam Eldin Mahmoud Atta Mohamed Ali] defined the PSNR and SSIM protocol, ran the SIDD and DND evaluation, produced the figures and prepared the report.
+\end{description}
+
+\paragraph{Use of AI tools.}
+An AI assistant was used for code scaffolding, debugging and drafting report text. All numbers reported here come from executed notebooks in the project repository.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Additional Results}
+\label{sec:appendix}
+
+\begin{table}[ht]
+\centering
+\caption{Per-crop results on the four SIDD test crops (PSNR in dB / SSIM).}
+\label{tab:percrop}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Crop} & \textbf{Noisy} & \textbf{BM3D} & \textbf{N2V} & \textbf{ZS-N2N} \\
+\midrule
+0 & 31.03 / 0.617 & 42.70 / 0.973 & 26.28 / 0.545 & 32.89 / 0.721 \\
+1 & 35.31 / 0.810 & 44.71 / 0.990 & 35.65 / 0.849 & 36.84 / 0.866 \\
+2 & 30.59 / 0.580 & 43.79 / 0.984 & 29.92 / 0.588 & 32.50 / 0.696 \\
+3 & 32.66 / 0.701 & 44.34 / 0.982 & 28.43 / 0.573 & 34.53 / 0.787 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{calibration.png}
+\caption{BM3D and NLM calibration on 24 validation crops. Lines show validation PSNR for each parameter value; star markers show the test PSNR at the selected values.}
+\label{fig:calib}
+\end{figure}
+
+\section{Reproducibility}
+The notebooks in the repository produce the results in this report: \texttt{m1\_baselines.ipynb} (classical filters), \texttt{m2\_n2n.ipynb} and \texttt{m2\_n2v.ipynb} (the two methods), \texttt{m3\_sidd\_comparison.ipynb} (Tables~\ref{tab:main}, \ref{tab:ablation} and~\ref{tab:percrop}) and \texttt{m3\_n2n\_dnd.ipynb} (DND). Package versions are listed in \texttt{requirements.txt} and the seed is 681 throughout. In the run reported here, N2V training took 636\,s. Scores and runtimes of all methods are saved in \texttt{m3-results/sidd/results.json}.
+
+\end{document}
