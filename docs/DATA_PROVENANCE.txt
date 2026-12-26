@@ -14,7 +14,7 @@ results/verification/provenance.json records the original local archive hash
 and scene split. results/verification/manifest.csv records capture IDs and crop
 coordinates.
 For the December classical baseline run, input-file hashes are recorded in
-results/m2_classical_2026_12_04/input_files_sha256.json. Filter settings and
+m2/results/m2_classical_2026_12_04/input_files_sha256.json. Filter settings and
 environment details are in that folder's environment_and_protocol.json.
 BM3D and NLM are classical filters; this run does not train a model or produce
 a trained-model checkpoint.

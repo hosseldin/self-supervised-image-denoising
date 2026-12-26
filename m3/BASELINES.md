@@ -18,7 +18,7 @@ Run this from the main project folder (Python 3.12):
 python RUN_C17.py
 ```
 
-[RUN_C17.py](../../RUN_C17.py) prints the M1 test results, runs the two M2 validation checks, then checks the M3 results: the split, input images, crop order, mean PSNR/SSIM and median time. It only reads the saved files, so you don't need to download the images. It doesn't cover the neural models or DND.
+[RUN_C17.py](../RUN_C17.py) prints the M1 test results, runs the two M2 validation checks, then checks the M3 results: the split, input images, crop order, mean PSNR/SSIM and median time. It only reads the saved files, so you don't need to download the images. It doesn't cover the neural models or DND.
 
 | Method | Settings | Results |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ python RUN_C17.py
 
 Each folder also has a `protocol.json` file with the settings, environment and file hashes of the original run.
 
-The clean images are only used to calculate the scores, not in the filtering. The [metrics code](../../src/c17/metrics.py) clips the RGB values to [0, 1] and ignores a 4-pixel border. Running time depends on the machine.
+The clean images are only used to calculate the scores, not in the filtering. The [metrics code](../src/c17/metrics.py) clips the RGB values to [0, 1] and ignores a 4-pixel border. Running time depends on the machine.
 
 ## Run the evaluation again
 

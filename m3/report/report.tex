@@ -21,7 +21,7 @@
 \usepackage{subcaption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\graphicspath{{figures/}{../../m1-results/figures/}}
+\graphicspath{{figures/}{../../m1/results/figures/}}
 
 \title{\LARGE Self-Supervised Real-World Image Denoising Without Paired Data \\[4pt]
 \large Final Report}
@@ -216,7 +216,12 @@ Figure~\ref{fig:dnd} shows ZS-N2N, with the settings of Section~\ref{sec:zsn2n},
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\linewidth]{dnd_crop.png}
+\IfFileExists{figures/dnd_crop.png}{%
+  \includegraphics[width=\linewidth]{figures/dnd_crop.png}%
+}{%
+  \fbox{\parbox{0.88\linewidth}{\centering DND comparison omitted from the public copy.\\
+  The image requires local dataset access.}}%
+}
 \caption{DND image 1, box 1. From left to right: noisy crop, ZS-N2N output, and the central $128\times128$ pixels of each, enlarged. No clean reference is available.}
 \label{fig:dnd}
 \end{figure}
@@ -307,6 +312,6 @@ An AI assistant was used for code scaffolding, debugging and drafting report tex
 \end{figure}
 
 \section{Reproducibility}
-The notebooks in the repository produce the results in this report: \texttt{m1\_baselines.ipynb} (classical filters), \texttt{m2\_n2n.ipynb} and \texttt{m2\_n2v.ipynb} (the two methods), \texttt{m3\_sidd\_comparison.ipynb} (Tables~\ref{tab:main}, \ref{tab:ablation} and~\ref{tab:percrop}) and \texttt{m3\_n2n\_dnd.ipynb} (DND). Package versions are listed in \texttt{requirements.txt} and the seed is 681 throughout. In the run reported here, N2V training took 636\,s. Scores and runtimes of all methods are saved in \texttt{m3-results/sidd/results.json}.
+The notebooks in the repository produce the results in this report: \texttt{m1\_baselines.ipynb} (classical filters), \texttt{m2\_n2n.ipynb} and \texttt{m2\_n2v.ipynb} (the two methods), \texttt{m3\_sidd\_comparison.ipynb} (Tables~\ref{tab:main}, \ref{tab:ablation} and~\ref{tab:percrop}) and \texttt{m3\_n2n\_dnd.ipynb} (DND). Package versions are listed in \texttt{requirements.txt} and the seed is 681 throughout. In the run reported here, N2V training took 636\,s. Scores and runtimes of all methods are saved in \texttt{m3/results/sidd/results.json}.
 
 \end{document}

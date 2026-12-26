@@ -5,7 +5,21 @@
 
 Implementation and evaluation of self-supervised image denoising on real-world sensor noise (SIDD), compared against classical filtering and, if time allows, a supervised baseline.
 
-### Current status: M1 and M2 classical baselines
+### Milestones
+
+| Stage | Reports | Experiments | Evidence |
+| --- | --- | --- | --- |
+| M1 | [Proposal](m1/report/c17-report.pdf) / [Alternative](m1/alternative-report/report.pdf) | [Baseline notebook](m1/notebooks/) | [Calibration and test](m1/results/) |
+| M2 | [Progress report](m2/report/report.pdf) | [Classical and neural notebooks](m2/notebooks/) | [Validation](m2/results/) |
+| M3 | [Pilot report source](m3/report/report.tex) | [SIDD and DND notebooks](m3/notebooks/) | [Classical evaluation](m3/BASELINES.md) / [Four-crop pilot](m3/results/sidd/results.json) |
+
+Run `python RUN_C17.py` at the repository root to check the saved results. The M3 classical run covers 156 crops. The neural pilot covers four. Keep those averages separate.
+
+Start each notebook with its own folder as the working directory. New M1 and M3 SIDD runs write to fresh folders under `runs/`. DND resumes from `runs/m3-dnd/` and expects a separately obtained `dnd_data-local/dnd_2017.zip` beside the repository.
+
+To rebuild a report, copy its milestone folder to a temporary location and run `latexmk -pdf report.tex` from the copied report directory. Copy `m1/` alongside `m3/` for the calibration figure. The M3 source displays a notice when the local DND image is missing. Keep the tracked PDFs unchanged.
+
+### M1 and M2 classical baselines
 
 This branch contains the M1 baseline experiment and the M2
 validation results. In the M2 run, BM3D and NLM were
@@ -37,7 +51,7 @@ so the difference between runs is not evidence of a change in filter quality.
 ## Results (M1)
 
 Mean over **156 held-out test crops** from 2 scenes never used for calibration.
-Reproduced by running [`notebooks/m1_baselines.ipynb`](notebooks/m1_baselines.ipynb).
+Reproduced by running [`m1/notebooks/m1_baselines.ipynb`](m1/notebooks/m1_baselines.ipynb).
 
 | Method | Parameter | PSNR (dB) | SSIM | s/crop |
 | --- | --- | --- | --- | --- |
@@ -48,8 +62,8 @@ Reproduced by running [`notebooks/m1_baselines.ipynb`](notebooks/m1_baselines.ip
 BM3D improves on the noisy input by **+10.27 dB**. Both parameters are interior optima of
 the search grid, not boundary selections.
 
-Raw outputs: `results/split.json`, `results/calibration.json`, `results/test_results.json`,
-`results/figures/`.
+Raw outputs: `m1/results/split.json`, `m1/results/calibration.json`, `m1/results/test_results.json`,
+`m1/results/figures/`.
 
 ---
 
@@ -73,8 +87,8 @@ From the repository folder, run:
 python scripts/review_mennatalla_run.py
 ```
 
-This checks the later Colab results in `results/mennatalla_m2_2026_11_22/`.
-For the earlier M2 run in `results/m2_baselines/`, use:
+This checks the later Colab results in `m2/results/mennatalla_m2_2026_11_22/`.
+For the earlier M2 run in `m2/results/m2_baselines/`, use:
 
 ```bash
 python scripts/review_m2_baselines.py
@@ -82,7 +96,7 @@ python scripts/review_m2_baselines.py
 
 Both scripts use Python's standard library. They verify the saved measurements;
 they do not run the filters or train a model.
-Open `notebooks/m2_baseline_review.ipynb` to review and plot the earlier run
+Open `m2/notebooks/m2_baseline_review.ipynb` to review and plot the earlier run
 (Matplotlib is needed for its chart).
 
 The review notebook depends on the repository's scripts and result files, so
@@ -106,7 +120,7 @@ python -m venv .venv-m2
 On Linux/macOS use `.venv-m2/bin/python` instead. `requirements-m2.txt` defines
 the baseline-only environment; the original `requirements.txt` is for M1.
 Historical Colab versions are preserved in
-`results/mennatalla_m2_2026_11_22/environment_and_protocol.json` (Python 3.13.18,
+`m2/results/mennatalla_m2_2026_11_22/environment_and_protocol.json` (Python 3.13.18,
 NumPy 2.4.6). The new installation uses NumPy 2.3.5 with the same BM3D, BM4D,
 scikit-image and SciPy versions. New runs record their actual versions and
 timings; small numerical differences and larger timing differences are expected.
@@ -169,8 +183,8 @@ loading, metric calculation and file writing. Existing result folders are
 never overwritten.
 
 For Google Colab, open
-[`notebooks/m2_baselines_run.ipynb`](notebooks/m2_baselines_run.ipynb),
-or use [Open in Colab](https://colab.research.google.com/github/hosseldin/self-supervised-image-denoising/blob/main/notebooks/m2_baselines_run.ipynb).
+[`m2/notebooks/m2_baselines_run.ipynb`](m2/notebooks/m2_baselines_run.ipynb),
+or use [Open in Colab](https://colab.research.google.com/github/hosseldin/self-supervised-image-denoising/blob/main/m2/notebooks/m2_baselines_run.ipynb).
 It runs the same CLI in a separate process and accepts the validation-data ZIP.
 In Colab it connects Drive by default and checks write/read access before saving
 new runs under `MyDrive/C17_M2_Baseline_Runs`. Setting `SAVE_TO_DRIVE = False`
@@ -189,7 +203,7 @@ SIDD-Small sRGB (~6.2 GB) is pulled from a Kaggle mirror and cached outside the 
 
 1. Run [`notebooks/store_sidd.ipynb`](notebooks/store_sidd.ipynb) — needs a free Kaggle
    account. It downloads and extracts 160 noisy/ground-truth capture pairs.
-2. Run [`notebooks/m1_baselines.ipynb`](notebooks/m1_baselines.ipynb) — resolves the
+2. Run [`m1/notebooks/m1_baselines.ipynb`](m1/notebooks/m1_baselines.ipynb) — resolves the
    dataset path through `kagglehub`, so no path needs hardcoding.
 
 On a TLS-inspecting corporate network the `truststore` cell is required; without it Kaggle
@@ -226,7 +240,7 @@ requests fail with `CERTIFICATE_VERIFY_FAILED`.
 ### Known limitations
 
 - Only **2 held-out scenes**, so the generalization estimate is weak. Per-crop standard
-  deviations are recorded in `results/test_results.json` (BM3D PSNR std 4.39 dB).
+  deviations are recorded in `m1/results/test_results.json` (BM3D PSNR std 4.39 dB).
 - Calibration uses a 24-crop subsample, so the selected parameters are not guaranteed
   globally optimal.
 - This is a **local cropped holdout**, not the official SIDD benchmark. Numbers here are
@@ -247,27 +261,17 @@ requests fail with `CERTIFICATE_VERIFY_FAILED`.
 ## Layout
 
 ```text
-notebooks/
-  store_sidd.ipynb          # download SIDD for the M1 experiment
-  m1_baselines.ipynb        # M1 calibration and held-out test evaluation
-  m2_baseline_review.ipynb  # review the earlier saved M2 validation run
-  m2_baselines_run.ipynb    # execute a new baseline run locally or in Colab
-scripts/
-  review_m2_baselines.py    # check the earlier M2 measurements
-  review_mennatalla_run.py  # check the later Colab measurements
-  run_m2_baselines.py      # prepare images and run the fixed CPU baselines
-src/c17/data.py             # prepare the fixed scene split and image crops
-src/c17/baseline_data.py    # import validation images or crop extracted SIDD
-src/c17/baselines.py        # BM3D/NLM evaluation and output figures
-src/c17/metrics.py          # unchanged shared RGB PSNR/SSIM formula
-results/
-  m2_baselines/            # earlier M2 validation results
-  mennatalla_m2_2026_11_22/ # later Colab validation results
-  verification/            # manifest and source information used by the checks
-  figures/                 # M1 figures
-report/m1/                 # M1 proposal, source and bibliography
-requirements.txt
-requirements-m2.txt        # separate baseline-only environment
+m1/           report, alternative-report, notebooks, results
+m2/           report, notebooks, results
+m3/           report, notebooks, results, src, docs, demo, presentation
+notebooks/    shared dataset preparation
+scripts/      M2 data preparation and evidence checks
+src/c17/      shared metrics and M2 baseline code
+tests/        baseline and PNG input checks
+results/      shared verification manifest and original M1 files
+report/m1/    original M1 proposal copy
+versions/     alternate versions and historical snapshots
+RUN_C17.py    saved-result checks and optional classical evaluation
 ```
 
 ---
@@ -294,9 +298,9 @@ The DND benchmark (M3) is a separate dataset with its own terms — review befor
 
 Per course policy §9.1: code scaffolding for the baseline notebook was AI-assisted.
 
-The M1 results come from `notebooks/m1_baselines.ipynb`. The M2 validation
-results are saved separately in `results/m2_baselines/` and
-`results/mennatalla_m2_2026_11_22/`. The two review scripts check those saved
+The M1 results come from `m1/notebooks/m1_baselines.ipynb`. The M2 validation
+results are saved separately in `m2/results/m2_baselines/` and
+`m2/results/mennatalla_m2_2026_11_22/`. The two review scripts check those saved
 measurements; they do not rerun denoising.
 
 The standalone M2 runner and its setup documentation were also prepared with
