@@ -9,6 +9,20 @@ We compare self-supervised image denoising with classical filters on real smartp
 
 [Report PDF](m3/final/C17/m3/report/report.pdf) · [LaTeX source](m3/final/C17/m3/report/report.tex) · [Slides PDF](m3/final/C17/presentation/C17_M3_Final.pdf) · [PowerPoint](m3/final/C17/presentation/C17_M3_Final.pptx)
 
+### Windows quick start
+
+Extract the full repository to a short path such as `C:\C17`. Double-click a launcher in the top folder.
+
+| Launcher | What it does |
+| --- | --- |
+| `RUN_DEMO.bat` | Checks the final package and opens the saved HTML comparison in your browser. |
+| `VERIFY_RESULTS.bat` | Checks the classical results and the full submission, then waits so you can read the output. |
+| `OPEN_REPORT.bat` | Opens the final report in your default PDF reader. |
+
+The demo and verification run offline with Python 3.12 or 3.13 and the standard library. No GPU, training or extra downloads are needed. The report opens without Python. If a check fails, read the first error and make sure the entire repository was extracted with its original directory structure.
+
+### Command line
+
 From the repository root, use Python 3.12 to verify the saved submission offline. The second command checks the package and opens the [saved comparison](m3/final/C17/m3/demo/index.html) in your browser.
 
 ```sh
