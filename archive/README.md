@@ -7,8 +7,8 @@ This integration originally preserved every path on main at f95e2cc. Matching fi
 - For saved classical results run `python RUN_C17.py` from the repository root. It checks the M2 validation runs and M3 test summaries. It does not rerun denoising.
 - The [M3 classical notes](../m3/BASELINES.md) cover 156 SIDD test crops. The [neural pilot](../m3/results/sidd/results.json) covers four crops. Keep their averages separate.
 - The [M2 report](../m2/report/report.pdf) is the version from e0a44ee. The table links to the other PDF from ae2e28a. The submitted version is unconfirmed.
-- The [M3 pilot source](../m3/report/report.tex) shows an omission notice unless a local DND figure is available. The crop and rendered PDF remain outside this integration. The [DND notebook](../m3/notebooks/m3_n2n_dnd.ipynb) retains its cell sources with outputs cleared. See the [dataset license](https://noise.visinf.tu-darmstadt.de/license/).
-- The [final-review snapshot](m3/final-review/C17/) from bec67c2 stays separate from the root runner. Only 97 of 282 files in its manifest are present. Its demo, slides and official DND receipts are missing. Treat the README as a draft. Its data preparation code and provenance documents differ from the [classical branch files](../m3/).
+- The [development pilot source](../m3/report/report.tex) shows an omission notice without a local DND figure. The [original pilot](../m3/final/C17/pilot/) is preserved separately from the final comparison. See the [dataset license](https://noise.visinf.tu-darmstadt.de/license/).
+- The former 98-file snapshot now lives in the [complete final submission](../m3/final/C17/). Its original files and manifest are unchanged. See the [package guide](../m3/final/C17/README.md) for offline checks and the saved demo.
 
 ## Original M1 copies
 
