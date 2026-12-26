@@ -19,6 +19,12 @@ METHODS = ('noisy', 'bm3d', 'nlm', 'neighbor_mean', 'n2v', 'n2n_full')
 EARLY = ('m1_baselines', 'm2_n2n', 'm2_n2v')
 sys.dont_write_bytecode = True
 
+# The release ZIPs keep the original data notes. check() verifies the edited
+# project copy against SHA256.json before unpack() checks the archived copy.
+ARCHIVED_DOC_SHA256 = {
+    'm3/docs/DATA_PROVENANCE.txt': '8859a0c3f034beefd17f894ee7b2b3245599e43ccd16656396a4ecdc1e949453',
+}
+
 
 def read(file):
     return json.loads(file.read_bytes())
@@ -130,9 +136,15 @@ def unpack(archives, work):
                     else:
                         with target.open('xb') as out:
                             shutil.copyfileobj(src, out)
-    for n, sha in read(ROOT / 'SHA256.json').items():
-        if n.startswith('m3/'):
-            require(digest(work / n) == sha, f'Archive code differs at {n}')
+
+    check_extracted_files(work)
+
+
+def check_extracted_files(work):
+    for name, current_hash in read(ROOT / 'SHA256.json').items():
+        if name.startswith('m3/'):
+            expected = ARCHIVED_DOC_SHA256.get(name, current_hash)
+            require(digest(work / name) == expected, f'Archive file differs at {name}')
 
 
 def verify(work, data):
